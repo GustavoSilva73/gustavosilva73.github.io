@@ -1,34 +1,498 @@
-/* style.css - The Ludens Topoï Theme */
+/* ==========================================================================
+   style.css — The Ludens Topoï
+   Win98 window chrome · i3wm tiling · Gruvbox chalkboard · preprint typography
 
-/* --- Typography & Variables --- */
+   Índice
+     0. Tokens (cores, fontes, escala fluida)
+     1. Base
+     2. Grid de tiling (i3wm)
+     3. Chrome das janelas (Win98)
+     4. Área de conteúdo (chalkboard)
+     5. Navegação (sidebar)
+     6. Matemática: MathJax, ambientes LaTeX, diagramas
+     7. Tabelas e código (rolagem horizontal)
+     8. Índice de posts, filtros e busca
+     9. Leitor de PDF
+    10. Notebooks
+    11. Utilitários
+    12. Responsivo (≤ 860px)
+   ========================================================================== */
+
+
+/* --- 0. Tokens ------------------------------------------------------------ */
 :root {
-    --win98-bg: #d4d0c8;
-    --win98-highlight: #ffffff;
-    --win98-shadow: #808080;
+    /* Chrome Win98 */
+    --win98-bg:          #d4d0c8;
+    --win98-highlight:   #ffffff;
+    --win98-shadow:      #808080;
     --win98-dark-shadow: #404040;
-    
-    /* Gruvbox Palette */
-    --win98-title-bg: #3c3836; /* Dark earthy grey */
-    --win98-title-text: #ebdbb2; /* Aged paper white */
-    
-    --chalkboard-bg: #282828; /* Deep warm charcoal */
-    --chalk-text: #ebdbb2; /* Aged paper white */
-    --chalk-dim: #a89984; /* Muted stone */
+
+    /* Gruvbox (dark, medium) */
+    --win98-title-bg:   #3c3836;
+    --win98-title-text: #ebdbb2;
+    --chalkboard-bg:    #282828;
+    --chalkboard-bg-1:  #32302f;   /* superfícies elevadas: código, ambientes */
+    --chalk-text:       #ebdbb2;
+    --chalk-dim:        #a89984;
+    --chalk-faint:      #665c54;   /* réguas, bordas finas */
+
+    --gb-yellow: #fabd2f;
+    --gb-orange: #fe8019;
+    --gb-blue:   #83a598;
+    --gb-aqua:   #8ec07c;
+    --gb-purple: #d3869b;
+    --gb-green:  #b8bb26;
+    --gb-red:    #fb4934;
+
+    --link:      var(--gb-yellow);
+
+    /* Cores por área — usadas nas flags [MATH] [PHYS] [PHIL] [GAMES] */
+    --tag-math:  var(--gb-blue);
+    --tag-phys:  var(--gb-aqua);
+    --tag-phil:  var(--gb-purple);
+    --tag-games: var(--gb-orange);
+
+    /* Fontes: só pilhas de sistema; nada é baixado de terceiros.
+       Para auto-hospedar (ex.: IBM Plex Mono / Charter em WOFF2),
+       basta declarar @font-face no topo e manter estes nomes. */
+    --font-mono:  "JetBrains Mono", "IBM Plex Mono", "DejaVu Sans Mono",
+                  ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+    --font-serif: Charter, "Bitstream Charter", "Sitka Text", "Iowan Old Style",
+                  "Source Serif 4", Cambria, Georgia, serif;
+    --font-ui:    Tahoma, "MS Sans Serif", "DejaVu Sans", sans-serif;
+
+    /* Escala tipográfica fluida (360px → 1440px) */
+    --fs-body:  clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --fs-small: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
+    --fs-h1:    clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    --fs-h2:    clamp(1.2rem, 1.05rem + 0.7vw, 1.6rem);
+    --fs-h3:    clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+
+    --measure: 46rem;  /* largura da coluna de leitura (rem, não ch: alinha títulos mono e corpo serifado) */
+    --gap: 8px;
 }
 
 
-body, html {
+/* --- 1. Base -------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
     margin: 0;
     padding: 0;
     height: 100%;
-    background-color: var(--win98-bg);
-    font-family: 'Tahoma', 'MS Sans Serif', sans-serif;
-    color: #000;
-    box-sizing: border-box;
 }
 
-*, *:before, *:after {
-    box-sizing: inherit;
+body {
+    background-color: var(--win98-bg);
+    font-family: var(--font-ui);
+    color: #000;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+:focus-visible {
+    outline: 1px dashed var(--gb-yellow);
+    outline-offset: 2px;
+}
+
+
+/* --- 2. Grid de tiling (i3wm) --------------------------------------------- */
+.desktop-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 2fr;
+    grid-template-rows: auto 1fr;
+    gap: var(--gap);
+    padding: var(--gap);
+    height: 100vh;
+    height: 100dvh;
+}
+
+/* Páginas sem janela de cabeçalho (posts): uma única linha. */
+.desktop-grid:not(:has(> .header-window)) {
+    grid-template-rows: 1fr;
+}
+
+.header-window  { grid-column: 1 / -1; }
+.sidebar-window { grid-column: 1 / 2; min-height: 0; }
+.main-window    { grid-column: 2 / 3; min-height: 0; }
+
+
+/* --- 3. Chrome das janelas (Win98) ---------------------------------------- */
+.window {
+    background-color: var(--win98-bg);
+    border-top:    2px solid var(--win98-highlight);
+    border-left:   2px solid var(--win98-highlight);
+    border-right:  2px solid var(--win98-dark-shadow);
+    border-bottom: 2px solid var(--win98-dark-shadow);
+    box-shadow: inset -1px -1px 0 var(--win98-shadow),
+                inset  1px  1px 0 var(--win98-highlight);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.title-bar {
+    background: var(--win98-title-bg);
+    color: var(--win98-title-text);
+    padding: 3px 5px;
+    font-family: var(--font-mono);
+    font-weight: bold;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.5px;
+    min-width: 0;
+}
+
+.title-bar > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.title-bar-controls {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.btn {
+    background: var(--win98-bg);
+    border-top:    1px solid var(--win98-highlight);
+    border-left:   1px solid var(--win98-highlight);
+    border-right:  1px solid var(--win98-dark-shadow);
+    border-bottom: 1px solid var(--win98-dark-shadow);
+    width: 16px;
+    height: 14px;
+    cursor: pointer;
+}
+
+.btn:active,
+.tui-btn:active,
+.tui-btn[aria-pressed="true"] {
+    border-top:    1px solid var(--win98-dark-shadow);
+    border-left:   1px solid var(--win98-dark-shadow);
+    border-right:  1px solid var(--win98-highlight);
+    border-bottom: 1px solid var(--win98-highlight);
+}
+
+/* Botão textual Win98 (barras de ferramenta do PDF, notebook, filtros) */
+.tui-btn {
+    font: bold 12px/1 var(--font-mono);
+    color: #000;
+    background: var(--win98-bg);
+    border-top:    1px solid var(--win98-highlight);
+    border-left:   1px solid var(--win98-highlight);
+    border-right:  1px solid var(--win98-dark-shadow);
+    border-bottom: 1px solid var(--win98-dark-shadow);
+    padding: 4px 8px;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.tui-btn[disabled] { color: var(--win98-shadow); cursor: progress; }
+.content-area a.tui-btn {               /* vence a regra genérica de links */
+    color: #000;
+    border-bottom: 1px solid var(--win98-dark-shadow);
+    background: var(--win98-bg);
+}
+
+
+/* --- 4. Área de conteúdo (chalkboard) ------------------------------------- */
+.content-area {
+    flex-grow: 1;
+    min-height: 0;
+    background-color: var(--chalkboard-bg);
+    color: var(--chalk-text);
+    font-family: var(--font-serif);
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    padding: clamp(12px, 2.5vw, 28px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 2px solid var(--win98-shadow);
+    margin: 4px;
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.5);
+    /* poeira de giz */
+    background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.05"/></svg>');
+    scrollbar-color: var(--chalk-faint) var(--chalkboard-bg);
+}
+
+/* Texto longo: limita a medida e centra a coluna de leitura. */
+.main-window .content-area > * {
+    max-width: var(--measure);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.content-area h1,
+.content-area h2,
+.content-area h3,
+.content-area h4 {
+    font-family: var(--font-mono);
+    font-weight: normal;
+    line-height: 1.3;
+    border-bottom: 1px dashed var(--chalk-dim);
+    padding-bottom: 5px;
+    text-wrap: balance;
+}
+.content-area h1 { font-size: var(--fs-h1); }
+.content-area h2 { font-size: var(--fs-h2); margin-top: 2.2em; }
+.content-area h3 { font-size: var(--fs-h3); }
+.content-area h2:first-child { margin-top: 0; }
+
+.content-area p {
+    line-height: 1.65;
+    hyphens: auto;
+    overflow-wrap: break-word;
+}
+
+.content-area a {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+}
+.content-area a:hover { background-color: rgba(250, 189, 47, 0.18); }
+
+/* Metadados do post (linha "Published: …") */
+.post-meta {
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    color: var(--chalk-dim);
+}
+
+/* Capitular */
+.lettrine {
+    float: left;
+    font-size: 3em;
+    line-height: 1;
+    padding: 0.1em 0.15em;
+    margin: 0.05em 0.15em 0 0;
+    background-color: var(--win98-bg);
+    color: var(--win98-title-bg);
+    font-family: var(--font-serif);
+}
+
+/* Parágrafo marcado (¶) */
+.pilcrow { color: var(--chalk-dim); }
+
+
+/* --- 5. Navegação (sidebar) ----------------------------------------------- */
+.nav-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.nav-menu li { margin-bottom: 10px; }
+.nav-menu a {
+    display: block;
+    color: var(--chalk-text);
+    font-family: var(--font-mono);
+    font-size: 1.05em;
+    border-bottom: none;
+}
+.nav-menu a::before { content: "> "; color: var(--chalk-dim); }
+.nav-menu a[aria-current="page"] { color: var(--gb-yellow); }
+
+/* Botão de colapso (injetado por JS/layout.js; visível só no modo mobile) */
+.sidebar-toggle {
+    display: none;
+    font: bold 12px/1 var(--font-mono);
+    color: var(--win98-title-text);
+    background: transparent;
+    border: 1px solid var(--chalk-dim);
+    padding: 2px 6px;
+    cursor: pointer;
+}
+
+
+/* --- 6. Matemática -------------------------------------------------------- */
+/* MathJax v3: display math do mesmo tamanho do texto e com rolagem própria */
+mjx-container[display="true"] {
+    font-size: 1em !important;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0;
+}
+.MathJax_Display { font-size: 1em !important; }  /* MathJax v2 (legado) */
+
+/* Ambientes LaTeX: definição, teorema, lema, demonstração… */
+.latex-env {
+    margin: 1.5em auto;
+    padding: 10px 15px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid var(--chalk-dim);
+    line-height: 1.6;
+    overflow-x: auto;
+}
+.env-title { font-weight: bold; margin-right: 0.5em; }
+
+/* \begin{theorem}: corpo em itálico */
+.latex-theorem .env-body { font-style: italic; }
+.latex-theorem   { border-left-color: var(--gb-yellow); }
+.latex-definition{ border-left-color: var(--gb-blue); }
+.latex-axiom     { border-left-color: var(--gb-purple); }
+
+/* \begin{proof} … \qed */
+.latex-proof { border-left: 1px dotted var(--chalk-faint); background: none; }
+.latex-proof > .env-title { font-style: italic; font-weight: normal; }
+.latex-proof::after {
+    content: "\220E";              /* ∎ */
+    display: block;
+    text-align: right;
+    color: var(--chalk-dim);
+}
+
+/* Epígrafe */
+.epigraph {
+    font-style: italic;
+    color: var(--chalk-dim);
+    border-left: 3px solid var(--chalk-faint);
+}
+
+/* Diagramas TikZJax: inverte o SVG preto-sobre-branco para o quadro-negro */
+.tikz-figure {
+    display: flex;
+    justify-content: center;
+    padding: 1.5em 0;
+    overflow-x: auto;
+    max-width: 100%;
+}
+.tikz-figure svg {
+    filter: invert(1) brightness(1.2);
+    mix-blend-mode: screen;
+    /* zoom (e não transform: scale) altera o tamanho de layout, então não
+       é preciso o padding de 50px para compensar; ajustável por figura
+       com style="--tikz-scale: 1.2" */
+    zoom: var(--tikz-scale, 1.4);
+    flex-shrink: 0;
+}
+
+/* Embeds do quiver (q.uiver.app) */
+.quiver-embed {
+    width: 100%;
+    max-width: 460px;
+    height: 240px;
+    border: none;
+    border-radius: 8px;
+    filter: invert(1) brightness(1.2);
+}
+.diagram-center { text-align: center; margin: 20px auto; }
+.diagram-center svg { width: 100%; max-width: 500px; height: auto; margin: 10px 0; }
+
+
+/* --- 7. Tabelas e código -------------------------------------------------- */
+.table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 1em auto;
+}
+
+.content-area table { border-collapse: collapse; }
+
+.tui-table {
+    width: 100%;
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    text-align: left;
+    color: #ccc;
+}
+.tui-table th {
+    color: var(--chalk-dim);
+    font-weight: normal;
+    padding: 8px 12px 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.tui-table td {
+    padding: 8px 12px 8px 0;
+    border-bottom: 1px dotted rgba(255, 255, 255, 0.1);
+    vertical-align: top;
+}
+.tui-table tr:last-child td { border-bottom: none; }
+
+.compare-table { width: 100%; font-size: 0.95em; margin-top: 0.5em; }
+.compare-table th { text-align: left; border-bottom: 1px dashed var(--chalk-dim); padding: 4px 10px 4px 0; }
+.compare-table td { padding: 4px 10px 4px 0; vertical-align: top; }
+
+.status-running { color: var(--gb-green); }
+.status-waiting { color: var(--gb-yellow); }
+.status-done    { color: var(--chalk-dim); }
+
+.content-area code,
+.content-area pre,
+.content-area kbd {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+}
+.content-area :not(pre) > code {
+    background: var(--chalkboard-bg-1);
+    padding: 0.1em 0.35em;
+}
+.content-area pre {
+    background: var(--chalkboard-bg-1);
+    border: 1px solid var(--chalk-faint);
+    padding: 12px 14px;
+    overflow-x: auto;
+    line-height: 1.45;
+    tab-size: 4;
+}
+
+
+/* --- 8. Índice de posts, filtros e busca ---------------------------------- */
+.index-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    margin: 1em auto;
+}
+
+.tag-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.tag-btn {
+    font: inherit;
+    color: var(--chalk-dim);
+    background: transparent;
+    border: 1px solid var(--chalk-faint);
+    padding: 2px 8px;
+    cursor: pointer;
+}
+.tag-btn[aria-pressed="true"] {
+    color: var(--chalkboard-bg);
+    background: var(--tag-color, var(--chalk-text));
+    border-color: var(--tag-color, var(--chalk-text));
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 200px;
+    border: 1px solid var(--chalk-faint);
+    padding: 2px 8px;
+}
+.search-box::before { content: "/"; color: var(--chalk-dim); }
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    color: var(--chalk-text);
+    font: inherit;
+    outline: none;
+}
+.search-box:focus-within { border-color: var(--gb-yellow); }
+
+.index-status {
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    color: var(--chalk-dim);
 }
 
 .terminal-index {
@@ -36,201 +500,237 @@ body, html {
     padding-left: 0;
     margin-top: 15px;
 }
-
 .terminal-index li {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 15px;
+    gap: 4px 15px;
     margin-bottom: 12px;
     border-bottom: 1px dotted rgba(255, 255, 255, 0.1);
-    padding-bottom: 4px;
+    padding-bottom: 6px;
 }
-
 .terminal-index .post-date {
-    font-family: monospace;
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
     color: var(--chalk-dim);
-    min-width: 95px; /* Mantém a largura da data fixa (YYYY-MM-DD) */
+    min-width: 10ch;              /* YYYY-MM-DD */
 }
-
 .terminal-index .post-title {
-    flex-grow: 1; /* Faz o título ocupar todo o espaço central */
-    text-decoration: none;
+    flex: 1 1 20ch;
+    border-bottom: none;
 }
-
-.terminal-index .post-title:hover {
-    text-decoration: underline;
-}
-
+.terminal-index .post-title:hover { text-decoration: underline; background: none; }
 .terminal-index .post-flags {
-    font-family: monospace;
-    font-size: 0.9em;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
     color: var(--chalk-dim);
     text-align: right;
+    white-space: nowrap;
 }
-
-.diagram-center svg {
-    width: 100%;
-    max-width: 500px; /* Adjust this value to perfectly match your Quiver iframes */
-    height: auto;
-    margin: 10px 0;   /* Adds breathing room so it doesn't touch the text below */
-}
-
-/* Base container for all LaTeX-like environments (Definitions, Theorems, Lemmas) */
-.latex-env {
-    margin: 1.5em 0;
-    padding: 10px 15px;
-    background-color: rgba(255, 255, 255, 0.03); /* Subtle contrast against the dark background */
-    border-left: 3px solid var(--chalk-dim, #888); /* Provides a clear visual boundary */
-    line-height: 1.6;
-}
-
-/* Se estiveres a usar o MathJax versão 3 (o mais comum hoje) */
-mjx-container[display="true"] {
-    font-size: 1em !important;
-}
-
-/* Se estiveres a usar o MathJax versão 2 (versão antiga) */
-.MathJax_Display {
-    font-size: 1em !important;
-}
-
-/* Replicates the bolding of the environment title and optional argument */
-.env-title {
-    font-weight: bold;
-    margin-right: 0.5em;
-}
-
-/* Optional: If you want to replicate \begin{theorem} where the body text is italicized */
-.latex-theorem .env-body {
-    font-style: italic;
-}
-
-/* --- i3wm Style Tiling Grid --- */
-.desktop-grid {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    grid-template-rows: auto 1fr;
-    gap: 8px;
-    padding: 8px;
-    height: 100vh;
-}
-
-/* --- Win98 Window Chrome --- */
-.window {
-    background-color: var(--win98-bg);
-    border-top: 2px solid var(--win98-highlight);
-    border-left: 2px solid var(--win98-highlight);
-    border-right: 2px solid var(--win98-dark-shadow);
-    border-bottom: 2px solid var(--win98-dark-shadow);
-    box-shadow: inset -1px -1px 0px var(--win98-shadow), inset 1px 1px 0px var(--win98-highlight);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.title-bar {
-    background: var(--win98-title-bg);
-    color: var(--win98-title-text);
-    padding: 3px 5px;
-    font-weight: bold;
-    font-size: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    letter-spacing: 1px;
-}
-
-.title-bar-controls {
-    display: flex;
-    gap: 2px;
-}
-
-.btn {
-    background: var(--win98-bg);
-    border-top: 1px solid var(--win98-highlight);
-    border-left: 1px solid var(--win98-highlight);
-    border-right: 1px solid var(--win98-dark-shadow);
-    border-bottom: 1px solid var(--win98-dark-shadow);
-    width: 16px;
-    height: 14px;
-    cursor: pointer;
-}
-
-.btn:active {
-    border-top: 1px solid var(--win98-dark-shadow);
-    border-left: 1px solid var(--win98-dark-shadow);
-    border-right: 1px solid var(--win98-highlight);
-    border-bottom: 1px solid var(--win98-highlight);
-}
-
-/* --- Dark Academia Chalkboard Content --- */
-.content-area {
-    flex-grow: 1;
-    background-color: var(--chalkboard-bg);
-    color: var(--chalk-text);
-    font-family: 'Georgia', 'Times New Roman', serif;
-    padding: 20px;
-    overflow-y: auto;
-    border: 2px solid var(--win98-shadow);
-    margin: 4px;
-    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5);
-    background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.05"/></svg>'); /* Subtle chalk dust texture */
-}
-
-.content-area h1, .content-area h2, .content-area h3 {
-    font-family: 'Courier New', Courier, monospace;
-    border-bottom: 1px dashed var(--chalk-dim);
-    padding-bottom: 5px;
-    font-weight: normal;
-}
-
-.content-area p {
-    line-height: 1.6;
-    font-size: 16px;
-}
-
-.content-area a {
-    color: #ffd700;
-    text-decoration: none;
-    border-bottom: 1px solid #ffd700;
-}
-
-.content-area a:hover {
-    background-color: rgba(255, 215, 0, 0.2);
-}
-
-/* --- Navigation Menu (i3 bar / Hub) --- */
-.nav-menu {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.nav-menu li {
-    margin-bottom: 10px;
-}
-
-.nav-menu a {
-    display: block;
-    color: var(--chalk-text);
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 1.1em;
-}
-
-.nav-menu a::before {
-    content: "> ";
+.terminal-index .post-desc {
+    flex-basis: 100%;
+    margin: 0 0 0 calc(10ch + 15px);
+    font-size: var(--fs-small);
     color: var(--chalk-dim);
 }
 
-/* Grid Specifics */
-.header-window {
-    grid-column: 1 / -1;
+.flag-math  { color: var(--tag-math); }
+.flag-phys  { color: var(--tag-phys); }
+.flag-phil  { color: var(--tag-phil); }
+.flag-games { color: var(--tag-games); }
+
+mark {
+    background: rgba(250, 189, 47, 0.3);
+    color: inherit;
 }
 
-.sidebar-window {
-    grid-column: 1 / 2;
+
+/* --- 9. Leitor de PDF ----------------------------------------------------- */
+.pdf-viewer {
+    margin: 1.5em auto;
+    border: 1px solid var(--chalk-faint);
+    background: var(--chalkboard-bg-1);
+}
+.pdf-viewer .pdf-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    background: var(--win98-bg);
+    border-bottom: 1px solid var(--win98-dark-shadow);
+}
+.pdf-viewer .pdf-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    font: bold 12px var(--font-mono);
+    color: #000;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-left: 4px;
 }
 
-.main-window {
-    grid-column: 2 / 3;
+/* Modal: uma janela Win98 sobre o quadro-negro */
+.pdf-dialog {
+    width: min(1100px, 94vw);
+    height: 92vh;
+    height: 92dvh;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+.pdf-dialog::backdrop { background: rgba(29, 32, 33, 0.75); }
+.pdf-window { height: 100%; }
+.pdf-window .pdf-bar {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+    padding: 4px;
+}
+.pdf-window .title-bar-controls .tui-btn { padding: 1px 6px; }
+.pdf-window iframe {
+    flex: 1;
+    width: 100%;
+    border: 2px solid var(--win98-shadow);
+    border-right-color: var(--win98-highlight);
+    border-bottom-color: var(--win98-highlight);
+    background: #525659;
+}
+
+
+/* --- 10. Notebooks -------------------------------------------------------- */
+.notebook {
+    margin: 1.5em auto;
+    border: 1px solid var(--chalk-faint);
+}
+.notebook .nb-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    background: var(--win98-bg);
+    border-bottom: 1px solid var(--win98-dark-shadow);
+}
+.notebook .nb-label {
+    flex: 1 1 auto;
+    font: bold 12px var(--font-mono);
+    color: #000;
+    padding-left: 4px;
+}
+.notebook .nb-status {
+    font: 12px var(--font-mono);
+    color: var(--win98-dark-shadow);
+}
+.nb-cell { padding: 0 12px; }
+.nb-cell + .nb-cell { border-top: 1px dotted var(--chalk-faint); }
+.nb-markdown { padding-top: 4px; padding-bottom: 4px; }
+
+.nb-code {
+    display: grid;
+    grid-template-columns: 6ch 1fr;
+    gap: 0 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+.nb-prompt {
+    align-self: start;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: var(--gb-blue);
+    text-align: right;
+    padding-top: 13px;
+}
+.nb-prompt:hover { color: var(--gb-yellow); }
+.nb-code pre { margin: 0; }
+.nb-code pre[contenteditable="true"] { border-color: var(--gb-yellow); outline: none; }
+.nb-output {
+    grid-column: 2;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    padding-top: 6px;
+}
+.nb-output img { max-width: 100%; height: auto; background: #fff; }
+.nb-output .nb-err { color: var(--gb-red); }
+.nb-output:empty { display: none; }
+
+
+/* --- 11. Utilitários ------------------------------------------------------ */
+.dim    { color: var(--chalk-dim); }
+.mono   { font-family: var(--font-mono); }
+.center { text-align: center; }
+.visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+
+/* --- 12. Responsivo ------------------------------------------------------- */
+/* Em telas estreitas o tiling vira uma pilha; a página rola como um todo
+   (e não cada janela), e a sidebar colapsa numa barra de status. */
+@media (max-width: 860px) {
+    .desktop-grid,
+    .desktop-grid:not(:has(> .header-window)) {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        height: auto;
+        min-height: 100dvh;
+        padding: 4px;
+        gap: 4px;
+    }
+
+    .header-window,
+    .sidebar-window,
+    .main-window { grid-column: 1; }
+
+    .window { overflow: visible; }
+
+    .content-area {
+        overflow: visible;
+        margin: 2px;
+    }
+
+    /* Sidebar como barra de status colapsável */
+    .sidebar-window { position: sticky; top: 0; z-index: 10; }
+    .sidebar-toggle { display: inline-block; }
+    .sidebar-window.is-collapsed > :not(.title-bar) { display: none; }
+    .sidebar-window .content-area { max-height: 60vh; overflow-y: auto; }
+
+    .title-bar-controls .btn { display: none; }
+
+    .terminal-index .post-desc { margin-left: 0; }
+
+    .tikz-figure svg { zoom: var(--tikz-scale-mobile, 1); }
+    .pdf-dialog { width: 100vw; height: 100dvh; }
+    .pdf-window .title-bar-controls .tui-btn { display: inline-block; }
+}
+
+@media (max-width: 480px) {
+    .nb-code { grid-template-columns: 1fr; }
+    .nb-prompt { text-align: left; padding-top: 0; }
+    .nb-output { grid-column: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; }
+}
+
+@media print {
+    body, .content-area { background: #fff !important; color: #000 !important; }
+    .desktop-grid { display: block; height: auto; }
+    .sidebar-window, .title-bar, .pdf-viewer, .nb-bar { display: none !important; }
+    .window, .content-area { border: none; box-shadow: none; overflow: visible; }
+    .tikz-figure svg, .quiver-embed { filter: none; mix-blend-mode: normal; }
+    .content-area a { color: #000; }
 }

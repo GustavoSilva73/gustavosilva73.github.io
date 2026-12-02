@@ -1,0 +1,30 @@
+# Regenera posts.json e search.json quando algo em Posts/ muda.
+# Alternativa local (sem Actions): python3 tools/build_index.py antes do push.
+name: build-index
+
+on:
+  push:
+    branches: [main]
+    paths: ["Posts/**", "tools/build_index.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # datas via git log (fallback do build_index.py)
+      - run: python3 tools/build_index.py
+      - name: commit se mudou
+        run: |
+          if ! git diff --quiet -- posts.json search.json; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add posts.json search.json
+            git commit -m "index: regenerate posts.json"
+            git push
+          fi

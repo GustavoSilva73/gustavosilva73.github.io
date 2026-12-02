@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Copie este arquivo para Posts/slug.html (sem o "_" inicial) e preencha.
+         Arquivos que começam com "_" não entram no posts.json. -->
+    <title>Post Title — The Ludens Topoï</title>
+
+    <!-- Metadados lidos por tools/build_index.py -->
+    <meta name="description" content="Resumo de uma ou duas linhas que aparece no índice.">
+    <meta name="ludens:date" content="2026-12-02">
+    <meta name="ludens:tags" content="math, phys">          <!-- math | phys | phil | games -->
+    <meta name="ludens:pdf" content="https://gustavosilva73.github.io/Ludens_Archive/pasta/paper.pdf">
+    <meta name="ludens:status" content="draft">             <!-- remova para publicar -->
+
+    <link rel="stylesheet" href="../CSS/style.css">
+
+    <!-- Só o que o post usa: apague as linhas desnecessárias. -->
+    <link rel="stylesheet" href="https://tikzjax.com/v1/fonts.css">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+    <script src="../JS/layout.js" defer></script>
+    <script src="../JS/pdf-viewer.js" defer></script>
+    <script src="../JS/notebook.js" defer></script>
+</head>
+<body>
+
+    <div class="desktop-grid">
+
+        <nav class="window sidebar-window" id="sidebar" aria-label="Navegação"></nav>
+        <script src="../JS/sidebar.js"></script>
+
+        <main class="window main-window">
+            <div class="title-bar">
+                <span>vim slug.md</span>
+                <div class="title-bar-controls">
+                    <div class="btn"></div><div class="btn"></div><div class="btn"></div>
+                </div>
+            </div>
+            <div class="content-area">
+                <h2>Post Title</h2>
+                <p class="post-meta">Published: 2026-12-02 &middot; Full paper: <a href="https://gustavosilva73.github.io/Ludens_Archive/pasta/paper.pdf">PDF</a></p>
+
+                <!-- Leitor de PDF: barra inline + janela modal. Links para o
+                     mesmo PDF com #page=N abrem o modal nessa página. -->
+                <div class="pdf-viewer" data-src="https://gustavosilva73.github.io/Ludens_Archive/pasta/paper.pdf" data-label="paper.pdf"></div>
+
+                <p><span class="lettrine">L</span>orem ipsum&hellip; com matemática inline \(\mathrm{Hom}(A,\Omega)\) e uma referência ao paper <a href="https://gustavosilva73.github.io/Ludens_Archive/pasta/paper.pdf#page=12">[PDF, &sect;2]</a>.</p>
+
+                <h2>1. Ambientes</h2>
+
+                <div class="latex-env latex-definition" id="def-x">
+                    <span class="env-title">Definition 1.1 (Nome).</span>
+                    Texto da definição.
+                </div>
+
+                <div class="latex-env latex-theorem" id="thm-x">
+                    <span class="env-title">Theorem 1.2.</span>
+                    <span class="env-body">Enunciado em itálico, como em \begin{theorem}.</span>
+                </div>
+
+                <div class="latex-env latex-proof">
+                    <span class="env-title">Proof.</span>
+                    Argumento. O símbolo ∎ é acrescentado pelo CSS.
+                </div>
+
+                <h2>2. Diagramas</h2>
+
+                <!-- TikZJax. Escala por figura: style="--tikz-scale: 1.2" -->
+                <div class="tikz-figure">
+                    <script type="text/tikz">
+                        \begin{tikzcd}
+                        A \arrow[r, "f"] \arrow[d, "g"'] & B \arrow[d, "h"] \\
+                        C \arrow[r, "k"'] & D
+                        \end{tikzcd}
+                    </script>
+                </div>
+
+                <h2>3. Tabelas e código</h2>
+
+                <table class="compare-table">
+                    <thead><tr><th></th><th>Coluna A</th><th>Coluna B</th></tr></thead>
+                    <tbody><tr><td><em>Linha</em></td><td>\(x\)</td><td>\(y\)</td></tr></tbody>
+                </table>
+
+<pre><code>def friedmann(a, Om=0.315, OL=0.685):
+    return (Om * a**-3 + OL) ** 0.5</code></pre>
+
+                <h2>4. Notebook</h2>
+
+                <!-- Renderização estática; "▶ run all" carrega o Pyodide sob demanda. -->
+                <div class="notebook" data-src="../Notebooks/flrw-lcdm.ipynb"></div>
+
+            </div>
+        </main>
+
+    </div>
+
+</body>
+</html>

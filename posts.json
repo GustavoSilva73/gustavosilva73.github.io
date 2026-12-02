@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "posts": [
+  {
+   "url": "Posts/mathesis.html",
+   "title": "The Specter of Mathesis",
+   "date": "2026-11-25",
+   "tags": [
+    "phil",
+    "math"
+   ],
+   "description": "Structure, substance and the quarrel over the foundations of mathematics: ZFC, categories and toposes, and HoTT tested against a reinterpreted mathesis universalis.",
+   "minutes": 52,
+   "pdf": "https://gustavosilva73.github.io/Ludens_Archive/01_geometria/mathesisreinterpreted.pdf",
+   "notebook": false
+  }
+ ]
+}
