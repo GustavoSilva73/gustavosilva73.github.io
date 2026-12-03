@@ -8,14 +8,19 @@
  *  - O botão [theme] é injetado na primeira barra de título com controles
  *    (janela de cabeçalho ou, nos posts, a janela principal).
  *  - A escolha fica em localStorage; Alt+clique volta a seguir o sistema.
+ *  - Botão [↔]/[▯]: texto na largura da janela ou em coluna de leitura.
  *  - Lua: fase real, calculada a partir de uma lua nova de referência.
  *  - Runas: se nenhuma fonte do sistema tiver o bloco rúnico do Unicode,
  *    a linha .runic é escondida (em vez de mostrar quadradinhos).
  */
 (() => {
   "use strict";
+  if (window.__ludensTheme) return;          // proteção contra inclusão duplicada
+  window.__ludensTheme = true;
 
   const KEY = "ludens:theme";
+  const WKEY = "ludens:width";               // "wide" (padrão) | "column"
+  const WIDTHS = { wide: "↔", column: "▯" };
   const THEMES = { paper: "papel", britannia: "britannia" };
   const root = document.documentElement;
   const dark = window.matchMedia("(prefers-color-scheme: dark)");
@@ -41,9 +46,26 @@
   }
 
   apply(preferred());
+
+  /* --- largura do texto ------------------------------------------------- */
+  let wbtn = null;
+  const getW = () => { try { return localStorage.getItem(WKEY) === "column" ? "column" : "wide"; } catch { return "wide"; } };
+  function applyWidth(w) {
+    root.dataset.width = w;
+    if (wbtn) {
+      wbtn.textContent = `[${WIDTHS[w]}]`;
+      wbtn.title = w === "wide" ? "Texto na largura da janela — clique para coluna de leitura"
+                                : "Coluna de leitura — clique para usar a largura da janela";
+    }
+  }
+  applyWidth(getW());
+
   dark.addEventListener("change", () => { if (!saved()) apply(preferred()); });
   // mantém abas abertas sincronizadas
-  window.addEventListener("storage", (e) => { if (e.key === KEY) apply(preferred()); });
+  window.addEventListener("storage", (e) => {
+    if (e.key === KEY) apply(preferred());
+    if (e.key === WKEY) applyWidth(getW());
+  });
 
   /* --- lua ------------------------------------------------------------- */
   const SYNODIC = 29.530588853;
@@ -106,8 +128,17 @@
         else { save(root.dataset.theme === "britannia" ? "paper" : "britannia"); }
         apply(preferred());
       });
-      bar.prepend(moon(), btn);
+      wbtn = document.createElement("button");
+      wbtn.type = "button";
+      wbtn.className = "width-btn";
+      wbtn.addEventListener("click", () => {
+        const next = root.dataset.width === "wide" ? "column" : "wide";
+        try { localStorage.setItem(WKEY, next); } catch { /* sem storage */ }
+        applyWidth(next);
+      });
+      bar.prepend(moon(), wbtn, btn);
       apply(root.dataset.theme);
+      applyWidth(root.dataset.width);
     }
 
     const runic = document.querySelector(".runic");

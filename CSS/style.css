@@ -52,13 +52,16 @@
                   "Apple Symbols", serif;
 
     /* Escala tipográfica fluida (360px → 1440px) */
-    --fs-body:  clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --fs-body:  clamp(1rem, 0.9rem + 0.3vw, 1.3rem);   /* cresce até ~21px em telas largas */
     --fs-small: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
     --fs-h1:    clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
     --fs-h2:    clamp(1.2rem, 1.05rem + 0.7vw, 1.6rem);
     --fs-h3:    clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
 
-    --measure: 46rem;   /* largura da coluna de leitura */
+    /* Largura do texto. Padrão: a janela inteira. O botão [↔] (JS/theme.js)
+       alterna para uma coluna de leitura (data-width="column" em <html>). */
+    --measure: 100%;
+    --measure-column: 46rem;
     --gap: 8px;
 }
 
@@ -248,6 +251,11 @@ body {
     height: 100dvh;
 }
 
+/* Telas largas: sidebar de largura fixa, o resto vai para o texto. */
+@media (min-width: 1400px) {
+    .desktop-grid { grid-template-columns: clamp(260px, 16vw, 360px) 1fr; }
+}
+
 /* Páginas sem janela de cabeçalho (posts): uma única linha. */
 .desktop-grid:not(:has(> .header-window)) {
     grid-template-rows: 1fr;
@@ -389,11 +397,25 @@ body {
 .content-area h3 { font-size: var(--fs-h3); }
 .content-area h2:first-child { margin-top: 0; }
 
-.content-area p {
+:root[data-width="column"] { --measure: var(--measure-column); }
+
+/* Texto justificado com hifenização (depende de lang="…" no <html>). */
+.content-area p,
+.content-area li {
     line-height: 1.65;
+    text-align: justify;
+    text-justify: inter-word;
     hyphens: auto;
     overflow-wrap: break-word;
 }
+/* Exceções: linhas curtas ou de metadados ficam alinhadas à esquerda. */
+.content-area .post-meta,
+.content-area .center,
+.content-area .center p,
+.nav-menu li,
+.terminal-index li,
+.terminal-index p { text-align: left; }
+.content-area .center p { text-align: center; }
 
 .content-area a {
     color: var(--link);
@@ -835,7 +857,17 @@ mark {
     margin-right: 4px;
     cursor: pointer;
 }
-.theme-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.theme-btn:hover,
+.width-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.width-btn {
+    font: bold 11px/1 var(--font-mono);
+    color: var(--title-fg);
+    background: transparent;
+    border: 1px solid currentColor;
+    padding: 2px 6px;
+    margin-right: 4px;
+    cursor: pointer;
+}
 
 .moon {
     font: 11px var(--font-mono);
@@ -908,12 +940,14 @@ mark {
     .moon .moon-label { display: none; }
 
     .terminal-index .post-desc { margin-left: 0; }
+    .width-btn { display: none; }
 
     .tikz-figure svg { zoom: var(--tikz-scale-mobile, 1); }
     .pdf-dialog { width: 100vw; height: 100dvh; }
 }
 
 @media (max-width: 480px) {
+    .content-area p, .content-area li { text-align: left; }   /* evita "rios" em colunas estreitas */
     .nb-code { grid-template-columns: 1fr; }
     .nb-prompt { text-align: left; padding-top: 0; }
     .nb-output { grid-column: 1; }
