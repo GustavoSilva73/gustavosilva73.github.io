@@ -87,8 +87,16 @@
 
   /* --- montagem no DOM ------------------------------------------------- */
   function mount() {
-    const bar = document.querySelector(".header-window .title-bar-controls") ||
-                document.querySelector(".main-window .title-bar-controls");
+    let bar = document.querySelector(".header-window .title-bar-controls") ||
+              document.querySelector(".main-window .title-bar-controls");
+    // Páginas antigas sem .title-bar-controls: cria o contêiner na barra principal.
+    if (!bar) {
+      const title = document.querySelector(".header-window .title-bar, .main-window .title-bar");
+      if (title) {
+        bar = Object.assign(document.createElement("div"), { className: "title-bar-controls" });
+        title.append(bar);
+      }
+    }
     if (bar) {
       btn = document.createElement("button");
       btn.type = "button";
