@@ -117,6 +117,13 @@
 
     --lettrine-bg: #000080;
     --lettrine-fg: #ffffff;
+    /* capitular em pixels: ladrilho cinza em relevo, letra azul-marinho */
+    --lc-bg:       #c0c0c0;
+    --lc-fg:       #000080;
+    --lc-shadow:   #808080;
+    --lc-border:   2px solid;
+    --lc-border-color: #ffffff #404040 #404040 #ffffff;
+    --lc-outline:  transparent;
 
     --diagram-filter: none;            /* TikZ/quiver já são escuros sobre claro */
     --diagram-blend:  multiply;
@@ -183,6 +190,14 @@
 
     --lettrine-bg: #0000aa;
     --lettrine-fg: #ffff55;
+    /* capitular em pixels: painel preto com borda azul dupla, letra amarela
+       com sombra marrom — as cores das telas de título EGA */
+    --lc-bg:       #000000;
+    --lc-fg:       #ffff55;
+    --lc-shadow:   #aa5500;
+    --lc-border:   2px solid;
+    --lc-border-color: #5555ff;
+    --lc-outline:  #0000aa;
 
     --diagram-filter: invert(1) brightness(1.2);
     --diagram-blend:  screen;
@@ -441,6 +456,26 @@ body {
     color: var(--lettrine-fg);
     font-family: var(--font-serif);
 }
+
+.lettrine--pixel {
+    padding: 5px;
+    margin: 0.3em 0.6em 0 0;
+    font-size: 1em;
+    line-height: 0;
+    background: var(--lc-bg);
+    border: var(--lc-border);
+    border-color: var(--lc-border-color);
+    outline: 1px solid var(--lc-outline);
+    outline-offset: -5px;
+}
+.lettrine--pixel svg {
+    display: block;
+    /* altura de 3 linhas de texto (line-height 1.65) */
+    height: calc(var(--lettrine-lines, 3) * 1.65em - 0.9em);
+    width: auto;
+}
+.lc-fg     { fill: var(--lc-fg); }
+.lc-shadow { fill: var(--lc-shadow); }
 
 .pilcrow { color: var(--fg-dim); }
 
