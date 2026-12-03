@@ -3,6 +3,7 @@
  *  1. Sidebar colapsável no modo mobile (barra de status TUI).
  *  2. Envolve tabelas largas em .table-scroll para rolagem horizontal.
  *  3. Marca o link da página atual no menu (aria-current).
+ *  4. Atalhos de teclado: primeira letra de cada item do menu.
  *
  *  Carregar com `defer`, depois de JS/sidebar.js:
  *    <script src="JS/layout.js" defer></script>
@@ -21,7 +22,7 @@
     if (!bar) {
       // sidebar.js ainda não preencheu a janela: espera pela primeira mutação.
       new MutationObserver((_, obs) => {
-        if (side.querySelector(":scope > .title-bar")) { obs.disconnect(); setupSidebar(); markCurrent(); }
+        if (side.querySelector(":scope > .title-bar")) { obs.disconnect(); setupSidebar(); markCurrent(); setupHotkeys(); }
       }).observe(side, { childList: true });
       return;
     }
@@ -76,7 +77,46 @@
     });
   }
 
-  const init = () => { setupSidebar(); wrapTables(); markCurrent(); };
+  /* --- 4. Atalhos de teclado no menu ------------------------------------ */
+  /* A primeira letra ainda não usada de cada item vira atalho, como nos
+   * comandos dos RPGs antigos ("> Look", "> Read", "> Talk") e nos
+   * mnemônicos sublinhados do Win98. Ex.: rotule os links no sidebar.js
+   * como "Look: posts", "Read: archive", "Talk: about".
+   * Teclas só funcionam fora de campos de texto e sem modificadores. */
+  const hotkeys = new Map();
+
+  function setupHotkeys() {
+    document.querySelectorAll(".nav-menu a[href]").forEach((a) => {
+      if (a.querySelector(".hotkey")) return;
+      const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const m = /[a-z]/i.exec(node.data);
+        if (!m) continue;
+        const key = m[0].toLowerCase();
+        if (hotkeys.has(key)) return;            // só a primeira letra, se livre
+        const rest = node.splitText(m.index);
+        rest.splitText(1);
+        const span = document.createElement("span");
+        span.className = "hotkey";
+        rest.replaceWith(span);
+        span.append(rest);
+        a.setAttribute("aria-keyshortcuts", key.toUpperCase());
+        hotkeys.set(key, a);
+        return;
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
+    const t = document.activeElement;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(t?.tagName) || t?.isContentEditable) return;
+    if (document.querySelector("dialog[open]")) return;
+    const a = hotkeys.get(e.key.toLowerCase());
+    if (a) { e.preventDefault(); a.click(); }
+  });
+
+  const init = () => { setupSidebar(); wrapTables(); markCurrent(); setupHotkeys(); };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {

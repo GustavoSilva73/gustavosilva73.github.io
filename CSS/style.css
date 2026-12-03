@@ -1,65 +1,55 @@
 /* ==========================================================================
    style.css — The Ludens Topoï
-   Win98 window chrome · i3wm tiling · Gruvbox chalkboard · preprint typography
+   i3wm tiling · janelas Win98 · tipografia de preprint · dois temas
+
+   Temas (atributo data-theme em <html>, definido por JS/theme.js):
+     paper      Win98 autêntico: cinza #c0c0c0, barra azul-marinho, papel.
+     britannia  PC de RPG dos anos 80/90: paleta EGA de 16 cores, moldura de
+                pedra, índice em pergaminho, runas e fase da lua.
+
+   Para criar um tema novo, copie um bloco [data-theme="…"] da seção 0 e
+   troque os valores; nada abaixo dela usa cores fixas.
 
    Índice
-     0. Tokens (cores, fontes, escala fluida)
+     0. Tokens e temas
      1. Base
      2. Grid de tiling (i3wm)
-     3. Chrome das janelas (Win98)
-     4. Área de conteúdo (chalkboard)
+     3. Chrome das janelas
+     4. Área de conteúdo
      5. Navegação (sidebar)
      6. Matemática: MathJax, ambientes LaTeX, diagramas
-     7. Tabelas e código (rolagem horizontal)
+     7. Tabelas e código
      8. Índice de posts, filtros e busca
      9. Leitor de PDF
     10. Notebooks
-    11. Utilitários
-    12. Responsivo (≤ 860px)
+    11. Extras de tema: alternância, lua, runas
+    12. Utilitários
+    13. Responsivo, movimento reduzido, impressão
    ========================================================================== */
 
 
-/* --- 0. Tokens ------------------------------------------------------------ */
+/* --- 0. Tokens e temas ---------------------------------------------------- */
+
+/* Fonte bitmap opcional para barras de título e menus (auto-hospedada).
+   Ex.: "Px437 IBM VGA 8x16" do Ultimate Oldschool PC Font Pack (int10h.org,
+   CC BY-SA 4.0). Copie o .woff para Fonts/ e descomente:
+@font-face {
+    font-family: "Px437 IBM VGA 8x16";
+    src: url("../Fonts/Px437_IBM_VGA_8x16.woff") format("woff");
+    font-display: swap;
+}
+*/
+
 :root {
-    /* Chrome Win98 */
-    --win98-bg:          #d4d0c8;
-    --win98-highlight:   #ffffff;
-    --win98-shadow:      #808080;
-    --win98-dark-shadow: #404040;
-
-    /* Gruvbox (dark, medium) */
-    --win98-title-bg:   #3c3836;
-    --win98-title-text: #ebdbb2;
-    --chalkboard-bg:    #282828;
-    --chalkboard-bg-1:  #32302f;   /* superfícies elevadas: código, ambientes */
-    --chalk-text:       #ebdbb2;
-    --chalk-dim:        #a89984;
-    --chalk-faint:      #665c54;   /* réguas, bordas finas */
-
-    --gb-yellow: #fabd2f;
-    --gb-orange: #fe8019;
-    --gb-blue:   #83a598;
-    --gb-aqua:   #8ec07c;
-    --gb-purple: #d3869b;
-    --gb-green:  #b8bb26;
-    --gb-red:    #fb4934;
-
-    --link:      var(--gb-yellow);
-
-    /* Cores por área — usadas nas flags [MATH] [PHYS] [PHIL] [GAMES] */
-    --tag-math:  var(--gb-blue);
-    --tag-phys:  var(--gb-aqua);
-    --tag-phil:  var(--gb-purple);
-    --tag-games: var(--gb-orange);
-
-    /* Fontes: só pilhas de sistema; nada é baixado de terceiros.
-       Para auto-hospedar (ex.: IBM Plex Mono / Charter em WOFF2),
-       basta declarar @font-face no topo e manter estes nomes. */
+    /* Fontes: só pilhas de sistema; nada é baixado de terceiros. */
     --font-mono:  "JetBrains Mono", "IBM Plex Mono", "DejaVu Sans Mono",
                   ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
     --font-serif: Charter, "Bitstream Charter", "Sitka Text", "Iowan Old Style",
                   "Source Serif 4", Cambria, Georgia, serif;
     --font-ui:    Tahoma, "MS Sans Serif", "DejaVu Sans", sans-serif;
+    --font-pixel: "Px437 IBM VGA 8x16", var(--font-mono);
+    --font-runic: "Noto Sans Runic", "Segoe UI Historic", "Junicode",
+                  "Apple Symbols", serif;
 
     /* Escala tipográfica fluida (360px → 1440px) */
     --fs-body:  clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
@@ -68,8 +58,157 @@
     --fs-h2:    clamp(1.2rem, 1.05rem + 0.7vw, 1.6rem);
     --fs-h3:    clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
 
-    --measure: 46rem;  /* largura da coluna de leitura (rem, não ch: alinha títulos mono e corpo serifado) */
+    --measure: 46rem;   /* largura da coluna de leitura */
     --gap: 8px;
+}
+
+/* ---- Tema: papel (claro) — Windows 98 + preprint ------------------------ */
+:root,
+[data-theme="paper"] {
+    color-scheme: light;
+
+    --desk:        #008080;            /* o verde-azulado da área de trabalho */
+    --frame-bg:    #c0c0c0;
+    --frame-fg:    #000000;
+    --frame-hi:    #ffffff;
+    --frame-lo:    #808080;
+    --frame-dark:  #000000;
+    --title-bg:    linear-gradient(90deg, #000080, #1084d0);
+    --title-fg:    #ffffff;
+    --title-font:  var(--font-mono);
+
+    --bg:          #f6f3ea;            /* papel */
+    --bg-raised:   #ece7d8;
+    --fg:          #1c1b18;
+    --fg-dim:      #5f5a50;
+    --rule:        #c9c1ad;
+    --heading:     #000000;
+    --link:        #000080;
+    --link-visited:#800080;
+    --link-hover:  rgba(0, 0, 128, 0.08);
+    --mark:        rgba(255, 255, 85, 0.6);
+    --selection:   #000080;
+    --selection-fg:#ffffff;
+
+    /* campo "afundado" do Win98 */
+    --well-top:    #808080;
+    --well-bottom: #ffffff;
+    --well-outline: transparent;
+    --well-shadow: inset 1px 1px 0 #000;
+    --texture:     url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23n)" opacity="0.035"/></svg>');
+
+    --env-bg:      rgba(0, 0, 0, 0.035);
+    --env:         #808080;
+    --env-def:     #000080;
+    --env-thm:     #800000;
+    --env-ax:      #800080;
+
+    /* VGA: as 8 cores escuras */
+    --tag-math:    #000080;
+    --tag-phys:    #008080;
+    --tag-phil:    #800080;
+    --tag-games:   #804000;
+    --ok:          #008000;
+    --warn:        #806000;
+    --err:         #a00000;
+
+    --lettrine-bg: #000080;
+    --lettrine-fg: #ffffff;
+
+    --diagram-filter: none;            /* TikZ/quiver já são escuros sobre claro */
+    --diagram-blend:  multiply;
+
+    /* índice de posts: sem pergaminho neste tema */
+    --scroll-bg:   transparent;
+    --scroll-fg:   var(--fg);
+    --scroll-dim:  var(--fg-dim);
+    --scroll-link: var(--link);
+    --scroll-edge: transparent;
+
+    --hotkey-deco: underline;          /* mnemônico sublinhado, como nos menus do Win98 */
+    --hotkey-color: inherit;
+    --prompt:      var(--fg-dim);
+}
+
+/* ---- Tema: britannia (escuro) — EGA, pedra e pergaminho ----------------- */
+[data-theme="britannia"] {
+    color-scheme: dark;
+
+    --desk:        #14110e;
+    --frame-bg:    #6b6156;            /* pedra */
+    --frame-fg:    #f0e6cc;
+    --frame-hi:    #a39684;
+    --frame-lo:    #3e3730;
+    --frame-dark:  #1e1a16;
+    --title-bg:    #2e2924;
+    --title-fg:    #e8d9b0;
+    --title-font:  var(--font-pixel);
+
+    --bg:          #000000;
+    --bg-raised:   #0b0b1a;
+    --fg:          #d6d6d6;            /* corpo do texto: cinza claro, não ciano */
+    --fg-dim:      #aaaaaa;            /* EGA cinza */
+    --rule:        #0000aa;            /* EGA azul */
+    --heading:     #ffff55;            /* EGA amarelo */
+    --link:        #55ffff;            /* EGA ciano claro */
+    --link-visited:#ff55ff;
+    --link-hover:  rgba(85, 255, 255, 0.12);
+    --mark:        rgba(170, 85, 0, 0.7);
+    --selection:   #0000aa;
+    --selection-fg:#ffff55;
+
+    /* borda azul dupla dos painéis de jogo */
+    --well-top:    #5555ff;
+    --well-bottom: #5555ff;
+    --well-outline: #0000aa;
+    --well-shadow: none;
+    --texture:     none;
+
+    --env-bg:      #120c04;
+    --env:         #aa5500;            /* EGA marrom */
+    --env-def:     #5555ff;
+    --env-thm:     #aa5500;
+    --env-ax:      #ff55ff;
+
+    --tag-math:    #5555ff;
+    --tag-phys:    #55ffff;
+    --tag-phil:    #ff55ff;
+    --tag-games:   #55ff55;
+    --ok:          #55ff55;
+    --warn:        #ffff55;
+    --err:         #ff5555;
+
+    --lettrine-bg: #0000aa;
+    --lettrine-fg: #ffff55;
+
+    --diagram-filter: invert(1) brightness(1.2);
+    --diagram-blend:  screen;
+
+    /* índice de posts em pergaminho */
+    --scroll-bg:   #e8d9b0;
+    --scroll-fg:   #3a2a14;
+    --scroll-dim:  #7a5a30;
+    --scroll-link: #00007f;
+    --scroll-edge: #8a6a3a;
+
+    --hotkey-deco: none;
+    --hotkey-color: #ffffff;
+    --prompt:      #55ff55;
+}
+
+/* Aliases de compatibilidade: posts antigos com style="…var(--chalk-dim)…"
+   continuam funcionando nos dois temas. */
+:root {
+    --chalkboard-bg:    var(--bg);
+    --chalk-text:       var(--fg);
+    --chalk-dim:        var(--fg-dim);
+    --chalk-faint:      var(--rule);
+    --win98-bg:         var(--frame-bg);
+    --win98-highlight:  var(--frame-hi);
+    --win98-shadow:     var(--frame-lo);
+    --win98-dark-shadow:var(--frame-dark);
+    --win98-title-bg:   var(--title-bg);
+    --win98-title-text: var(--title-fg);
 }
 
 
@@ -83,15 +222,17 @@ html, body {
 }
 
 body {
-    background-color: var(--win98-bg);
+    background-color: var(--desk);
     font-family: var(--font-ui);
-    color: #000;
+    color: var(--frame-fg);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
 }
 
+::selection { background: var(--selection); color: var(--selection-fg); }
+
 :focus-visible {
-    outline: 1px dashed var(--gb-yellow);
+    outline: 1px dashed var(--link);
     outline-offset: 2px;
 }
 
@@ -117,15 +258,15 @@ body {
 .main-window    { grid-column: 2 / 3; min-height: 0; }
 
 
-/* --- 3. Chrome das janelas (Win98) ---------------------------------------- */
+/* --- 3. Chrome das janelas ------------------------------------------------ */
 .window {
-    background-color: var(--win98-bg);
-    border-top:    2px solid var(--win98-highlight);
-    border-left:   2px solid var(--win98-highlight);
-    border-right:  2px solid var(--win98-dark-shadow);
-    border-bottom: 2px solid var(--win98-dark-shadow);
-    box-shadow: inset -1px -1px 0 var(--win98-shadow),
-                inset  1px  1px 0 var(--win98-highlight);
+    background-color: var(--frame-bg);
+    border-top:    2px solid var(--frame-hi);
+    border-left:   2px solid var(--frame-hi);
+    border-right:  2px solid var(--frame-dark);
+    border-bottom: 2px solid var(--frame-dark);
+    box-shadow: inset -1px -1px 0 var(--frame-lo),
+                inset  1px  1px 0 var(--frame-hi);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -133,10 +274,10 @@ body {
 }
 
 .title-bar {
-    background: var(--win98-title-bg);
-    color: var(--win98-title-text);
+    background: var(--title-bg);
+    color: var(--title-fg);
     padding: 3px 5px;
-    font-family: var(--font-mono);
+    font-family: var(--title-font);
     font-weight: bold;
     font-size: 13px;
     display: flex;
@@ -155,16 +296,17 @@ body {
 
 .title-bar-controls {
     display: flex;
+    align-items: center;
     gap: 2px;
     flex-shrink: 0;
 }
 
 .btn {
-    background: var(--win98-bg);
-    border-top:    1px solid var(--win98-highlight);
-    border-left:   1px solid var(--win98-highlight);
-    border-right:  1px solid var(--win98-dark-shadow);
-    border-bottom: 1px solid var(--win98-dark-shadow);
+    background: var(--frame-bg);
+    border-top:    1px solid var(--frame-hi);
+    border-left:   1px solid var(--frame-hi);
+    border-right:  1px solid var(--frame-dark);
+    border-bottom: 1px solid var(--frame-dark);
     width: 16px;
     height: 14px;
     cursor: pointer;
@@ -173,52 +315,54 @@ body {
 .btn:active,
 .tui-btn:active,
 .tui-btn[aria-pressed="true"] {
-    border-top:    1px solid var(--win98-dark-shadow);
-    border-left:   1px solid var(--win98-dark-shadow);
-    border-right:  1px solid var(--win98-highlight);
-    border-bottom: 1px solid var(--win98-highlight);
+    border-top:    1px solid var(--frame-dark);
+    border-left:   1px solid var(--frame-dark);
+    border-right:  1px solid var(--frame-hi);
+    border-bottom: 1px solid var(--frame-hi);
 }
 
-/* Botão textual Win98 (barras de ferramenta do PDF, notebook, filtros) */
+/* Botão textual (barras do PDF, notebook, tema) */
 .tui-btn {
     font: bold 12px/1 var(--font-mono);
-    color: #000;
-    background: var(--win98-bg);
-    border-top:    1px solid var(--win98-highlight);
-    border-left:   1px solid var(--win98-highlight);
-    border-right:  1px solid var(--win98-dark-shadow);
-    border-bottom: 1px solid var(--win98-dark-shadow);
+    color: var(--frame-fg);
+    background: var(--frame-bg);
+    border-top:    1px solid var(--frame-hi);
+    border-left:   1px solid var(--frame-hi);
+    border-right:  1px solid var(--frame-dark);
+    border-bottom: 1px solid var(--frame-dark);
     padding: 4px 8px;
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
 }
-.tui-btn[disabled] { color: var(--win98-shadow); cursor: progress; }
+.tui-btn[disabled] { color: var(--frame-lo); cursor: progress; }
 .content-area a.tui-btn {               /* vence a regra genérica de links */
-    color: #000;
-    border-bottom: 1px solid var(--win98-dark-shadow);
-    background: var(--win98-bg);
+    color: var(--frame-fg);
+    border-bottom: 1px solid var(--frame-dark);
+    background: var(--frame-bg);
 }
 
 
-/* --- 4. Área de conteúdo (chalkboard) ------------------------------------- */
+/* --- 4. Área de conteúdo -------------------------------------------------- */
 .content-area {
     flex-grow: 1;
     min-height: 0;
-    background-color: var(--chalkboard-bg);
-    color: var(--chalk-text);
+    background-color: var(--bg);
+    background-image: var(--texture);
+    color: var(--fg);
     font-family: var(--font-serif);
     font-size: var(--fs-body);
     line-height: 1.6;
     padding: clamp(12px, 2.5vw, 28px);
     overflow-y: auto;
     overflow-x: hidden;
-    border: 2px solid var(--win98-shadow);
     margin: 4px;
-    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.5);
-    /* poeira de giz */
-    background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.05"/></svg>');
-    scrollbar-color: var(--chalk-faint) var(--chalkboard-bg);
+    border: 2px solid;
+    border-color: var(--well-top) var(--well-bottom) var(--well-bottom) var(--well-top);
+    outline: 1px solid var(--well-outline);
+    outline-offset: -5px;
+    box-shadow: var(--well-shadow);
+    scrollbar-color: var(--frame-lo) var(--bg);
 }
 
 /* Texto longo: limita a medida e centra a coluna de leitura. */
@@ -235,7 +379,8 @@ body {
     font-family: var(--font-mono);
     font-weight: normal;
     line-height: 1.3;
-    border-bottom: 1px dashed var(--chalk-dim);
+    color: var(--heading);
+    border-bottom: 1px dashed var(--env);
     padding-bottom: 5px;
     text-wrap: balance;
 }
@@ -255,29 +400,27 @@ body {
     text-decoration: none;
     border-bottom: 1px solid currentColor;
 }
-.content-area a:hover { background-color: rgba(250, 189, 47, 0.18); }
+.content-area a:visited { color: var(--link-visited); }
+.content-area a:hover { background-color: var(--link-hover); }
 
-/* Metadados do post (linha "Published: …") */
 .post-meta {
     font-family: var(--font-mono);
     font-size: var(--fs-small);
-    color: var(--chalk-dim);
+    color: var(--fg-dim);
 }
 
-/* Capitular */
 .lettrine {
     float: left;
     font-size: 3em;
     line-height: 1;
     padding: 0.1em 0.15em;
     margin: 0.05em 0.15em 0 0;
-    background-color: var(--win98-bg);
-    color: var(--win98-title-bg);
+    background-color: var(--lettrine-bg);
+    color: var(--lettrine-fg);
     font-family: var(--font-serif);
 }
 
-/* Parágrafo marcado (¶) */
-.pilcrow { color: var(--chalk-dim); }
+.pilcrow { color: var(--fg-dim); }
 
 
 /* --- 5. Navegação (sidebar) ----------------------------------------------- */
@@ -287,30 +430,37 @@ body {
     margin: 0;
 }
 .nav-menu li { margin-bottom: 10px; }
+.content-area .nav-menu a,
 .nav-menu a {
     display: block;
-    color: var(--chalk-text);
+    color: var(--fg);
     font-family: var(--font-mono);
     font-size: 1.05em;
     border-bottom: none;
 }
-.nav-menu a::before { content: "> "; color: var(--chalk-dim); }
-.nav-menu a[aria-current="page"] { color: var(--gb-yellow); }
+.nav-menu a::before { content: "> "; color: var(--prompt); }
+.nav-menu a:hover { background: var(--link-hover); }
+.nav-menu a[aria-current="page"] { color: var(--heading); }
 
-/* Botão de colapso (injetado por JS/layout.js; visível só no modo mobile) */
+/* Letra de atalho (injetada por JS/layout.js) */
+.hotkey {
+    text-decoration: var(--hotkey-deco);
+    color: var(--hotkey-color);
+    font-weight: bold;
+}
+
 .sidebar-toggle {
     display: none;
     font: bold 12px/1 var(--font-mono);
-    color: var(--win98-title-text);
+    color: var(--title-fg);
     background: transparent;
-    border: 1px solid var(--chalk-dim);
+    border: 1px solid currentColor;
     padding: 2px 6px;
     cursor: pointer;
 }
 
 
 /* --- 6. Matemática -------------------------------------------------------- */
-/* MathJax v3: display math do mesmo tamanho do texto e com rolagem própria */
 mjx-container[display="true"] {
     font-size: 1em !important;
     max-width: 100%;
@@ -320,41 +470,36 @@ mjx-container[display="true"] {
 }
 .MathJax_Display { font-size: 1em !important; }  /* MathJax v2 (legado) */
 
-/* Ambientes LaTeX: definição, teorema, lema, demonstração… */
 .latex-env {
     margin: 1.5em auto;
     padding: 10px 15px;
-    background-color: rgba(255, 255, 255, 0.03);
-    border-left: 3px solid var(--chalk-dim);
+    background-color: var(--env-bg);
+    border-left: 3px solid var(--env);
     line-height: 1.6;
     overflow-x: auto;
 }
 .env-title { font-weight: bold; margin-right: 0.5em; }
 
-/* \begin{theorem}: corpo em itálico */
 .latex-theorem .env-body { font-style: italic; }
-.latex-theorem   { border-left-color: var(--gb-yellow); }
-.latex-definition{ border-left-color: var(--gb-blue); }
-.latex-axiom     { border-left-color: var(--gb-purple); }
+.latex-theorem    { border-left-color: var(--env-thm); }
+.latex-definition { border-left-color: var(--env-def); }
+.latex-axiom      { border-left-color: var(--env-ax); }
 
-/* \begin{proof} … \qed */
-.latex-proof { border-left: 1px dotted var(--chalk-faint); background: none; }
+.latex-proof { border-left: 1px dotted var(--rule); background: none; }
 .latex-proof > .env-title { font-style: italic; font-weight: normal; }
 .latex-proof::after {
     content: "\220E";              /* ∎ */
     display: block;
     text-align: right;
-    color: var(--chalk-dim);
+    color: var(--fg-dim);
 }
 
-/* Epígrafe */
 .epigraph {
     font-style: italic;
-    color: var(--chalk-dim);
-    border-left: 3px solid var(--chalk-faint);
+    color: var(--fg-dim);
 }
 
-/* Diagramas TikZJax: inverte o SVG preto-sobre-branco para o quadro-negro */
+/* Diagramas TikZJax: preto sobre transparente; invertidos no tema escuro */
 .tikz-figure {
     display: flex;
     justify-content: center;
@@ -363,23 +508,19 @@ mjx-container[display="true"] {
     max-width: 100%;
 }
 .tikz-figure svg {
-    filter: invert(1) brightness(1.2);
-    mix-blend-mode: screen;
-    /* zoom (e não transform: scale) altera o tamanho de layout, então não
-       é preciso o padding de 50px para compensar; ajustável por figura
-       com style="--tikz-scale: 1.2" */
-    zoom: var(--tikz-scale, 1.4);
+    filter: var(--diagram-filter);
+    mix-blend-mode: var(--diagram-blend);
+    zoom: var(--tikz-scale, 1.4);   /* ajustável por figura: style="--tikz-scale: 1.2" */
     flex-shrink: 0;
 }
 
-/* Embeds do quiver (q.uiver.app) */
 .quiver-embed {
     width: 100%;
     max-width: 460px;
     height: 240px;
     border: none;
     border-radius: 8px;
-    filter: invert(1) brightness(1.2);
+    filter: var(--diagram-filter);
 }
 .diagram-center { text-align: center; margin: 20px auto; }
 .diagram-center svg { width: 100%; max-width: 500px; height: auto; margin: 10px 0; }
@@ -399,28 +540,28 @@ mjx-container[display="true"] {
     font-family: var(--font-mono);
     font-size: var(--fs-small);
     text-align: left;
-    color: #ccc;
+    color: var(--fg);
 }
 .tui-table th {
-    color: var(--chalk-dim);
+    color: var(--fg-dim);
     font-weight: normal;
     padding: 8px 12px 8px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 1px solid var(--rule);
 }
 .tui-table td {
     padding: 8px 12px 8px 0;
-    border-bottom: 1px dotted rgba(255, 255, 255, 0.1);
+    border-bottom: 1px dotted var(--rule);
     vertical-align: top;
 }
 .tui-table tr:last-child td { border-bottom: none; }
 
 .compare-table { width: 100%; font-size: 0.95em; margin-top: 0.5em; }
-.compare-table th { text-align: left; border-bottom: 1px dashed var(--chalk-dim); padding: 4px 10px 4px 0; }
+.compare-table th { text-align: left; border-bottom: 1px dashed var(--fg-dim); padding: 4px 10px 4px 0; }
 .compare-table td { padding: 4px 10px 4px 0; vertical-align: top; }
 
-.status-running { color: var(--gb-green); }
-.status-waiting { color: var(--gb-yellow); }
-.status-done    { color: var(--chalk-dim); }
+.status-running { color: var(--ok); }
+.status-waiting { color: var(--warn); }
+.status-done    { color: var(--fg-dim); }
 
 .content-area code,
 .content-area pre,
@@ -429,12 +570,17 @@ mjx-container[display="true"] {
     font-size: 0.88em;
 }
 .content-area :not(pre) > code {
-    background: var(--chalkboard-bg-1);
+    background: var(--bg-raised);
     padding: 0.1em 0.35em;
 }
+.content-area kbd {
+    padding: 0 0.35em;
+    border: 1px solid var(--fg-dim);
+    border-bottom-width: 2px;
+}
 .content-area pre {
-    background: var(--chalkboard-bg-1);
-    border: 1px solid var(--chalk-faint);
+    background: var(--bg-raised);
+    border: 1px solid var(--rule);
     padding: 12px 14px;
     overflow-x: auto;
     line-height: 1.45;
@@ -457,16 +603,16 @@ mjx-container[display="true"] {
 
 .tag-btn {
     font: inherit;
-    color: var(--chalk-dim);
+    color: var(--fg-dim);
     background: transparent;
-    border: 1px solid var(--chalk-faint);
+    border: 1px solid var(--rule);
     padding: 2px 8px;
     cursor: pointer;
 }
 .tag-btn[aria-pressed="true"] {
-    color: var(--chalkboard-bg);
-    background: var(--tag-color, var(--chalk-text));
-    border-color: var(--tag-color, var(--chalk-text));
+    color: var(--bg);
+    background: var(--tag-color, var(--fg));
+    border-color: var(--tag-color, var(--fg));
 }
 
 .search-box {
@@ -474,64 +620,74 @@ mjx-container[display="true"] {
     align-items: center;
     gap: 6px;
     flex: 1 1 200px;
-    border: 1px solid var(--chalk-faint);
+    border: 1px solid var(--rule);
     padding: 2px 8px;
 }
-.search-box::before { content: "/"; color: var(--chalk-dim); }
+.search-box::before { content: "/"; color: var(--prompt); }
 .search-box input {
     flex: 1;
     min-width: 0;
     background: transparent;
     border: none;
-    color: var(--chalk-text);
+    color: var(--fg);
     font: inherit;
     outline: none;
 }
-.search-box:focus-within { border-color: var(--gb-yellow); }
+.search-box:focus-within { border-color: var(--link); }
 
 .index-status {
     font-family: var(--font-mono);
     font-size: var(--fs-small);
-    color: var(--chalk-dim);
+    color: var(--fg-dim);
 }
 
+/* A lista de posts. No tema britannia vira um pergaminho. */
 .terminal-index {
     list-style: none;
-    padding-left: 0;
     margin-top: 15px;
+    padding: 0;
+    background: var(--scroll-bg);
+    color: var(--scroll-fg);
+    border-top: 4px double var(--scroll-edge);
+    border-bottom: 4px double var(--scroll-edge);
 }
+[data-theme="britannia"] .terminal-index { padding: 10px 16px 2px; }
+
 .terminal-index li {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 4px 15px;
     margin-bottom: 12px;
-    border-bottom: 1px dotted rgba(255, 255, 255, 0.1);
+    border-bottom: 1px dotted color-mix(in srgb, var(--scroll-dim) 40%, transparent);
     padding-bottom: 6px;
 }
+.terminal-index li:last-child { border-bottom: none; }
 .terminal-index .post-date {
     font-family: var(--font-mono);
     font-size: var(--fs-small);
-    color: var(--chalk-dim);
-    min-width: 10ch;              /* YYYY-MM-DD */
+    color: var(--scroll-dim);
+    min-width: 10ch;              /* AAAA-MM-DD */
 }
-.terminal-index .post-title {
+.content-area .terminal-index .post-title {
     flex: 1 1 20ch;
+    color: var(--scroll-link);
     border-bottom: none;
 }
 .terminal-index .post-title:hover { text-decoration: underline; background: none; }
 .terminal-index .post-flags {
     font-family: var(--font-mono);
     font-size: 0.85em;
-    color: var(--chalk-dim);
+    color: var(--scroll-dim);
     text-align: right;
     white-space: nowrap;
 }
+.terminal-index .dim { color: var(--scroll-dim); }
 .terminal-index .post-desc {
     flex-basis: 100%;
     margin: 0 0 0 calc(10ch + 15px);
     font-size: var(--fs-small);
-    color: var(--chalk-dim);
+    color: var(--scroll-dim);
 }
 
 .flag-math  { color: var(--tag-math); }
@@ -539,8 +695,14 @@ mjx-container[display="true"] {
 .flag-phil  { color: var(--tag-phil); }
 .flag-games { color: var(--tag-games); }
 
+/* No pergaminho, as flags usam as cores escuras da VGA para ter contraste */
+[data-theme="britannia"] .terminal-index {
+    --tag-math: #00007f; --tag-phys: #006060; --tag-phil: #7f007f; --tag-games: #7f3f00;
+    --mark: rgba(170, 85, 0, 0.3);
+}
+
 mark {
-    background: rgba(250, 189, 47, 0.3);
+    background: var(--mark);
     color: inherit;
 }
 
@@ -548,8 +710,8 @@ mark {
 /* --- 9. Leitor de PDF ----------------------------------------------------- */
 .pdf-viewer {
     margin: 1.5em auto;
-    border: 1px solid var(--chalk-faint);
-    background: var(--chalkboard-bg-1);
+    border: 1px solid var(--rule);
+    background: var(--bg-raised);
 }
 .pdf-viewer .pdf-bar {
     display: flex;
@@ -557,21 +719,21 @@ mark {
     align-items: center;
     gap: 6px;
     padding: 4px;
-    background: var(--win98-bg);
-    border-bottom: 1px solid var(--win98-dark-shadow);
+    background: var(--frame-bg);
+    border-bottom: 1px solid var(--frame-dark);
 }
 .pdf-viewer .pdf-label {
     flex: 1 1 auto;
     min-width: 0;
     font: bold 12px var(--font-mono);
-    color: #000;
+    color: var(--frame-fg);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     padding-left: 4px;
 }
 
-/* Modal: uma janela Win98 sobre o quadro-negro */
+/* Modal: uma janela sobre a página */
 .pdf-dialog {
     width: min(1100px, 94vw);
     height: 92vh;
@@ -582,7 +744,7 @@ mark {
     border: none;
     background: transparent;
 }
-.pdf-dialog::backdrop { background: rgba(29, 32, 33, 0.75); }
+.pdf-dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
 .pdf-window { height: 100%; }
 .pdf-window .pdf-bar {
     display: flex;
@@ -594,9 +756,8 @@ mark {
 .pdf-window iframe {
     flex: 1;
     width: 100%;
-    border: 2px solid var(--win98-shadow);
-    border-right-color: var(--win98-highlight);
-    border-bottom-color: var(--win98-highlight);
+    border: 2px solid;
+    border-color: var(--frame-lo) var(--frame-hi) var(--frame-hi) var(--frame-lo);
     background: #525659;
 }
 
@@ -604,7 +765,7 @@ mark {
 /* --- 10. Notebooks -------------------------------------------------------- */
 .notebook {
     margin: 1.5em auto;
-    border: 1px solid var(--chalk-faint);
+    border: 1px solid var(--rule);
 }
 .notebook .nb-bar {
     display: flex;
@@ -612,21 +773,22 @@ mark {
     align-items: center;
     gap: 6px;
     padding: 4px;
-    background: var(--win98-bg);
-    border-bottom: 1px solid var(--win98-dark-shadow);
+    background: var(--frame-bg);
+    border-bottom: 1px solid var(--frame-dark);
 }
 .notebook .nb-label {
     flex: 1 1 auto;
     font: bold 12px var(--font-mono);
-    color: #000;
+    color: var(--frame-fg);
     padding-left: 4px;
 }
 .notebook .nb-status {
     font: 12px var(--font-mono);
-    color: var(--win98-dark-shadow);
+    color: var(--frame-fg);
+    opacity: 0.75;
 }
 .nb-cell { padding: 0 12px; }
-.nb-cell + .nb-cell { border-top: 1px dotted var(--chalk-faint); }
+.nb-cell + .nb-cell { border-top: 1px dotted var(--rule); }
 .nb-markdown { padding-top: 4px; padding-bottom: 4px; }
 
 .nb-code {
@@ -643,13 +805,13 @@ mark {
     cursor: pointer;
     font-family: var(--font-mono);
     font-size: 0.8em;
-    color: var(--gb-blue);
+    color: var(--tag-math);
     text-align: right;
     padding-top: 13px;
 }
-.nb-prompt:hover { color: var(--gb-yellow); }
+.nb-prompt:hover { color: var(--link); }
 .nb-code pre { margin: 0; }
-.nb-code pre[contenteditable="true"] { border-color: var(--gb-yellow); outline: none; }
+.nb-code pre[contenteditable]:not([contenteditable="false"]) { border-color: var(--link); outline: none; }
 .nb-output {
     grid-column: 2;
     font-family: var(--font-mono);
@@ -659,12 +821,48 @@ mark {
     padding-top: 6px;
 }
 .nb-output img { max-width: 100%; height: auto; background: #fff; }
-.nb-output .nb-err { color: var(--gb-red); }
+.nb-output .nb-err { color: var(--err); }
 .nb-output:empty { display: none; }
 
 
-/* --- 11. Utilitários ------------------------------------------------------ */
-.dim    { color: var(--chalk-dim); }
+/* --- 11. Extras de tema: alternância, lua, runas --------------------------- */
+.theme-btn {
+    font: bold 11px/1 var(--font-mono);
+    color: var(--title-fg);
+    background: transparent;
+    border: 1px solid currentColor;
+    padding: 2px 6px;
+    margin-right: 4px;
+    cursor: pointer;
+}
+.theme-btn:hover { background: rgba(255, 255, 255, 0.15); }
+
+.moon {
+    font: 11px var(--font-mono);
+    color: var(--title-fg);
+    opacity: 0.85;
+    margin-right: 6px;
+    white-space: nowrap;
+}
+.moon svg { vertical-align: -2px; margin-right: 4px; }
+
+.runic {
+    font-family: var(--font-runic);
+    color: var(--env);
+    letter-spacing: 0.3em;
+    margin: 2px 0 0;
+}
+
+/* Elementos exclusivos de cada tema */
+[data-theme="paper"] .moon,
+[data-theme="paper"] .runic,
+:root:not([data-theme]) .moon,
+:root:not([data-theme]) .runic,
+.runes-missing .runic { display: none; }
+
+
+/* --- 12. Utilitários ------------------------------------------------------ */
+.dim    { color: var(--fg-dim); }
 .mono   { font-family: var(--font-mono); }
 .center { text-align: center; }
 .visually-hidden {
@@ -676,7 +874,7 @@ mark {
 }
 
 
-/* --- 12. Responsivo ------------------------------------------------------- */
+/* --- 13. Responsivo, movimento reduzido, impressão ------------------------- */
 /* Em telas estreitas o tiling vira uma pilha; a página rola como um todo
    (e não cada janela), e a sidebar colapsa numa barra de status. */
 @media (max-width: 860px) {
@@ -701,19 +899,18 @@ mark {
         margin: 2px;
     }
 
-    /* Sidebar como barra de status colapsável */
     .sidebar-window { position: sticky; top: 0; z-index: 10; }
     .sidebar-toggle { display: inline-block; }
     .sidebar-window.is-collapsed > :not(.title-bar) { display: none; }
     .sidebar-window .content-area { max-height: 60vh; overflow-y: auto; }
 
     .title-bar-controls .btn { display: none; }
+    .moon .moon-label { display: none; }
 
     .terminal-index .post-desc { margin-left: 0; }
 
     .tikz-figure svg { zoom: var(--tikz-scale-mobile, 1); }
     .pdf-dialog { width: 100vw; height: 100dvh; }
-    .pdf-window .title-bar-controls .tui-btn { display: inline-block; }
 }
 
 @media (max-width: 480px) {
@@ -727,10 +924,11 @@ mark {
 }
 
 @media print {
+    :root { --diagram-filter: none; --diagram-blend: normal; }
     body, .content-area { background: #fff !important; color: #000 !important; }
     .desktop-grid { display: block; height: auto; }
-    .sidebar-window, .title-bar, .pdf-viewer, .nb-bar { display: none !important; }
-    .window, .content-area { border: none; box-shadow: none; overflow: visible; }
-    .tikz-figure svg, .quiver-embed { filter: none; mix-blend-mode: normal; }
-    .content-area a { color: #000; }
+    .sidebar-window, .title-bar, .pdf-viewer, .nb-bar, .runic { display: none !important; }
+    .window, .content-area { border: none; outline: none; box-shadow: none; overflow: visible; }
+    .content-area a, .content-area h2, .content-area h3 { color: #000; }
+    .terminal-index { background: none; border: none; }
 }
