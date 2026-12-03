@@ -134,7 +134,7 @@ def git_date(path: Path) -> str | None:
 def parse_post(path: Path) -> tuple[dict, dict] | None:
     p = PostParser()
     p.feed(path.read_text(encoding="utf-8"))
-    if p.meta.get("ludens:status", "").lower() == "draft":
+    if p.meta.get("ludens:status", "").lower() in ("draft", "page", "hidden"):
         return None
 
     raw_text = squash(" ".join(p.text))

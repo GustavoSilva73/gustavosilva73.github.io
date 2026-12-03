@@ -23,26 +23,6 @@
    "minutes": 52,
    "pdf": "https://gustavosilva73.github.io/Ludens_Archive/01_geometria/mathesisreinterpreted.pdf",
    "notebook": false
-  },
-  {
-   "url": "Posts/about.html",
-   "title": "whoami",
-   "date": "2026-10-03",
-   "tags": [],
-   "description": "",
-   "minutes": 3,
-   "pdf": null,
-   "notebook": false
-  },
-  {
-   "url": "Posts/blankpost.html",
-   "title": "Post Title",
-   "date": "2026-10-02",
-   "tags": [],
-   "description": "",
-   "minutes": 1,
-   "pdf": null,
-   "notebook": false
   }
  ]
 }
