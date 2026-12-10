@@ -2,6 +2,20 @@
  "version": 1,
  "posts": [
   {
+   "url": "Posts/einstein.html",
+   "title": "What the Falling Passenger Cannot See",
+   "date": "2026-12-10",
+   "tags": [
+    "phys",
+    "math",
+    "phil"
+   ],
+   "description": "Einstein's equations are a condition on the 2-jet of the metric. Horizons, time loops and energy are not. On what a jet can see, and what it cannot, with notes on a treatise on the field equations.",
+   "minutes": 16,
+   "pdf": "https://gustavosilva73.github.io/Ludens_Archive/02_fisica/einstein.pdf",
+   "notebook": false
+  },
+  {
    "url": "Posts/ergodic.html",
    "title": "To Play Is Not to Watch",
    "date": "2026-11-27",
