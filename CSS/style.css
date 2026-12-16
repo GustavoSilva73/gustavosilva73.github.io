@@ -1,11 +1,17 @@
 /* ==========================================================================
    style.css — The Ludens Topoï
-   i3wm tiling · janelas Win98 · tipografia de preprint · dois temas
+   Dois temas: Oxford Classic (claro) e prancha técnica (escuro),
+   com notas laterais nos dois
 
-   Temas (atributo data-theme em <html>, definido por JS/theme.js):
-     paper      Win98 autêntico: cinza #c0c0c0, barra azul-marinho, papel.
-     britannia  PC de RPG dos anos 80/90: paleta EGA de 16 cores, moldura de
-                pedra, índice em pergaminho, runas e fase da lua.
+   Temas (atributo data-theme em <html>, definido por JS/theme.js; os nomes
+   dos slots continuam os mesmos para o JS não precisar mudar):
+     paper      Claro: papel creme, tinta quase preta, azul Oxford e vinho.
+     prancha    Escuro: papel heliográfico quadriculado, traço claro e
+                anotações em amarelo, com molduras e rótulos de desenho técnico.
+
+   O estilo anterior (Win98 + britannia EGA) está guardado no projeto em
+   claude/backup/style-win98-britannia.css. Para voltar, basta trocar o arquivo
+   (e o JS/theme.js pela versão de 2026-12-11).
 
    Para criar um tema novo, copie um bloco [data-theme="…"] da seção 0 e
    troque os valores; nada abaixo dela usa cores fixas.
@@ -13,8 +19,8 @@
    Índice
      0. Tokens e temas
      1. Base
-     2. Grid de tiling (i3wm)
-     3. Chrome das janelas
+     2. Grid da página
+     3. Molduras (antigas janelas)
      4. Área de conteúdo
      5. Navegação (sidebar)
      6. Matemática: MathJax, ambientes LaTeX, diagramas
@@ -25,193 +31,217 @@
     11. Extras de tema: alternância, lua, runas
     12. Utilitários
     13. Responsivo, movimento reduzido, impressão
+    14. Notas laterais (JS/sidenotes.js)
+    15. Estrutura do tema prancha
    ========================================================================== */
 
 
 /* --- 0. Tokens e temas ---------------------------------------------------- */
 
-/* Fonte bitmap opcional para barras de título e menus (auto-hospedada).
-   Ex.: "Px437 IBM VGA 8x16" do Ultimate Oldschool PC Font Pack (int10h.org,
-   CC BY-SA 4.0). Copie o .woff para Fonts/ e descomente:
+/* Fonte opcional auto-hospedada. EB Garamond (SIL Open Font License) é a mais
+   próxima do visual de referência. Copie os .woff2 para Fonts/ e descomente:
 @font-face {
-    font-family: "Px437 IBM VGA 8x16";
-    src: url("../Fonts/Px437_IBM_VGA_8x16.woff") format("woff");
-    font-display: swap;
+    font-family: "EB Garamond";
+    src: url("../Fonts/EBGaramond-Regular.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: "EB Garamond";
+    src: url("../Fonts/EBGaramond-Italic.woff2") format("woff2");
+    font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+    font-family: "EB Garamond";
+    src: url("../Fonts/EBGaramond-SemiBold.woff2") format("woff2");
+    font-weight: 600; font-style: normal; font-display: swap;
 }
 */
 
 :root {
     /* Fontes: só pilhas de sistema; nada é baixado de terceiros. */
+    --font-serif: "EB Garamond", Garamond, "Adobe Garamond Pro", "Sabon",
+                  "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
+                  Palatino, "URW Palladio L", "P052", Georgia, serif;
     --font-mono:  "JetBrains Mono", "IBM Plex Mono", "DejaVu Sans Mono",
                   ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
-    --font-serif: Charter, "Bitstream Charter", "Sitka Text", "Iowan Old Style",
-                  "Source Serif 4", Cambria, Georgia, serif;
-    --font-ui:    Tahoma, "MS Sans Serif", "DejaVu Sans", sans-serif;
-    --font-pixel: "Px437 IBM VGA 8x16", var(--font-mono);
+    --font-ui:    var(--font-serif);
+    --font-pixel: var(--font-serif);
     --font-runic: "Noto Sans Runic", "Segoe UI Historic", "Junicode",
                   "Apple Symbols", serif;
 
-    /* Escala tipográfica fluida (360px → 1440px) */
-    --fs-body:  clamp(1rem, 0.9rem + 0.3vw, 1.3rem);   /* cresce até ~21px em telas largas */
-    --fs-small: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
-    --fs-h1:    clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
-    --fs-h2:    clamp(1.2rem, 1.05rem + 0.7vw, 1.6rem);
-    --fs-h3:    clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+    /* Escala tipográfica fluida: ~17px no celular, ~19px a 1440px e no
+       máximo ~20px em monitores muito largos. */
+    --fs-body:  clamp(1.02rem, 0.95rem + 0.25vw, 1.25rem);
+    --fs-small: clamp(0.86rem, 0.83rem + 0.12vw, 0.95rem);
+    --fs-h1:    clamp(2rem, 1.5rem + 2.2vw, 3.6rem);
+    --fs-h2:    clamp(1.4rem, 1.2rem + 0.9vw, 2rem);
+    --fs-h3:    clamp(0.8rem, 0.78rem + 0.12vw, 0.9rem);   /* rótulo em versalete */
 
-    /* Largura do texto. Padrão: a janela inteira. O botão [↔] (JS/theme.js)
-       alterna para uma coluna de leitura (data-width="column" em <html>). */
-    --measure: 100%;
-    --measure-column: 46rem;
-    --gap: 8px;
+    /* Medida do texto: cresce com a tela, de 42rem (~670px) até 64rem
+       (~1020px, por volta de 2400px de largura), e nunca passa da coluna
+       disponível. O botão [↔]/[▯] (JS/theme.js) alterna para uma coluna
+       fixa de leitura. A página inteira também acompanha a tela. */
+    --measure: clamp(42rem, 34rem + 22vw, 64rem);
+    --measure-column: 40rem;
+    --gap: clamp(16px, 3vw, 64px);
+    --page-max: clamp(1100px, 82vw, 1800px);
 }
 
-/* ---- Tema: papel (claro) — Windows 98 + preprint ------------------------ */
+/* ---- Tema claro: papel creme e azul Oxford ------------------------------ */
 :root,
 [data-theme="paper"] {
     color-scheme: light;
 
-    --desk:        #008080;            /* o verde-azulado da área de trabalho */
-    --frame-bg:    #c0c0c0;
-    --frame-fg:    #000000;
-    --frame-hi:    #ffffff;
-    --frame-lo:    #808080;
-    --frame-dark:  #000000;
-    --title-bg:    linear-gradient(90deg, #000080, #1084d0);
-    --title-fg:    #ffffff;
-    --title-font:  var(--font-mono);
+    --desk:        #f6f2e8;            /* a página inteira é papel */
+    --desk-image:  none;
+    --frame-bg:    transparent;
+    --frame-fg:    #1f1d1a;
+    --frame-hi:    #d8d0be;
+    --frame-lo:    #b9ae96;
+    --frame-dark:  #002147;
+    --title-bg:    transparent;
+    --title-fg:    #6b6457;
+    --title-font:  var(--font-serif);
 
-    --bg:          #f6f3ea;            /* papel */
-    --bg-raised:   #ece7d8;
-    --fg:          #1c1b18;
-    --fg-dim:      #5f5a50;
-    --rule:        #c9c1ad;
-    --heading:     #000000;
-    --link:        #000080;
-    --link-visited:#800080;
-    --link-hover:  rgba(0, 0, 128, 0.08);
-    --mark:        rgba(255, 255, 85, 0.6);
-    --selection:   #000080;
-    --selection-fg:#ffffff;
+    --bg:          #f6f2e8;
+    --bg-raised:   #efe9db;
+    --fg:          #1f1d1a;
+    --fg-dim:      #6b6457;
+    --rule:        #d8d0be;
+    --heading:     #002147;            /* azul Oxford */
+    --accent:      #7a1f2b;            /* vinho: rótulos e capitulares */
+    --link:        #002147;
+    --link-visited:#4b2a5c;
+    --link-hover:  rgba(0, 33, 71, 0.06);
+    --mark:        rgba(196, 160, 80, 0.35);
+    --selection:   #002147;
+    --selection-fg:#f6f2e8;
 
-    /* campo "afundado" do Win98 */
-    --well-top:    #808080;
-    --well-bottom: #ffffff;
+    --well-top:    transparent;
+    --well-bottom: transparent;
     --well-outline: transparent;
-    --well-shadow: inset 1px 1px 0 #000;
-    --texture:     url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23n)" opacity="0.035"/></svg>');
+    --well-shadow: none;
+    --texture:     none;
 
-    --env-bg:      rgba(0, 0, 0, 0.035);
-    --env:         #808080;
-    --env-def:     #000080;
-    --env-thm:     #800000;
-    --env-ax:      #800080;
+    --env-bg:      transparent;
+    --env:         #b9ae96;
+    --env-def:     #002147;
+    --env-thm:     #7a1f2b;
+    --env-ax:      #4b2a5c;
 
-    /* VGA: as 8 cores escuras */
-    --tag-math:    #000080;
-    --tag-phys:    #008080;
-    --tag-phil:    #800080;
-    --tag-games:   #804000;
-    --ok:          #008000;
-    --warn:        #806000;
-    --err:         #a00000;
+    --tag-math:    #002147;
+    --tag-phys:    #2f5d50;
+    --tag-phil:    #7a1f2b;
+    --tag-games:   #8a5a12;
+    --ok:          #2f5d50;
+    --warn:        #8a5a12;
+    --err:         #9b1c1c;
 
-    --lettrine-bg: #000080;
-    --lettrine-fg: #ffffff;
-    /* capitular em pixels: ladrilho cinza em relevo, letra azul-marinho */
-    --lc-bg:       #c0c0c0;
-    --lc-fg:       #000080;
-    --lc-shadow:   #808080;
-    --lc-border:   2px solid;
-    --lc-border-color: #ffffff #404040 #404040 #ffffff;
+    --lettrine-bg: transparent;
+    --lettrine-fg: #7a1f2b;
+    --lc-bg:       transparent;
+    --lc-fg:       #7a1f2b;
+    --lc-shadow:   transparent;
+    --lc-border:   0;
+    --lc-border-color: transparent;
     --lc-outline:  transparent;
 
-    --diagram-filter: none;            /* TikZ/quiver já são escuros sobre claro */
+    --diagram-filter: none;
     --diagram-blend:  multiply;
 
-    /* índice de posts: sem pergaminho neste tema */
     --scroll-bg:   transparent;
     --scroll-fg:   var(--fg);
     --scroll-dim:  var(--fg-dim);
     --scroll-link: var(--link);
-    --scroll-edge: transparent;
+    --scroll-edge: var(--heading);
 
-    --hotkey-deco: underline;          /* mnemônico sublinhado, como nos menus do Win98 */
+    --hotkey-deco: none;
     --hotkey-color: inherit;
-    --prompt:      var(--fg-dim);
+    --prompt:      var(--accent);
 }
 
-/* ---- Tema: britannia (escuro) — EGA, pedra e pergaminho ----------------- */
+/* ---- Tema escuro: prancha técnica --------------------------------------- */
+/* Papel heliográfico quadriculado, traço claro, notas em amarelo. A estrutura
+   própria deste tema (molduras, carimbos, rótulos em mono) está na seção 15.
+   "britannia" continua aceito como sinônimo, para páginas antigas. */
+[data-theme="prancha"],
 [data-theme="britannia"] {
     color-scheme: dark;
 
-    --desk:        #14110e;
-    --frame-bg:    #6b6156;            /* pedra */
-    --frame-fg:    #f0e6cc;
-    --frame-hi:    #a39684;
-    --frame-lo:    #3e3730;
-    --frame-dark:  #1e1a16;
-    --title-bg:    #2e2924;
-    --title-fg:    #e8d9b0;
-    --title-font:  var(--font-pixel);
+    /* Fontes do tema: sem serifa e mono, ainda só pilhas de sistema. */
+    --font-serif: "IBM Plex Sans", Inter, "Segoe UI", Roboto, "Helvetica Neue",
+                  "DejaVu Sans", Arial, sans-serif;
+    --font-cond:  "IBM Plex Sans Condensed", "Roboto Condensed", "Arial Narrow",
+                  "DejaVu Sans Condensed", sans-serif;
+    --fs-body:    clamp(0.98rem, 0.92rem + 0.2vw, 1.14rem);
 
-    --bg:          #000000;
-    --bg-raised:   #0b0b1a;
-    --fg:          #d6d6d6;            /* corpo do texto: cinza claro, não ciano */
-    --fg-dim:      #aaaaaa;            /* EGA cinza */
-    --rule:        #0000aa;            /* EGA azul */
-    --heading:     #ffff55;            /* EGA amarelo */
-    --link:        #55ffff;            /* EGA ciano claro */
-    --link-visited:#ff55ff;
-    --link-hover:  rgba(85, 255, 255, 0.12);
-    --mark:        rgba(170, 85, 0, 0.7);
-    --selection:   #0000aa;
-    --selection-fg:#ffff55;
+    --desk:        #173f6e;
+    --desk-image:  linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    --frame-bg:    transparent;
+    --frame-fg:    #eaf1fa;
+    --frame-hi:    rgba(234, 241, 250, 0.35);
+    --frame-lo:    rgba(234, 241, 250, 0.5);
+    --frame-dark:  #eaf1fa;
+    --title-bg:    transparent;
+    --title-fg:    #a9c4e4;
+    --title-font:  var(--font-mono);
 
-    /* borda azul dupla dos painéis de jogo */
-    --well-top:    #5555ff;
-    --well-bottom: #5555ff;
-    --well-outline: #0000aa;
+    --bg:          #173f6e;
+    --bg-raised:   rgba(255, 255, 255, 0.07);
+    --fg:          #eaf1fa;
+    --fg-dim:      #a9c4e4;
+    --rule:        rgba(234, 241, 250, 0.35);
+    --heading:     #ffffff;
+    --accent:      #ffe9a8;            /* amarelo de anotação */
+    --link:        #ffffff;
+    --link-visited:#d6e4f5;
+    --link-hover:  rgba(255, 255, 255, 0.08);
+    --mark:        rgba(255, 233, 168, 0.28);
+    --selection:   #ffe9a8;
+    --selection-fg:#173f6e;
+
+    --well-top:    transparent;
+    --well-bottom: transparent;
+    --well-outline: transparent;
     --well-shadow: none;
     --texture:     none;
 
-    --env-bg:      #120c04;
-    --env:         #aa5500;            /* EGA marrom */
-    --env-def:     #5555ff;
-    --env-thm:     #aa5500;
-    --env-ax:      #ff55ff;
+    --env-bg:      transparent;
+    --env:         #a9c4e4;
+    --env-def:     #9fd3ff;
+    --env-thm:     #ffe9a8;
+    --env-ax:      #f7b7c8;
 
-    --tag-math:    #5555ff;
-    --tag-phys:    #55ffff;
-    --tag-phil:    #ff55ff;
-    --tag-games:   #55ff55;
-    --ok:          #55ff55;
-    --warn:        #ffff55;
-    --err:         #ff5555;
+    --tag-math:    #9fd3ff;
+    --tag-phys:    #8fe3c8;
+    --tag-phil:    #f7b7c8;
+    --tag-games:   #ffd38a;
+    --ok:          #8fe3c8;
+    --warn:        #ffe9a8;
+    --err:         #ff9a9a;
 
-    --lettrine-bg: #0000aa;
-    --lettrine-fg: #ffff55;
-    /* capitular em pixels: painel preto com borda azul dupla, letra amarela
-       com sombra marrom — as cores das telas de título EGA */
-    --lc-bg:       #000000;
-    --lc-fg:       #ffff55;
-    --lc-shadow:   #aa5500;
-    --lc-border:   2px solid;
-    --lc-border-color: #5555ff;
-    --lc-outline:  #0000aa;
+    --lettrine-bg: transparent;
+    --lettrine-fg: #ffe9a8;
+    --lc-bg:       transparent;
+    --lc-fg:       #ffe9a8;
+    --lc-shadow:   transparent;
+    --lc-border:   0;
+    --lc-border-color: transparent;
+    --lc-outline:  transparent;
 
-    --diagram-filter: invert(1) brightness(1.2);
+    --diagram-filter: invert(1);
     --diagram-blend:  screen;
 
-    /* índice de posts em pergaminho */
-    --scroll-bg:   #e8d9b0;
-    --scroll-fg:   #3a2a14;
-    --scroll-dim:  #7a5a30;
-    --scroll-link: #00007f;
-    --scroll-edge: #8a6a3a;
+    --scroll-bg:   transparent;
+    --scroll-fg:   var(--fg);
+    --scroll-dim:  var(--fg-dim);
+    --scroll-link: var(--link);
+    --scroll-edge: var(--fg);
 
     --hotkey-deco: none;
-    --hotkey-color: #ffffff;
-    --prompt:      #55ff55;
+    --hotkey-color: inherit;
+    --prompt:      var(--accent);
 }
 
 /* Aliases de compatibilidade: posts antigos com style="…var(--chalk-dim)…"
@@ -221,7 +251,7 @@
     --chalk-text:       var(--fg);
     --chalk-dim:        var(--fg-dim);
     --chalk-faint:      var(--rule);
-    --win98-bg:         var(--frame-bg);
+    --win98-bg:         var(--bg-raised);
     --win98-highlight:  var(--frame-hi);
     --win98-shadow:     var(--frame-lo);
     --win98-dark-shadow:var(--frame-dark);
@@ -236,13 +266,16 @@
 html, body {
     margin: 0;
     padding: 0;
-    height: 100%;
 }
 
 body {
     background-color: var(--desk);
-    font-family: var(--font-ui);
-    color: var(--frame-fg);
+    background-image: var(--desk-image, none);
+    background-size: 24px 24px;
+    font-family: var(--font-serif);
+    color: var(--fg);
+    font-kerning: normal;
+    font-variant-ligatures: common-ligatures;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
 }
@@ -250,30 +283,29 @@ body {
 ::selection { background: var(--selection); color: var(--selection-fg); }
 
 :focus-visible {
-    outline: 1px dashed var(--link);
-    outline-offset: 2px;
+    outline: 1px solid var(--link);
+    outline-offset: 3px;
 }
 
 
-/* --- 2. Grid de tiling (i3wm) --------------------------------------------- */
+/* --- 2. Grid da página ---------------------------------------------------- */
+/* O tiling vira uma página de livro: cabeçalho no alto, índice lateral à
+   esquerda e o texto ao lado. A página rola como um todo. */
 .desktop-grid {
     display: grid;
-    grid-template-columns: minmax(220px, 1fr) 2fr;
+    grid-template-columns: minmax(200px, 17rem) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
-    gap: var(--gap);
-    padding: var(--gap);
-    height: 100vh;
-    height: 100dvh;
+    column-gap: var(--gap);
+    max-width: var(--page-max);
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 56px) 64px;
 }
 
-/* Telas largas: sidebar de largura fixa, o resto vai para o texto. */
-@media (min-width: 1400px) {
-    .desktop-grid { grid-template-columns: clamp(260px, 16vw, 360px) 1fr; }
-}
-
-/* Páginas sem janela de cabeçalho (posts): uma única linha. */
 .desktop-grid:not(:has(> .header-window)) {
     grid-template-rows: 1fr;
+    padding-top: clamp(24px, 4vw, 56px);
 }
 
 .header-window  { grid-column: 1 / -1; }
@@ -281,34 +313,33 @@ body {
 .main-window    { grid-column: 2 / 3; min-height: 0; }
 
 
-/* --- 3. Chrome das janelas ------------------------------------------------ */
+/* --- 3. Molduras (antigas janelas) ---------------------------------------- */
+/* As "janelas" perdem o relevo: viram blocos de página separados por filetes. */
 .window {
-    background-color: var(--frame-bg);
-    border-top:    2px solid var(--frame-hi);
-    border-left:   2px solid var(--frame-hi);
-    border-right:  2px solid var(--frame-dark);
-    border-bottom: 2px solid var(--frame-dark);
-    box-shadow: inset -1px -1px 0 var(--frame-lo),
-                inset  1px  1px 0 var(--frame-hi);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
     min-width: 0;
 }
 
+/* A barra de título vira um cabeçalho corrido, em versalete. */
 .title-bar {
     background: var(--title-bg);
     color: var(--title-fg);
-    padding: 3px 5px;
+    padding: 18px 0 8px;
     font-family: var(--title-font);
-    font-weight: bold;
-    font-size: 13px;
+    font-weight: normal;
+    font-size: var(--fs-small);
+    font-variant: small-caps;
+    letter-spacing: 0.08em;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    letter-spacing: 0.5px;
+    gap: 12px;
     min-width: 0;
+    border-bottom: 1px solid var(--rule);
 }
 
 .title-bar > span {
@@ -320,49 +351,61 @@ body {
 .title-bar-controls {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 8px;
     flex-shrink: 0;
 }
 
-.btn {
-    background: var(--frame-bg);
-    border-top:    1px solid var(--frame-hi);
-    border-left:   1px solid var(--frame-hi);
-    border-right:  1px solid var(--frame-dark);
-    border-bottom: 1px solid var(--frame-dark);
-    width: 16px;
-    height: 14px;
-    cursor: pointer;
-}
+/* Os três botões de janela do Win98 não fazem sentido aqui. */
+.btn { display: none; }
 
-.btn:active,
-.tui-btn:active,
-.tui-btn[aria-pressed="true"] {
-    border-top:    1px solid var(--frame-dark);
-    border-left:   1px solid var(--frame-dark);
-    border-right:  1px solid var(--frame-hi);
-    border-bottom: 1px solid var(--frame-hi);
-}
-
-/* Botão textual (barras do PDF, notebook, tema) */
+/* Botão textual (barras do PDF, notebook) */
 .tui-btn {
-    font: bold 12px/1 var(--font-mono);
-    color: var(--frame-fg);
-    background: var(--frame-bg);
-    border-top:    1px solid var(--frame-hi);
-    border-left:   1px solid var(--frame-hi);
-    border-right:  1px solid var(--frame-dark);
-    border-bottom: 1px solid var(--frame-dark);
-    padding: 4px 8px;
+    font: var(--fs-small)/1 var(--font-serif);
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+    color: var(--link);
+    background: transparent;
+    border: 1px solid var(--rule);
+    padding: 6px 12px;
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
 }
-.tui-btn[disabled] { color: var(--frame-lo); cursor: progress; }
-.content-area a.tui-btn {               /* vence a regra genérica de links */
-    color: var(--frame-fg);
-    border-bottom: 1px solid var(--frame-dark);
-    background: var(--frame-bg);
+.tui-btn:hover { border-color: var(--link); background: var(--link-hover); }
+.tui-btn:active,
+.tui-btn[aria-pressed="true"] { background: var(--link); color: var(--bg); border-color: var(--link); }
+.tui-btn[disabled] { color: var(--fg-dim); cursor: progress; }
+.content-area a.tui-btn {
+    color: var(--link);
+    border-bottom: 1px solid var(--rule);
+    background: transparent;
+}
+
+/* Cabeçalho do site (index.html): título grande, filete azul embaixo. */
+.header-window { padding-top: clamp(24px, 5vw, 64px); }
+.header-window .title-bar { border-bottom: 0; padding-top: 0; }
+.header-window .content-area {
+    padding: 8px 0 24px !important;     /* vence o style="padding: 10px" do index.html */
+    border-bottom: 1px solid var(--heading);
+    text-align: left;
+}
+.header-window .content-area.center { text-align: left; }
+.header-window h1,
+.content-area .header-window h1 {
+    font-size: var(--fs-h1);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: 0.005em;
+    color: var(--heading);
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+.header-window .dim {
+    font-size: var(--fs-small);
+    font-variant: small-caps;
+    letter-spacing: 0.16em;
+    color: var(--accent);
 }
 
 
@@ -370,28 +413,22 @@ body {
 .content-area {
     flex-grow: 1;
     min-height: 0;
-    background-color: var(--bg);
-    background-image: var(--texture);
+    background: transparent;
     color: var(--fg);
     font-family: var(--font-serif);
     font-size: var(--fs-body);
     line-height: 1.6;
-    padding: clamp(12px, 2.5vw, 28px);
-    overflow-y: auto;
-    overflow-x: hidden;
-    margin: 4px;
-    border: 2px solid;
-    border-color: var(--well-top) var(--well-bottom) var(--well-bottom) var(--well-top);
-    outline: 1px solid var(--well-outline);
-    outline-offset: -5px;
-    box-shadow: var(--well-shadow);
-    scrollbar-color: var(--frame-lo) var(--bg);
+    padding: clamp(16px, 2.5vw, 32px) 0 0;
+    margin: 0;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
 }
 
-/* Texto longo: limita a medida e centra a coluna de leitura. */
+/* Texto longo: limita a medida e alinha a coluna à esquerda, como num livro. */
 .main-window .content-area > * {
     max-width: var(--measure);
-    margin-left: auto;
+    margin-left: 0;
     margin-right: auto;
 }
 
@@ -399,31 +436,41 @@ body {
 .content-area h2,
 .content-area h3,
 .content-area h4 {
-    font-family: var(--font-mono);
-    font-weight: normal;
-    line-height: 1.3;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.2;
     color: var(--heading);
-    border-bottom: 1px dashed var(--env);
-    padding-bottom: 5px;
+    border: 0;
+    padding: 0;
     text-wrap: balance;
 }
-.content-area h1 { font-size: var(--fs-h1); }
-.content-area h2 { font-size: var(--fs-h2); margin-top: 2.2em; }
-.content-area h3 { font-size: var(--fs-h3); }
+.content-area h1 { font-size: var(--fs-h1); margin: 0 0 0.4em; }
+.content-area h2 { font-size: var(--fs-h2); margin: 2em 0 0.6em; }
 .content-area h2:first-child { margin-top: 0; }
+
+/* h3 e h4: rótulos em versalete, como nos livros da Clarendon. */
+.content-area h3,
+.content-area h4 {
+    font-size: var(--fs-h3);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin: 2.6em 0 0.8em;
+}
 
 :root[data-width="column"] { --measure: var(--measure-column); }
 
 /* Texto justificado com hifenização (depende de lang="…" no <html>). */
 .content-area p,
 .content-area li {
-    line-height: 1.65;
+    line-height: 1.6;
     text-align: justify;
     text-justify: inter-word;
     hyphens: auto;
     overflow-wrap: break-word;
 }
-/* Exceções: linhas curtas ou de metadados ficam alinhadas à esquerda. */
+.content-area p + p { margin-top: -0.4em; }
 .content-area .post-meta,
 .content-area .center,
 .content-area .center p,
@@ -434,85 +481,122 @@ body {
 
 .content-area a {
     color: var(--link);
-    text-decoration: none;
-    border-bottom: 1px solid currentColor;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
 }
 .content-area a:visited { color: var(--link-visited); }
-.content-area a:hover { background-color: var(--link-hover); }
+.content-area a:hover { text-decoration-color: currentColor; background: none; }
 
 .post-meta {
-    font-family: var(--font-mono);
+    font-family: var(--font-serif);
     font-size: var(--fs-small);
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
     color: var(--fg-dim);
 }
 
+/* Capitular: letra grande em vinho, três linhas de altura. */
 .lettrine {
     float: left;
-    font-size: 3em;
-    line-height: 1;
-    padding: 0.1em 0.15em;
-    margin: 0.05em 0.15em 0 0;
-    background-color: var(--lettrine-bg);
-    color: var(--lettrine-fg);
     font-family: var(--font-serif);
+    font-size: 3.9em;
+    font-weight: 500;
+    line-height: 0.82;
+    padding: 0.06em 0.08em 0 0;
+    margin: 0.02em 0.06em 0 0;
+    background: var(--lettrine-bg);
+    color: var(--lettrine-fg);
 }
 
+/* JS/layout.js troca a letra por um SVG em pixels. Aqui escondemos o SVG e
+   mostramos de volta a letra real, que o script deixa num span oculto. */
 .lettrine--pixel {
-    padding: 5px;
-    margin: 0.3em 0.6em 0 0;
-    font-size: 1em;
-    line-height: 0;
-    background: var(--lc-bg);
-    border: var(--lc-border);
-    border-color: var(--lc-border-color);
-    outline: 1px solid var(--lc-outline);
-    outline-offset: -5px;
+    padding: 0.06em 0.08em 0 0;
+    margin: 0.02em 0.06em 0 0;
+    font-size: 3.9em;
+    line-height: 0.82;
+    background: none;
+    border: 0;
+    outline: 0;
 }
-.lettrine--pixel svg {
-    display: block;
-    /* altura de 3 linhas de texto (line-height 1.65) */
-    height: calc(var(--lettrine-lines, 3) * 1.65em - 0.9em);
-    width: auto;
+.lettrine--pixel svg { display: none; }
+.lettrine--pixel .visually-hidden {
+    position: static !important;
+    width: auto; height: auto;
+    overflow: visible;
+    clip: auto;
 }
 .lc-fg     { fill: var(--lc-fg); }
 .lc-shadow { fill: var(--lc-shadow); }
 
-.pilcrow { color: var(--fg-dim); }
+.pilcrow { color: var(--accent); }
+
+.epigraph {
+    font-style: italic;
+    color: var(--fg-dim);
+    margin: 1.5em 0 2.5em auto;
+    max-width: 34rem;
+    padding-left: 2rem;
+    border: 0;
+}
 
 
 /* --- 5. Navegação (sidebar) ----------------------------------------------- */
+.sidebar-window .title-bar { display: none; }
+.sidebar-window .content-area {
+    padding-top: clamp(16px, 2.5vw, 32px);
+    font-size: calc(var(--fs-body) * 0.92);
+    position: sticky;
+    top: 0;
+}
+.sidebar-window .content-area h2 {
+    font-size: var(--fs-h3);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin: 0 0 0.9em !important;
+}
+
 .nav-menu {
     list-style: none;
     padding: 0;
     margin: 0;
 }
-.nav-menu li { margin-bottom: 10px; }
+.nav-menu li { margin-bottom: 0.35em; }
 .content-area .nav-menu a,
 .nav-menu a {
     display: block;
-    color: var(--fg);
-    font-family: var(--font-mono);
-    font-size: 1.05em;
-    border-bottom: none;
+    color: var(--link);
+    font-family: var(--font-serif);
+    font-size: 1em;
+    font-variant: small-caps;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    padding: 2px 0;
 }
-.nav-menu a::before { content: "> "; color: var(--prompt); }
-.nav-menu a:hover { background: var(--link-hover); }
-.nav-menu a[aria-current="page"] { color: var(--heading); }
+.nav-menu a:visited { color: var(--link); }
+.nav-menu a::before { content: none; }
+.nav-menu a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+.nav-menu a[aria-current="page"] { color: var(--accent); }
 
-/* Letra de atalho (injetada por JS/layout.js) */
 .hotkey {
     text-decoration: var(--hotkey-deco);
     color: var(--hotkey-color);
-    font-weight: bold;
+    font-weight: inherit;
 }
 
 .sidebar-toggle {
     display: none;
-    font: bold 12px/1 var(--font-mono);
-    color: var(--title-fg);
+    font: var(--fs-small)/1 var(--font-serif);
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+    color: var(--link);
     background: transparent;
-    border: 1px solid currentColor;
-    padding: 2px 6px;
+    border: 1px solid var(--rule);
+    padding: 6px 10px;
     cursor: pointer;
 }
 
@@ -525,38 +609,40 @@ mjx-container[display="true"] {
     overflow-y: hidden;
     padding: 2px 0;
 }
-.MathJax_Display { font-size: 1em !important; }  /* MathJax v2 (legado) */
+.MathJax_Display { font-size: 1em !important; }
 
+/* Ambientes como num livro de matemática: sem caixa, título em negrito,
+   enunciado em itálico. */
 .latex-env {
-    margin: 1.5em auto;
-    padding: 10px 15px;
-    background-color: var(--env-bg);
-    border-left: 3px solid var(--env);
+    margin: 1.4em 0;
+    padding: 0;
+    background: var(--env-bg);
+    border: 0;
     line-height: 1.6;
     overflow-x: auto;
 }
-.env-title { font-weight: bold; margin-right: 0.5em; }
+.env-title {
+    font-weight: 600;
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+    margin-right: 0.4em;
+    color: var(--env);
+}
 
 .latex-theorem .env-body { font-style: italic; }
-.latex-theorem    { border-left-color: var(--env-thm); }
-.latex-definition { border-left-color: var(--env-def); }
-.latex-axiom      { border-left-color: var(--env-ax); }
+.latex-theorem    .env-title { color: var(--env-thm); }
+.latex-definition .env-title { color: var(--env-def); }
+.latex-axiom      .env-title { color: var(--env-ax); }
 
-.latex-proof { border-left: 1px dotted var(--rule); background: none; }
-.latex-proof > .env-title { font-style: italic; font-weight: normal; }
+.latex-proof { background: none; }
+.latex-proof > .env-title { font-style: italic; font-weight: normal; font-variant: normal; color: var(--fg); }
 .latex-proof::after {
-    content: "\220E";              /* ∎ */
+    content: "\220E";
     display: block;
     text-align: right;
     color: var(--fg-dim);
 }
 
-.epigraph {
-    font-style: italic;
-    color: var(--fg-dim);
-}
-
-/* Diagramas TikZJax: preto sobre transparente; invertidos no tema escuro */
 .tikz-figure {
     display: flex;
     justify-content: center;
@@ -567,7 +653,7 @@ mjx-container[display="true"] {
 .tikz-figure svg {
     filter: var(--diagram-filter);
     mix-blend-mode: var(--diagram-blend);
-    zoom: var(--tikz-scale, 1.4);   /* ajustável por figura: style="--tikz-scale: 1.2" */
+    zoom: var(--tikz-scale, 1.4);
     flex-shrink: 0;
 }
 
@@ -576,7 +662,6 @@ mjx-container[display="true"] {
     max-width: 460px;
     height: 240px;
     border: none;
-    border-radius: 8px;
     filter: var(--diagram-filter);
 }
 .diagram-center { text-align: center; margin: 20px auto; }
@@ -587,35 +672,53 @@ mjx-container[display="true"] {
 .table-scroll {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    margin: 1em auto;
+    margin: 1em 0;
 }
 
 .content-area table { border-collapse: collapse; }
 
+/* Tabelas no estilo booktabs: filete grosso em cima e embaixo, fino no meio. */
 .tui-table {
     width: 100%;
-    font-family: var(--font-mono);
+    font-family: var(--font-serif);
     font-size: var(--fs-small);
     text-align: left;
     color: var(--fg);
+    border-top: 1.5px solid var(--heading);
+    border-bottom: 1.5px solid var(--heading);
 }
 .tui-table th {
     color: var(--fg-dim);
     font-weight: normal;
-    padding: 8px 12px 8px 0;
+    font-variant: small-caps;
+    letter-spacing: 0.08em;
+    padding: 8px 16px 6px 0;
     border-bottom: 1px solid var(--rule);
 }
 .tui-table td {
-    padding: 8px 12px 8px 0;
-    border-bottom: 1px dotted var(--rule);
+    padding: 8px 16px 8px 0;
     vertical-align: top;
 }
-.tui-table tr:last-child td { border-bottom: none; }
 
-.compare-table { width: 100%; font-size: 0.95em; margin-top: 0.5em; }
-.compare-table th { text-align: left; border-bottom: 1px dashed var(--fg-dim); padding: 4px 10px 4px 0; }
-.compare-table td { padding: 4px 10px 4px 0; vertical-align: top; }
+.compare-table {
+    width: 100%;
+    font-size: 0.95em;
+    margin-top: 0.5em;
+    border-top: 1.5px solid var(--heading);
+    border-bottom: 1.5px solid var(--heading);
+}
+.compare-table th { text-align: left; border-bottom: 1px solid var(--rule); padding: 6px 12px 6px 0; font-weight: 600; }
+.compare-table td { padding: 5px 12px 5px 0; vertical-align: top; }
 
+/* Status e domínios: versalete colorido em vez de [COLCHETES]. */
+.status-running,
+.status-waiting,
+.status-done,
+.tui-table [class^="flag-"] {
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+    text-transform: lowercase;
+}
 .status-running { color: var(--ok); }
 .status-waiting { color: var(--warn); }
 .status-done    { color: var(--fg-dim); }
@@ -624,21 +727,22 @@ mjx-container[display="true"] {
 .content-area pre,
 .content-area kbd {
     font-family: var(--font-mono);
-    font-size: 0.88em;
+    font-size: 0.82em;
 }
 .content-area :not(pre) > code {
     background: var(--bg-raised);
-    padding: 0.1em 0.35em;
+    padding: 0.08em 0.3em;
 }
 .content-area kbd {
     padding: 0 0.35em;
-    border: 1px solid var(--fg-dim);
+    border: 1px solid var(--rule);
     border-bottom-width: 2px;
 }
 .content-area pre {
     background: var(--bg-raised);
-    border: 1px solid var(--rule);
-    padding: 12px 14px;
+    border: 0;
+    border-left: 2px solid var(--rule);
+    padding: 12px 16px;
     overflow-x: auto;
     line-height: 1.45;
     tab-size: 4;
@@ -649,23 +753,26 @@ mjx-container[display="true"] {
 .index-controls {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 12px;
+    gap: 8px 16px;
     align-items: center;
-    font-family: var(--font-mono);
+    font-family: var(--font-serif);
     font-size: var(--fs-small);
-    margin: 1em auto;
+    margin: 1em 0;
 }
 
 .tag-filter { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .tag-btn {
     font: inherit;
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
     color: var(--fg-dim);
     background: transparent;
     border: 1px solid var(--rule);
-    padding: 2px 8px;
+    padding: 3px 10px;
     cursor: pointer;
 }
+.tag-btn:hover { border-color: var(--tag-color, var(--link)); color: var(--tag-color, var(--link)); }
 .tag-btn[aria-pressed="true"] {
     color: var(--bg);
     background: var(--tag-color, var(--fg));
@@ -675,12 +782,13 @@ mjx-container[display="true"] {
 .search-box {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     flex: 1 1 200px;
-    border: 1px solid var(--rule);
-    padding: 2px 8px;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 3px 0;
 }
-.search-box::before { content: "/"; color: var(--prompt); }
+.search-box::before { content: "Search"; font-variant: small-caps; letter-spacing: 0.06em; color: var(--fg-dim); }
 .search-box input {
     flex: 1;
     min-width: 0;
@@ -688,53 +796,60 @@ mjx-container[display="true"] {
     border: none;
     color: var(--fg);
     font: inherit;
+    font-style: italic;
     outline: none;
 }
 .search-box:focus-within { border-color: var(--link); }
 
 .index-status {
-    font-family: var(--font-mono);
+    font-family: var(--font-serif);
     font-size: var(--fs-small);
+    font-style: italic;
     color: var(--fg-dim);
 }
 
-/* A lista de posts. No tema britannia vira um pergaminho. */
+/* A lista de posts: cada post é uma entrada de sumário. */
 .terminal-index {
     list-style: none;
-    margin-top: 15px;
+    margin-top: 12px;
     padding: 0;
     background: var(--scroll-bg);
     color: var(--scroll-fg);
-    border-top: 4px double var(--scroll-edge);
-    border-bottom: 4px double var(--scroll-edge);
+    border-top: 1px solid var(--scroll-edge);
 }
-[data-theme="britannia"] .terminal-index { padding: 10px 16px 2px; }
 
 .terminal-index li {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 4px 15px;
-    margin-bottom: 12px;
-    border-bottom: 1px dotted color-mix(in srgb, var(--scroll-dim) 40%, transparent);
-    padding-bottom: 6px;
+    gap: 2px 16px;
+    margin: 0;
+    padding: 18px 0 20px;
+    border-bottom: 1px solid var(--rule);
 }
-.terminal-index li:last-child { border-bottom: none; }
 .terminal-index .post-date {
-    font-family: var(--font-mono);
+    font-family: var(--font-serif);
     font-size: var(--fs-small);
+    font-variant: small-caps;
+    font-variant-numeric: oldstyle-nums;
+    letter-spacing: 0.06em;
     color: var(--scroll-dim);
-    min-width: 10ch;              /* AAAA-MM-DD */
+    flex-basis: 100%;
+    order: -1;
 }
 .content-area .terminal-index .post-title {
     flex: 1 1 20ch;
+    font-size: 1.35em;
+    line-height: 1.2;
     color: var(--scroll-link);
-    border-bottom: none;
+    text-decoration: none;
 }
-.terminal-index .post-title:hover { text-decoration: underline; background: none; }
+.terminal-index .post-title:hover { text-decoration: underline; text-underline-offset: 0.15em; background: none; }
 .terminal-index .post-flags {
-    font-family: var(--font-mono);
-    font-size: 0.85em;
+    font-family: var(--font-serif);
+    font-size: var(--fs-small);
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
     color: var(--scroll-dim);
     text-align: right;
     white-space: nowrap;
@@ -742,21 +857,25 @@ mjx-container[display="true"] {
 .terminal-index .dim { color: var(--scroll-dim); }
 .terminal-index .post-desc {
     flex-basis: 100%;
-    margin: 0 0 0 calc(10ch + 15px);
-    font-size: var(--fs-small);
-    color: var(--scroll-dim);
+    margin: 6px 0 0;
+    font-size: 0.95em;
+    line-height: 1.5;
+    color: var(--fg);
+    max-width: 44rem;
 }
+
+/* Na barra lateral, o índice é mais compacto: data em cima, título embaixo. */
+.sidebar-window .terminal-index { border-top: 0; margin-top: 0; }
+.sidebar-window .terminal-index li { padding: 0 0 14px; margin-bottom: 14px; gap: 0; }
+.sidebar-window .terminal-index li:last-child { border-bottom: 0; }
+.content-area.sidebar-window .terminal-index .post-title,
+.sidebar-window .content-area .terminal-index .post-title { font-size: 1em; flex-basis: 100%; }
+.sidebar-window .terminal-index .post-flags { text-align: left; }
 
 .flag-math  { color: var(--tag-math); }
 .flag-phys  { color: var(--tag-phys); }
 .flag-phil  { color: var(--tag-phil); }
 .flag-games { color: var(--tag-games); }
-
-/* No pergaminho, as flags usam as cores escuras da VGA para ter contraste */
-[data-theme="britannia"] .terminal-index {
-    --tag-math: #00007f; --tag-phys: #006060; --tag-phil: #7f007f; --tag-games: #7f3f00;
-    --mark: rgba(170, 85, 0, 0.3);
-}
 
 mark {
     background: var(--mark);
@@ -766,31 +885,29 @@ mark {
 
 /* --- 9. Leitor de PDF ----------------------------------------------------- */
 .pdf-viewer {
-    margin: 1.5em auto;
-    border: 1px solid var(--rule);
-    background: var(--bg-raised);
+    margin: 1.5em 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: transparent;
 }
 .pdf-viewer .pdf-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
-    padding: 4px;
-    background: var(--frame-bg);
-    border-bottom: 1px solid var(--frame-dark);
+    gap: 8px;
+    padding: 8px 0;
+    background: transparent;
 }
 .pdf-viewer .pdf-label {
     flex: 1 1 auto;
     min-width: 0;
-    font: bold 12px var(--font-mono);
-    color: var(--frame-fg);
+    font: italic var(--fs-small) var(--font-serif);
+    color: var(--fg-dim);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    padding-left: 4px;
 }
 
-/* Modal: uma janela sobre a página */
 .pdf-dialog {
     width: min(1100px, 94vw);
     height: 92vh;
@@ -801,50 +918,47 @@ mark {
     border: none;
     background: transparent;
 }
-.pdf-dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
-.pdf-window { height: 100%; }
+.pdf-dialog::backdrop { background: rgba(13, 26, 43, 0.75); }
+.pdf-window { height: 100%; background: var(--bg); padding: 0 12px 12px; }
 .pdf-window .pdf-bar {
     display: flex;
-    gap: 6px;
+    gap: 8px;
     justify-content: flex-end;
-    padding: 4px;
+    padding: 6px 0;
 }
-.pdf-window .title-bar-controls .tui-btn { padding: 1px 6px; }
+.pdf-window .title-bar-controls .tui-btn { padding: 4px 8px; }
 .pdf-window iframe {
     flex: 1;
     width: 100%;
-    border: 2px solid;
-    border-color: var(--frame-lo) var(--frame-hi) var(--frame-hi) var(--frame-lo);
+    border: 1px solid var(--rule);
     background: #525659;
 }
 
 
 /* --- 10. Notebooks -------------------------------------------------------- */
 .notebook {
-    margin: 1.5em auto;
-    border: 1px solid var(--rule);
+    margin: 1.5em 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
 }
 .notebook .nb-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
-    padding: 4px;
-    background: var(--frame-bg);
-    border-bottom: 1px solid var(--frame-dark);
+    gap: 8px;
+    padding: 8px 0;
+    background: transparent;
 }
 .notebook .nb-label {
     flex: 1 1 auto;
-    font: bold 12px var(--font-mono);
-    color: var(--frame-fg);
-    padding-left: 4px;
+    font: italic var(--fs-small) var(--font-serif);
+    color: var(--fg-dim);
 }
 .notebook .nb-status {
-    font: 12px var(--font-mono);
-    color: var(--frame-fg);
-    opacity: 0.75;
+    font: var(--fs-small) var(--font-serif);
+    color: var(--fg-dim);
 }
-.nb-cell { padding: 0 12px; }
+.nb-cell { padding: 0; }
 .nb-cell + .nb-cell { border-top: 1px dotted var(--rule); }
 .nb-markdown { padding-top: 4px; padding-bottom: 4px; }
 
@@ -861,18 +975,18 @@ mark {
     border: none;
     cursor: pointer;
     font-family: var(--font-mono);
-    font-size: 0.8em;
-    color: var(--tag-math);
+    font-size: 0.78em;
+    color: var(--accent);
     text-align: right;
     padding-top: 13px;
 }
 .nb-prompt:hover { color: var(--link); }
 .nb-code pre { margin: 0; }
-.nb-code pre[contenteditable]:not([contenteditable="false"]) { border-color: var(--link); outline: none; }
+.nb-code pre[contenteditable]:not([contenteditable="false"]) { border-left-color: var(--link); outline: none; }
 .nb-output {
     grid-column: 2;
     font-family: var(--font-mono);
-    font-size: 0.85em;
+    font-size: 0.82em;
     white-space: pre-wrap;
     overflow-x: auto;
     padding-top: 6px;
@@ -883,48 +997,39 @@ mark {
 
 
 /* --- 11. Extras de tema: alternância, lua, runas --------------------------- */
-.theme-btn {
-    font: bold 11px/1 var(--font-mono);
-    color: var(--title-fg);
+.theme-btn,
+.width-btn {
+    font: var(--fs-small)/1 var(--font-serif);
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+    color: var(--link);
     background: transparent;
-    border: 1px solid currentColor;
-    padding: 2px 6px;
-    margin-right: 4px;
+    border: 1px solid var(--rule);
+    padding: 5px 9px;
     cursor: pointer;
 }
 .theme-btn:hover,
-.width-btn:hover { background: rgba(255, 255, 255, 0.15); }
-.width-btn {
-    font: bold 11px/1 var(--font-mono);
-    color: var(--title-fg);
-    background: transparent;
-    border: 1px solid currentColor;
-    padding: 2px 6px;
-    margin-right: 4px;
-    cursor: pointer;
-}
+.width-btn:hover { border-color: var(--link); background: var(--link-hover); }
 
+/* A fase da lua fica só na prancha, como uma anotação no canto. */
 .moon {
-    font: 11px var(--font-mono);
+    font: italic var(--fs-small) var(--font-serif);
     color: var(--title-fg);
-    opacity: 0.85;
-    margin-right: 6px;
     white-space: nowrap;
 }
 .moon svg { vertical-align: -2px; margin-right: 4px; }
 
 .runic {
     font-family: var(--font-runic);
-    color: var(--env);
+    color: var(--fg-dim);
     letter-spacing: 0.3em;
-    margin: 2px 0 0;
+    margin: 4px 0 0;
 }
 
-/* Elementos exclusivos de cada tema */
+/* As runas eram do tema britannia antigo e ficam escondidas nos dois temas. */
 [data-theme="paper"] .moon,
-[data-theme="paper"] .runic,
 :root:not([data-theme]) .moon,
-:root:not([data-theme]) .runic,
+.runic,
 .runes-missing .runic { display: none; }
 
 
@@ -942,47 +1047,43 @@ mark {
 
 
 /* --- 13. Responsivo, movimento reduzido, impressão ------------------------- */
-/* Em telas estreitas o tiling vira uma pilha; a página rola como um todo
-   (e não cada janela), e a sidebar colapsa numa barra de status. */
+/* Em telas estreitas: uma coluna; a barra lateral vira um bloco recolhível
+   no alto, com o botão do layout.js. */
 @media (max-width: 860px) {
     .desktop-grid,
     .desktop-grid:not(:has(> .header-window)) {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: none;
-        height: auto;
-        min-height: 100dvh;
-        padding: 4px;
-        gap: 4px;
+        padding: 0 18px 40px;
     }
 
     .header-window,
     .sidebar-window,
     .main-window { grid-column: 1; }
 
-    .window { overflow: visible; }
-
-    .content-area {
-        overflow: visible;
-        margin: 2px;
+    .sidebar-window {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--bg);
+        border-bottom: 1px solid var(--rule);
     }
-
-    .sidebar-window { position: sticky; top: 0; z-index: 10; }
+    .sidebar-window .title-bar { display: flex; border-bottom: 0; padding: 10px 0; }
     .sidebar-toggle { display: inline-block; }
     .sidebar-window.is-collapsed > :not(.title-bar) { display: none; }
-    .sidebar-window .content-area { max-height: 60vh; overflow-y: auto; }
+    .sidebar-window .content-area { position: static; max-height: 60vh; overflow-y: auto; padding-bottom: 12px; }
 
-    .title-bar-controls .btn { display: none; }
     .moon .moon-label { display: none; }
-
-    .terminal-index .post-desc { margin-left: 0; }
     .width-btn { display: none; }
 
     .tikz-figure svg { zoom: var(--tikz-scale-mobile, 1); }
     .pdf-dialog { width: 100vw; height: 100dvh; }
+    .epigraph { margin-left: 0; padding-left: 1rem; }
 }
 
 @media (max-width: 480px) {
-    .content-area p, .content-area li { text-align: left; }   /* evita "rios" em colunas estreitas */
+    .content-area p, .content-area li { text-align: left; }
+    .terminal-index .post-flags { text-align: left; white-space: normal; }
     .nb-code { grid-template-columns: 1fr; }
     .nb-prompt { text-align: left; padding-top: 0; }
     .nb-output { grid-column: 1; }
@@ -995,9 +1096,302 @@ mark {
 @media print {
     :root { --diagram-filter: none; --diagram-blend: normal; }
     body, .content-area { background: #fff !important; color: #000 !important; }
-    .desktop-grid { display: block; height: auto; }
+    .desktop-grid { display: block; max-width: none; padding: 0; }
     .sidebar-window, .title-bar, .pdf-viewer, .nb-bar, .runic { display: none !important; }
-    .window, .content-area { border: none; outline: none; box-shadow: none; overflow: visible; }
-    .content-area a, .content-area h2, .content-area h3 { color: #000; }
-    .terminal-index { background: none; border: none; }
+    .content-area a, .content-area h2 { color: #000; }
+    .content-area h3 { color: #444; }
+    .main-window .content-area > * { max-width: none; }
+}
+
+
+/* --- 14. Notas laterais (JS/sidenotes.js) --------------------------------- */
+/* Marcação, dentro de um parágrafo:
+     <span class="sidenote">Texto da nota.</span>      numerada
+     <span class="marginnote">Texto ou figura.</span>  sem número
+   O script numera as notas, insere a chamada no texto e marca a área com
+   .has-sidenotes. Em telas largas a nota vai para a margem direita; em telas
+   estreitas fica escondida e abre ao tocar na chamada. */
+:root {
+    --sn-w:   clamp(12rem, 14vw, 19rem);
+    --sn-gap: clamp(1.5rem, 2.5vw, 3rem);
+}
+
+.sn-ref {
+    font: inherit;
+    font-size: 0.7em;
+    line-height: 0;
+    vertical-align: super;
+    color: var(--accent);
+    background: none;
+    border: 0;
+    padding: 0 0.1em;
+    cursor: pointer;
+}
+.sn-ref--margin { font-size: 0.8em; vertical-align: baseline; }
+
+.sidenote,
+.marginnote {
+    display: none;
+    font-size: var(--fs-small);
+    line-height: 1.45;
+    color: var(--fg-dim);
+    text-align: left;
+    hyphens: manual;
+}
+.sidenote::before {
+    content: attr(data-n) "\2002";
+    color: var(--accent);
+}
+.sidenote.is-open,
+.marginnote.is-open {
+    display: block;
+    margin: 0.6em 0 0.8em 1.2em;
+    padding-left: 0.8em;
+    border-left: 1px solid var(--rule);
+}
+.marginnote img,
+.marginnote svg { display: block; max-width: 100%; height: auto; margin-bottom: 0.4em; }
+
+@media (min-width: 1400px) {
+    /* O texto encolhe para dar lugar à margem, sem passar da medida. */
+    .main-window .content-area.has-sidenotes > * {
+        max-width: min(var(--measure), calc(100% - var(--sn-w) - var(--sn-gap)));
+    }
+    .main-window .content-area.has-sidenotes > .pdf-viewer,
+    .main-window .content-area.has-sidenotes > .title-bar { max-width: none; }
+
+    .sn-ref { cursor: default; }
+    .sn-ref--margin { display: none; }
+
+    .sidenote,
+    .marginnote,
+    .sidenote.is-open,
+    .marginnote.is-open {
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--sn-w);
+        margin: 0.25em calc(-1 * (var(--sn-w) + var(--sn-gap))) 1em 0;
+        padding: 0.4em 0 0;
+        border: 0;
+        border-top: 1px solid var(--rule);
+    }
+}
+
+@media print {
+    .sidenote, .marginnote { display: block; float: none; margin: 0.4em 0 0.4em 1.5em; }
+    .sn-ref { color: #000; }
+}
+
+
+/* --- 15. Estrutura do tema prancha ---------------------------------------- */
+/* Tudo aqui vale só para data-theme="prancha" (ou "britannia", o nome antigo).
+   O tema claro não é afetado. */
+:is([data-theme="prancha"], [data-theme="britannia"]) {
+    --frame:      2px solid var(--fg);
+    --frame-thin: 1px solid var(--fg);
+    --dashed:     1px dashed var(--rule);
+}
+
+/* Molduras: cada bloco da página é uma folha com margem dupla. */
+:is([data-theme="prancha"], [data-theme="britannia"]) .desktop-grid {
+    row-gap: 28px;
+    padding-top: clamp(20px, 3vw, 40px);
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .header-window,
+:is([data-theme="prancha"], [data-theme="britannia"]) .sidebar-window,
+:is([data-theme="prancha"], [data-theme="britannia"]) .main-window {
+    border: var(--frame);
+    outline: 1px solid var(--rule);
+    outline-offset: 5px;
+    background: rgba(23, 63, 110, 0.6);
+    padding-top: 0;
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .sidebar-window { align-self: start; }
+:is([data-theme="prancha"], [data-theme="britannia"]) .sidebar-window .title-bar { display: flex; }
+
+/* Barra de título: faixa de identificação da folha. */
+:is([data-theme="prancha"], [data-theme="britannia"]) .title-bar,
+:is([data-theme="prancha"], [data-theme="britannia"]) .header-window .title-bar {
+    padding: 8px 14px;
+    border-bottom: var(--frame-thin);
+    font-family: var(--font-mono);
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .content-area,
+:is([data-theme="prancha"], [data-theme="britannia"]) .sidebar-window .content-area {
+    padding: 20px clamp(14px, 2vw, 28px) 28px;
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .header-window .content-area {
+    padding: 18px 20px 22px !important;
+    border-bottom: 0;
+}
+
+/* Rótulos: tudo que era versalete vira mono em caixa alta. */
+:is([data-theme="prancha"], [data-theme="britannia"]) :is(
+    .title-bar, .post-meta, .nav-menu a, .tag-btn, .tui-btn, .theme-btn,
+    .width-btn, .sidebar-toggle, .terminal-index .post-date,
+    .terminal-index .post-flags, .tui-table th, .compare-table th,
+    .status-running, .status-waiting, .status-done, .env-title,
+    .header-window .dim, .moon, .index-status, .pdf-label, .nb-label) {
+    font-family: var(--font-mono);
+    font-variant: normal;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) :is(.post-meta, .nav-menu a, .terminal-index .post-date,
+    .terminal-index .post-flags, .tui-table th, .header-window .dim, .moon, .index-status) {
+    font-size: 0.78em;
+}
+
+/* Títulos */
+:is([data-theme="prancha"], [data-theme="britannia"]) .header-window h1,
+:is([data-theme="prancha"], [data-theme="britannia"]) .content-area .header-window h1,
+:is([data-theme="prancha"], [data-theme="britannia"]) .main-window .content-area > h2:first-child {
+    font-family: var(--font-cond);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    color: var(--heading);
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .main-window .content-area > h2:first-child {
+    font-size: clamp(1.7rem, 1.3rem + 1.5vw, 2.7rem);
+    margin-bottom: 0.3em;
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .header-window .dim { color: var(--accent); }
+
+/* Seções numeradas como na prancha: "§ 0. TWO PASSENGERS" */
+:is([data-theme="prancha"], [data-theme="britannia"]) .main-window .content-area h2:not(:first-child) {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    padding-bottom: 6px;
+    border-bottom: var(--dashed);
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .main-window .content-area h2:not(:first-child)::before {
+    content: "\00A7\2002";
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .content-area :is(h3, h4),
+:is([data-theme="prancha"], [data-theme="britannia"]) .sidebar-window .content-area h2 {
+    font-family: var(--font-mono);
+    color: var(--fg-dim);
+    letter-spacing: 0.14em;
+}
+
+/* Texto corrido: sem justificação, que fica ruim em fonte sem serifa. */
+:is([data-theme="prancha"], [data-theme="britannia"]) .content-area :is(p, li) {
+    text-align: left;
+    hyphens: manual;
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .content-area p + p { margin-top: 0; }
+:is([data-theme="prancha"], [data-theme="britannia"]) .content-area a {
+    text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Capitular: letra num quadro, como uma cota. */
+:is([data-theme="prancha"], [data-theme="britannia"]) :is(.lettrine, .lettrine--pixel) {
+    font-family: var(--font-cond);
+    font-weight: 700;
+    font-size: 2.6em;
+    line-height: 1;
+    padding: 0.08em 0.22em;
+    margin: 0.1em 0.3em 0 0;
+    border: 1px solid var(--accent);
+}
+
+/* Ambientes LaTeX como quadros de nota: faixa de título e corpo. */
+:is([data-theme="prancha"], [data-theme="britannia"]) .latex-env {
+    border: var(--frame-thin);
+    padding: 0 14px 12px;
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .latex-env > .env-title {
+    display: block;
+    margin: 0 -14px 10px;
+    padding: 5px 14px;
+    border-bottom: var(--frame-thin);
+    background: var(--bg-raised);
+    font-size: 0.78em;
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .latex-proof { border-style: dashed; }
+:is([data-theme="prancha"], [data-theme="britannia"]) .latex-proof > .env-title { color: var(--fg-dim); }
+
+:is([data-theme="prancha"], [data-theme="britannia"]) .epigraph {
+    border: 1px dashed var(--rule);
+    padding: 10px 14px;
+    margin-left: 0;
+}
+
+/* Tabelas e código */
+:is([data-theme="prancha"], [data-theme="britannia"]) :is(.tui-table, .compare-table) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    border-top: var(--frame-thin);
+    border-bottom: var(--frame-thin);
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) :is(.tui-table, .compare-table) td {
+    border-bottom: var(--dashed);
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .content-area pre {
+    border-left: 2px solid var(--accent);
+}
+
+/* Índice de posts: o registro de desenhos. */
+:is([data-theme="prancha"], [data-theme="britannia"]) .terminal-index { border-top: var(--frame-thin); }
+:is([data-theme="prancha"], [data-theme="britannia"]) .terminal-index li { border-bottom: var(--dashed); }
+:is([data-theme="prancha"], [data-theme="britannia"]) .content-area .terminal-index .post-title {
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+/* Botões: retângulos de traço fino que se invertem no hover. */
+:is([data-theme="prancha"], [data-theme="britannia"]) :is(.tag-btn, .tui-btn, .theme-btn, .width-btn, .sidebar-toggle) {
+    font-size: 12px;
+    color: var(--fg);
+    border: var(--frame-thin);
+    background: transparent;
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) :is(.tag-btn, .tui-btn, .theme-btn, .width-btn, .sidebar-toggle):hover,
+:is([data-theme="prancha"], [data-theme="britannia"]) :is(.tag-btn, .tui-btn)[aria-pressed="true"] {
+    background: var(--fg);
+    color: var(--desk);
+    border-color: var(--fg);
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .search-box::before {
+    content: "SEARCH";
+    font-family: var(--font-mono);
+    font-variant: normal;
+    font-size: 12px;
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .search-box input { font-style: normal; }
+
+/* Leitor de PDF e notebooks: barras com moldura. */
+:is([data-theme="prancha"], [data-theme="britannia"]) :is(.pdf-viewer, .notebook) {
+    border: var(--frame-thin);
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) :is(.pdf-viewer .pdf-bar, .notebook .nb-bar) {
+    padding: 6px 10px;
+    border-bottom: var(--frame-thin);
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .pdf-viewer .pdf-bar { border-bottom: 0; }
+:is([data-theme="prancha"], [data-theme="britannia"]) .pdf-window { background: var(--desk); border: var(--frame); }
+
+/* Notas laterais na prancha: "General notes", com traço tracejado. */
+:is([data-theme="prancha"], [data-theme="britannia"]) :is(.sidenote, .marginnote) {
+    border-top-style: dashed;
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .sidenote::before,
+:is([data-theme="prancha"], [data-theme="britannia"]) .sn-ref {
+    font-family: var(--font-mono);
+}
+
+@media (max-width: 860px) {
+    :is([data-theme="prancha"], [data-theme="britannia"]) .desktop-grid { row-gap: 14px; }
+    :is([data-theme="prancha"], [data-theme="britannia"]) :is(.header-window, .sidebar-window, .main-window) {
+        outline: 0;
+    }
+    :is([data-theme="prancha"], [data-theme="britannia"]) .sidebar-window { background: var(--desk); }
 }
