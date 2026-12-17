@@ -5,7 +5,7 @@
 (function () {
     // ---- 1. Edit only here ------------------------------------------------
     const POSTS = [
-        { date: "2026-12-10", title: "What the Falling Passenger Cannot See", url: "Posts/einstein.html", flags: "phys &cap; phil" }
+        { date: "2026-12-10", title: "What the Falling Passenger Cannot See", url: "Posts/einstein.html", flags: "phys &cap; phil" },
         { date: "2026-11-27", title: "To Play Is Not to Watch", url: "Posts/ergodic.html",  flags: "games &cap; aesth" },
         { date: "2026-11-25", title: "The Fading of the Flame", url: "Posts/mathesis.html", flags: "math &cap; phil" },
     ];
