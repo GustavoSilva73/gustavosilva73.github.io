@@ -102,7 +102,7 @@
                 <p>The obvious first candidate is the foundation most mathematicians actually work in, and its history begins, fittingly for this essay, with a criterion of sameness. In his <i>Grundlagen</i> of 1884 Frege proposed that two concepts have the same number exactly when the things falling under them can be paired off one to one,
                 \(\#F=\#G\iff F\approx G\). It is a beautiful definition, and in a naive form it already anticipates the idea, central to the last part of this essay, that equivalence and identity should coincide. The trouble came when Frege tried to make numbers into objects. To do so he needed extensions of concepts, and in the <i>Grundgesetze</i> of 1893 he introduced them by a single principle, Basic Law&nbsp;V,
                 \[ \mathrm{Ext}(F)=\mathrm{Ext}(G)\iff\forall x\,\big(F(x)\leftrightarrow G(x)\big), \]
-                which allows every expressible property to determine an object, its extension. Russell saw that this is too generous. Take the concept \(R(x)\iff x\notin x\) and its extension \(r=\mathrm{Ext}(R)\). Then
+                which allows every expressible property to determine an object, its extension. Basic Law&nbsp;V is what philosophers now call an abstraction principle. It introduces a new sort of object by laying down identity conditions for it in terms of an equivalence relation on something prior, here the coextensiveness of concepts. Frege&rsquo;s criterion for number, usually called Hume&rsquo;s Principle, has exactly the same form, and it is consistent. Basic Law&nbsp;V is not. Russell saw that this is too generous. Take the concept \(R(x)\iff x\notin x\) and its extension \(r=\mathrm{Ext}(R)\). Then
                 \[ r\in r\iff R(r)\iff r\notin r. \]
                 Russell sent the argument to Frege in June 1902, while the second volume was in the press, and Frege&rsquo;s hurried appendix could not save the system.</p>
 
@@ -110,14 +110,29 @@
 
                 <div class="latex-env latex-definition" id="def-zfc">
                     <span class="env-title">Definition (Zermelo&ndash;Fraenkel set theory with Choice).</span>
-                    ZFC is the first-order theory in the language \(\{\in\}\) whose axioms are Set Existence, \(\exists x\,(x=x)\); Extensionality, \(\forall x\forall y\,\big(\forall z\,(z\in x\leftrightarrow z\in y)\to x=y\big)\); Foundation, every non-empty set has an \(\in\)-minimal element; the Separation scheme, \(\forall x\,\exists y\,\forall z\,\big(z\in y\leftrightarrow z\in x\wedge\phi(z)\big)\) for each formula \(\phi\) in which \(y\) is not free; Pairing; Union; the Replacement scheme, the image of a set under a definable function is a set; Infinity, \(\exists x\,\big(\varnothing\in x\wedge\forall y\in x\,(y\cup\{y\}\in x)\big)\); Power Set, \(\forall x\,\exists y\,\forall z\,(z\subseteq x\to z\in y)\); and Choice, every set can be well-ordered.
+                    ZFC is the first-order theory in the language \(\{\in\}\) with the following axioms (Separation and Replacement are schemes, one axiom for each formula \(\phi\)).
+                    \[
+                    \begin{array}{ll}
+                    \textsf{Existence} & \exists x\,(x=x)\\[2pt]
+                    \textsf{Extensionality} & \forall x\,\forall y\,\big(\forall z\,(z\in x\leftrightarrow z\in y)\to x=y\big)\\[2pt]
+                    \textsf{Foundation} & \forall x\,\big(\exists y\,(y\in x)\to\exists y\,(y\in x\wedge\neg\exists z\,(z\in x\wedge z\in y))\big)\\[2pt]
+                    \textsf{Separation} & \forall x\,\exists y\,\forall z\,\big(z\in y\leftrightarrow z\in x\wedge\phi(z)\big)\\[2pt]
+                    \textsf{Pairing} & \forall x\,\forall y\,\exists z\,(x\in z\wedge y\in z)\\[2pt]
+                    \textsf{Union} & \forall\mathcal{F}\,\exists A\,\forall Y\,\forall x\,(x\in Y\wedge Y\in\mathcal{F}\to x\in A)\\[2pt]
+                    \textsf{Replacement} & \forall A\,\big(\forall x\in A\,\exists!y\,\phi(x,y)\to\exists B\,\forall x\in A\,\exists y\in B\,\phi(x,y)\big)\\[2pt]
+                    \textsf{Infinity} & \exists x\,\big(\varnothing\in x\wedge\forall y\in x\,(y\cup\{y\}\in x)\big)\\[2pt]
+                    \textsf{Power Set} & \forall x\,\exists y\,\forall z\,(z\subseteq x\to z\in y)\\[2pt]
+                    \textsf{Choice} & \forall A\,\exists R\,(R\text{ well-orders }A)
+                    \end{array}
+                    \]
                 </div>
 
                 <p>Separation is the axiom that carries Zermelo&rsquo;s observation, and it is instructive to watch it disarm Russell&rsquo;s argument. The paradox does not disappear. It turns into a theorem.</p>
 
                 <div class="latex-env latex-theorem">
                     <span class="env-title">Theorem (There is no universal set).</span>
-                    For every set \(A\) there is a set not in \(A\). <em>Proof.</em> By Separation, \(B=\{x\in A\mid x\notin x\}\) is a set. If \(B\in A\), then \(B\in B\iff B\notin B\), which is absurd. Hence \(B\notin A\). \(\square\)
+                    For every set \(A\) there is a set \(B\) with \(B\notin A\).
+                    <div class="proof" style="margin-top:0.6em"><em>Proof.</em> By Separation, \(B=\{x\in A\mid x\notin x\}\) is a set. If \(B\in A\), then by the definition of \(B\) we would have \(B\in B\iff B\notin B\), which is absurd. Hence \(B\notin A\). \(\square\)</div>
                 </div>
 
                 <p>The same diagonal manoeuvre, applied to functions rather than membership, gives Cantor&rsquo;s theorem. If \(f:A\to\mathcal{P}(A)\) were surjective, the set \(D=\{a\in A\mid a\notin f(a)\}\) would equal \(f(d)\) for some \(d\), and then \(d\in D\iff d\notin D\). Hence \(|A|&lt;|\mathcal{P}(A)|\) for every set, and the power set always climbs to a strictly larger size. Both results will matter shortly. The first shows that the universe of sets cannot be one of its own members. The second shows that it cannot stop growing in width.</p>
@@ -151,7 +166,9 @@
 
                 <div class="latex-env latex-theorem">
                     <span class="env-title">Theorem (Gödel 1938, Cohen 1963).</span>
-                    If ZFC is consistent, then so are \(\mathrm{ZFC}+\mathrm{CH}\) and \(\mathrm{ZFC}+\neg\mathrm{CH}\), where CH is the statement \(2^{\aleph_0}=\aleph_1\). Gödel obtains the first by showing that CH holds in the constructible universe \(L\). Cohen obtains the second by forcing, adjoining new subsets of \(\omega\) to a model.
+                    If ZFC is consistent, then so are
+                    \[ \mathrm{ZFC}+\mathrm{CH}\qquad\text{and}\qquad\mathrm{ZFC}+\neg\mathrm{CH},\qquad\text{where }\mathrm{CH}:\ 2^{\aleph_0}=\aleph_1. \]
+                    <div class="proof" style="margin-top:0.6em"><em>Remark.</em> Gödel obtains the first by showing that CH holds in the constructible universe \(L\). Cohen obtains the second by forcing, adjoining new subsets of \(\omega\) to a model.</div>
                 </div>
 
                 <p>Read through the hierarchy, CH asks how wide \(V\) is at stage \(\omega+1\), whether \(\mathcal{P}(V_\omega)\) is as small as it could possibly be. A theory that set out to give a complete inventory of mathematical objects cannot say how many there are at the first infinite step beyond the integers. The hope of a rigid and finished ontology of objects fails in both directions, in depth because no level is last, and in width because the axioms leave the size of a level open.</p>
@@ -160,17 +177,26 @@
 
                 <div class="latex-env latex-definition" id="def-numbers">
                     <span class="env-title">Definition (The number systems in ZFC).</span>
-                    \(\mathbb{N}:=\omega\). \(\mathbb{Z}:=(\omega\times\omega)/\!\sim\) with \((m,n)\sim(p,q)\iff m+q=n+p\), the class of \((m,n)\) standing for \(m-n\). \(\mathbb{Q}:=(\mathbb{Z}\times(\mathbb{Z}\setminus\{0\}))/\!\sim\) with \((a,b)\sim(c,d)\iff ad=bc\). \(\mathbb{R}\) is the set of equivalence classes of Cauchy sequences \(s:\omega\to\mathbb{Q}\), two sequences being identified when \(|s_n-t_n|\to 0\), or equivalently the set of Dedekind cuts in \(\mathbb{Q}\).
+                    \[
+                    \begin{array}{lll}
+                    \mathbb{N} & := & \omega\\[3pt]
+                    \mathbb{Z} & := & (\omega\times\omega)/\!\sim,\qquad (m,n)\sim(p,q)\iff m+q=n+p\\[3pt]
+                    \mathbb{Q} & := & \big(\mathbb{Z}\times(\mathbb{Z}\setminus\{0\})\big)/\!\sim,\qquad (a,b)\sim(c,d)\iff ad=bc\\[3pt]
+                    \mathbb{R} & := & \{\text{Cauchy sequences }s:\omega\to\mathbb{Q}\}/\!\sim,\qquad s\sim t\iff |s_n-t_n|\to 0
+                    \end{array}
+                    \]
+                    The class of \((m,n)\) stands for \(m-n\), and that of \((a,b)\) for \(a/b\). Equivalently, \(\mathbb{R}\) may be taken as the set of Dedekind cuts in \(\mathbb{Q}\).
                 </div>
 
                 <p>One kind of entity, one primitive relation \(\in\), and the whole of classical analysis on top. What is reduced is the variety of entities, not the plurality of structures, which survive as sets equipped with further sets. But every object now carries the marks of its manufacture. A real number is, literally, a set of sets of functions from \(\omega\) to sets of pairs of pairs of finite ordinals, and one can ask of it questions about membership that no analyst would ever ask. Benacerraf&rsquo;s parable is the sharpest case.</p>
 
                 <div class="latex-env latex-example">
                     <span class="env-title">Example (Two progressions).</span>
-                    Let \(S_N(x)=x\cup\{x\}\) (von Neumann, Ernie) and \(S_Z(x)=\{x\}\) (Zermelo, Johnny), each starting from \(\varnothing\). Both \((\omega_N,\varnothing,S_N)\) and \((\omega_Z,\varnothing,S_Z)\) satisfy the Peano axioms and are isomorphic as progressions. Yet \(1_N=\{\varnothing\}\in\{\varnothing,\{\varnothing\},\{\varnothing,\{\varnothing\}\}\}=3_N\), whereas \(3_Z=\{\{\{\varnothing\}\}\}\) has the single element \(2_Z\), so \(1_Z\notin 3_Z\).
+                    Let \(S_N(x)=x\cup\{x\}\) (von Neumann, Ernie) and \(S_Z(x)=\{x\}\) (Zermelo, Johnny), each starting from \(\varnothing\). Both \((\omega_N,\varnothing,S_N)\) and \((\omega_Z,\varnothing,S_Z)\) satisfy the Peano axioms and are isomorphic as progressions. Yet
+                    \[ 1_N=\{\varnothing\}\in\{\varnothing,\{\varnothing\},\{\varnothing,\{\varnothing\}\}\}=3_N,\qquad\text{whereas}\qquad 3_Z=\{\{\{\varnothing\}\}\}=\{2_Z\}\not\ni 1_Z. \]
                 </div>
 
-                <p>Sameness in set theory is extensional equality, sameness of members, and that is far too fine a sieve for mathematical practice. The sentence &lsquo;\(1\in 3\)&rsquo; is perfectly well formed, and it is true under one encoding and false under another, so the set-theoretic make-up of an object cannot fix its mathematical identity. The foundation answers questions the mathematics never asked.</p>
+                <p>&lsquo;No entity without identity&rsquo;, Quine insisted, and set theory supplies its criterion of identity with exemplary clarity. Sameness in set theory is extensional equality, sameness of members. The difficulty is that this is the wrong criterion for the objects of arithmetic, a sieve far too fine for mathematical practice. The sentence &lsquo;\(1\in 3\)&rsquo; is perfectly well formed, and it is true under one encoding and false under another, so the set-theoretic make-up of an object cannot fix its mathematical identity. The foundation answers questions the mathematics never asked.</p>
 
                 <p>All this would matter less if the unity I am after were only a matter of fixing the identity of objects, and it is not. Measured against the demands of Section&nbsp;I, the real question is whether set theory explains how mathematics develops, and here my answer is no. The cumulative hierarchy is a superb common medium for representing and building things. It is not an account of why the concepts built in it give rise to new ones. That a structure can be represented in \(V\) does not explain the tensions from which new concepts emerge, and I take this to be bound up, at least in part, with the object-based orientation, since even perfectly represented relations remain grounded in an ontology whose basic units are sets. Set theory has its own rich internal life, of course, with large cardinals, inner models and forcing, which generate whole hierarchies of consistency strength. Yet these work on the universe of sets from outside, prompted by independence results and the adoption of new axioms, and they do not grow out of the cumulative principle itself. The unity ZFC offers is extensional. Benacerraf has already shown us where to look next. If a number is a place in a pattern, perhaps the foundation should be built out of patterns.</p>
 
@@ -185,7 +211,7 @@
                     <span class="env-title">Definition (Category).</span>
                     A category \(\mathscr{C}\) consists of a collection of objects and, for any objects \(a,b\), a collection \(\mathscr{C}(a,b)\) of arrows \(f:a\to b\), together with an identity \(\mathrm{id}_a:a\to a\) for each object and a composition \(g\circ f:a\to c\) for each \(f:a\to b\) and \(g:b\to c\), subject to
                     \[ h\circ(g\circ f)=(h\circ g)\circ f,\qquad f\circ\mathrm{id}_a=f=\mathrm{id}_b\circ f. \]
-                    Equivalently, a category may be axiomatised by arrows alone, with a partial composition and the requirement that every arrow have a left and a right unit. The objects are then recovered as those units.
+                    <div class="proof" style="margin-top:0.6em"><em>Variant.</em> Equivalently, a category may be axiomatised by arrows alone, with a partial composition and the requirement that every arrow have a left and a right unit. The objects are then recovered as those units.</div>
                 </div>
 
                 <p>The second formulation deserves a moment&rsquo;s attention, because it is a small philosophical event. Objects can be dispensed with. They reappear as the identity arrows, points at which composition idles, and nothing about them is given except how other arrows meet them. What a category does with Aristotle&rsquo;s verdict is striking. Aristotle denied that relations could stand without objects to bear them. Here the objects are produced by the relations.</p>
@@ -198,7 +224,9 @@
 
                 <div class="latex-env latex-definition" id="def-nat">
                     <span class="env-title">Definition (Natural transformation; equivalence).</span>
-                    Given functors \(F,G:\mathscr{C}\to\mathscr{D}\), a natural transformation \(\eta:F\Rightarrow G\) assigns to each object \(c\) an arrow \(\eta_c:Fc\to Gc\) such that \(Gf\circ\eta_c=\eta_{c'}\circ Ff\) for every \(f:c\to c'\). A functor \(F:\mathscr{C}\to\mathscr{D}\) is an <em>equivalence</em> if there are a functor \(G:\mathscr{D}\to\mathscr{C}\) and natural isomorphisms \(G\circ F\cong\mathrm{id}_{\mathscr{C}}\), \(F\circ G\cong\mathrm{id}_{\mathscr{D}}\).
+                    Given functors \(F,G:\mathscr{C}\to\mathscr{D}\), a natural transformation \(\eta:F\Rightarrow G\) assigns to each object \(c\) an arrow \(\eta_c:Fc\to Gc\) such that, for every \(f:c\to c'\),
+                    \[ Gf\circ\eta_c=\eta_{c'}\circ Ff. \]
+                    <div class="proof" style="margin-top:0.6em">A functor \(F:\mathscr{C}\to\mathscr{D}\) is an <em>equivalence</em> if there are a functor \(G:\mathscr{D}\to\mathscr{C}\) and natural isomorphisms \(G\circ F\cong\mathrm{id}_{\mathscr{C}}\) and \(F\circ G\cong\mathrm{id}_{\mathscr{D}}\).</div>
                 </div>
 
                 <p>The determinant is a natural transformation. For each commutative ring \(K\) it gives a group homomorphism \(\det_K:\mathrm{GL}_n(K)\to K^\ast\), and because it is computed by the same formula for every ring, any ring homomorphism \(f:K\to K'\) satisfies \(f^\ast\circ\det_K=\det_{K'}\circ\mathrm{GL}_n(f)\). Naturality is the mathematical name for &lsquo;defined without arbitrary choices&rsquo;. Equivalence, in turn, is the categorical name for &lsquo;the same&rsquo;, and it can identify things that look nothing alike. The Gelfand&ndash;Naimark theorem says that the category of compact Hausdorff spaces is equivalent to the opposite of the category of commutative unital C*-algebras, \(\mathbf{CompHaus}^{\mathrm{op}}\simeq\mathbf{CommC^\ast Alg}\), via \(X\mapsto C(X)\). A space and its algebra of continuous functions carry the same information, and the passage from classical to quantum observables begins by dropping the word &lsquo;commutative&rsquo; on the algebraic side.</p>
@@ -242,12 +270,12 @@
                     <span class="env-title">Theorem (Yoneda lemma).</span>
                     Let \(\mathscr{D}\) be locally small, \(F:\mathscr{D}\to\mathbf{Set}\) a functor and \(r\) an object. Then
                     \[ \mathrm{Nat}\big(\mathscr{D}(r,-),F\big)\cong F(r),\qquad \eta\mapsto\eta_r(\mathrm{id}_r). \]
-                    <em>Proof sketch.</em> Given \(\xi\in F(r)\), naturality leaves exactly one choice for the components, \(\eta_d(f)=F(f)(\xi)\) for \(f:r\to d\). One checks that this family is natural and that the two assignments are mutually inverse. \(\square\)
+                    <div class="proof" style="margin-top:0.6em"><em>Proof sketch.</em> Given \(\xi\in F(r)\), naturality leaves exactly one choice for the components, namely \(\eta_d(f)=F(f)(\xi)\) for \(f:r\to d\). One checks that this family is natural and that the two assignments are mutually inverse. \(\square\)</div>
                 </div>
 
                 <p>A natural transformation out of a representable functor is determined by where it sends a single element, the identity. The contravariant form has the consequence that matters here. The Yoneda embedding \(y:\mathscr{C}\to[\mathscr{C}^{\mathrm{op}},\mathbf{Set}]\), \(a\mapsto\mathscr{C}(-,a)\), is fully faithful, and therefore
                 \[ \mathscr{C}(-,a)\cong\mathscr{C}(-,b)\iff a\cong b. \]
-                The presheaf \(\mathscr{C}(-,a)\) is the relational profile of \(a\), the totality of arrows into it together with how they behave under precomposition, and the corollary says that the profile determines the object. An object is what it does, and two objects that do the same things are interchangeable. Assadian and Fraser call this relational individuation, and it is hard to imagine a cleaner mathematical statement of Benacerraf&rsquo;s insight.</p>
+                The presheaf \(\mathscr{C}(-,a)\) is the relational profile of \(a\), the totality of arrows into it together with how they behave under precomposition, and the corollary says that the profile determines the object. An object is what it does, and two objects that do the same things are interchangeable. What was a metaphysical thesis about relational individuation has become a theorem, though, as we are about to see, a theorem only up to isomorphism. Assadian and Fraser call this relational individuation, and it is hard to imagine a cleaner mathematical statement of Benacerraf&rsquo;s insight.</p>
 
                 <p>And yet the lemma says <em>isomorphic</em>, not <em>identical</em>. To see why that gap persists, two uses of category theory have to be told apart. As a <em>language</em>, developed inside set theory with questions of size handled by classes or Grothendieck universes, category theory gives a qualified yes to the demand for unity. The yes comes from its attention to the network of relations. The qualification comes from the background. The objects of a category still form a set or a class, and \(a=b\) still means that two underlying sets coincide, a relation that is not invariant under equivalence of categories. Category theory teaches a discipline, the so-called principle of equivalence, under which one only says things that survive replacing an object by an isomorphic one, and a category by an equivalent one. But the discipline is a matter of good manners, not of grammar. Nothing stops you from asking whether two objects of a category are equal on the nose, an &lsquo;evil&rsquo; question in the jargon, much as nothing in ZFC stops you from asking whether \(1\in 3\). As a language, category theory is a large advance, a unifying grammar of structure. It does not yet change what sameness means.</p>
 
@@ -255,7 +283,13 @@
 
                 <div class="latex-env latex-definition" id="def-topos">
                     <span class="env-title">Definition (Elementary topos).</span>
-                    An elementary topos is a category \(\mathcal{E}\) with finite limits which is cartesian closed, so that for all objects \(A,B\) there is an exponential \(B^A\) with \(\mathcal{E}(C\times A,B)\cong\mathcal{E}(C,B^A)\), and which has a subobject classifier. The latter is an object \(\Omega\) with an arrow \(\mathrm{true}:1\to\Omega\) such that every monomorphism \(m:A'\rightarrowtail A\) is the pullback of \(\mathrm{true}\) along a unique characteristic arrow \(\chi_m:A\to\Omega\), so that \(\mathrm{Sub}(A)\cong\mathcal{E}(A,\Omega)\) naturally in \(A\).
+                    An elementary topos is a category \(\mathcal{E}\) such that
+                    <ol type="i">
+                        <li>\(\mathcal{E}\) has all finite limits;</li>
+                        <li>\(\mathcal{E}\) is cartesian closed, so that for all objects \(A,B\) there is an exponential \(B^A\) with \(\mathcal{E}(C\times A,B)\cong\mathcal{E}(C,B^A)\);</li>
+                        <li>\(\mathcal{E}\) has a subobject classifier, an object \(\Omega\) with an arrow \(\mathrm{true}:1\to\Omega\) such that every monomorphism \(m:A'\rightarrowtail A\) is the pullback of \(\mathrm{true}\) along a unique characteristic arrow \(\chi_m:A\to\Omega\).</li>
+                    </ol>
+                    Condition (iii) amounts to a natural isomorphism \(\mathrm{Sub}(A)\cong\mathcal{E}(A,\Omega)\).
                 </div>
 
                 <div class="tikz-figure">
@@ -279,14 +313,29 @@
 
                 <div class="latex-env latex-theorem">
                     <span class="env-title">Proposition (Boolean toposes).</span>
-                    For a topos \(\mathcal{E}\) the following are equivalent. (i) \(\Omega\) is an internal Boolean algebra. (ii) \(\neg\neg=\mathrm{id}_\Omega\). (iii) Every subobject has a complement. Thus \(\mathrm{Sh}(X)\) is Boolean if and only if every open set is closed, and the topos of \(G\)-sets for a monoid \(G\) is Boolean if and only if \(G\) is a group. More generally, presheaves on a small category \(\mathscr{C}\) form a Boolean topos if and only if \(\mathscr{C}\) is a groupoid.
+                    For a topos \(\mathcal{E}\) the following are equivalent.
+                    <ol type="i">
+                        <li>\(\Omega\) is an internal Boolean algebra.</li>
+                        <li>\(\neg\neg=\mathrm{id}_\Omega\).</li>
+                        <li>Every subobject has a complement.</li>
+                    </ol>
+                    <div class="proof" style="margin-top:0.6em"><em>Examples.</em> \(\mathrm{Sh}(X)\) is Boolean if and only if every open set of \(X\) is closed. The topos of \(G\)-sets for a monoid \(G\) is Boolean if and only if \(G\) is a group, and more generally presheaves on a small category \(\mathscr{C}\) form a Boolean topos if and only if \(\mathscr{C}\) is a groupoid.</div>
                 </div>
 
                 <p>Classical logic can be recovered, but only by an explicit act. Lawvere and Tierney showed that \(\neg\neg:\Omega\to\Omega\) is a topology on any topos and that the corresponding subtopos of sheaves \(\mathrm{Sh}_{\neg\neg}(\mathcal{E})\), the smallest dense subtopos, is Boolean. Diaconescu showed something more surprising, that in a topos the Axiom of Choice implies excluded middle. Choice, which in ZFC looks like a statement about the size of the universe, turns out in a topos to be a statement about its logic. Natural numbers are not automatic either. An elementary topos need not have a natural numbers object, and one must be postulated, as the categorical counterpart of the Axiom of Infinity. Even the real numbers become sensitive to logic.</p>
 
                 <div class="latex-env latex-definition" id="def-dedekind">
                     <span class="env-title">Definition (Dedekind reals in a topos).</span>
-                    In a topos with a natural numbers object, a Dedekind real is a pair \((L,U)\) of subobjects of the rationals \(\mathbb{Q}_{\mathcal{E}}\) such that, in the internal logic, \(L\) has no greatest element, \(U\) has no least element, every element of \(L\) lies below every element of \(U\), and for every \(\varepsilon&gt;0\) there are \(q\in L\), \(q'\in U\) with \(q'-q&lt;\varepsilon\).
+                    In a topos \(\mathcal{E}\) with a natural numbers object, a Dedekind real is a pair \((L,U)\) of subobjects of the rationals \(\mathbb{Q}_{\mathcal{E}}\) such that, in the internal logic,
+                    \[
+                    \begin{array}{ll}
+                    \text{(i)} & \forall q\,\big(q\in L\leftrightarrow\exists q'\,(q'\in L\wedge q&lt;q')\big)\\[2pt]
+                    \text{(ii)} & \forall q\,\big(q\in U\leftrightarrow\exists q'\,(q'\in U\wedge q'&lt;q)\big)\\[2pt]
+                    \text{(iii)} & \forall q\,\forall q'\,\big(q\in L\wedge q'\in U\to q&lt;q'\big)\\[2pt]
+                    \text{(iv)} & \forall\varepsilon&gt;0\ \exists q\,\exists q'\,\big(q\in L\wedge q'\in U\wedge q'-q&lt;\varepsilon\big)
+                    \end{array}
+                    \]
+                    So \(L\) and \(U\) are open, every element of \(L\) lies below every element of \(U\), and the two come arbitrarily close.
                 </div>
 
                 <p>In \(\mathbf{Set}\) this recovers the classical cuts. In a non-Boolean topos the Dedekind reals and the Cauchy reals need not coincide, and they agree in general only under some additional principle such as excluded middle. The continuum, which ZFC could not measure, here cannot even be constructed in a single way.</p>
@@ -321,6 +370,8 @@
                     \[ J(C,c):\prod_{x,y:A}\ \prod_{p:x=_A y}C(x,y,p)\qquad\text{with}\qquad J(C,c)(x,x,\mathrm{refl}_x)\equiv c(x). \]
                     To prove something about all identifications, it suffices to prove it for reflexivity.
                 </div>
+
+                <p>Two equalities are now in play, and the difference between them is philosophically loaded. The sign \(\equiv\) in the computation rule is <em>judgemental</em> equality, a matter of definitional unfolding that the theory uses but cannot talk about. The type \(x=_A y\) expresses <em>propositional</em> equality, something one can assume, prove, deny and reason about inside the theory. Identity, in other words, has been moved from the metalanguage into the object language.</p>
 
                 <p>The rule looks like a licence to pretend that every identification is reflexivity, and for a long time that is how it was read. It is not. The based form of path induction says that the type \(\sum_{x:A}(a=_A x)\) of all paths out of \(a\) is contractible, with centre \((a,\mathrm{refl}_a)\), and this is visibly a cousin of the Yoneda lemma, the family \(x\mapsto(a=_A x)\) playing the part of a representable functor and \(\mathrm{refl}_a\) that of the identity arrow. But neither form says anything about a loop \(p:a=_A a\) with both ends fixed, and so neither proves that every such loop is \(\mathrm{refl}_a\). There is room in the identity type for genuinely different identifications. Hofmann and Streicher exhibited it in 1994 with a model in which types are groupoids, and the homotopical reading followed. Terms of \(A\) are points of a space, identifications are paths, identifications between identifications are homotopies, and so on upward.</p>
 
@@ -357,7 +408,7 @@
                     For categories, analogously, a precategory is <em>univalent</em> when \(\mathrm{idtoiso}_{a,b}:(a=b)\to(a\cong b)\) is an equivalence for all objects \(a,b\).
                 </div>
 
-                <p><span class="pilcrow">&para;</span> Univalence says that identity of types <em>is</em> equivalence of types. It is Frege&rsquo;s criterion of sameness promoted from a definition about numbers to a principle about everything. A tiny example shows that this is not a mere relabelling. The Boolean type \(\mathbf{2}\) has an automorphism \(\mathrm{swap}_{\mathbf{2}}\) exchanging its two elements. By univalence it gives a path \(\mathrm{ua}(\mathrm{swap}_{\mathbf{2}}):\mathbf{2}=_{\mathcal{U}}\mathbf{2}\), and this path is not \(\mathrm{refl}_{\mathbf{2}}\), because \(\mathrm{idtoeqv}\) sends it to the swap and not to the identity. Identity has acquired thickness. Even something as humble as \(\{0,1\}\) is identical to itself in two distinct ways, and the universe, which univalence forces to have this structure, is therefore not a set. Univalence also has consequences one might not expect. It implies function extensionality, the principle that functions equal at every argument are equal, which plain type theory cannot prove.</p>
+                <p><span class="pilcrow">&para;</span> Univalence says that identity of types <em>is</em> equivalence of types. The principle of equivalence, which category theory could only recommend as a norm of practice, becomes a law of the language itself. It is Frege&rsquo;s criterion of sameness promoted from a definition about numbers to a principle about everything. A tiny example shows that this is not a mere relabelling. The Boolean type \(\mathbf{2}\) has an automorphism \(\mathrm{swap}_{\mathbf{2}}\) exchanging its two elements. By univalence it gives a path \(\mathrm{ua}(\mathrm{swap}_{\mathbf{2}}):\mathbf{2}=_{\mathcal{U}}\mathbf{2}\), and this path is not \(\mathrm{refl}_{\mathbf{2}}\), because \(\mathrm{idtoeqv}\) sends it to the swap and not to the identity. Identity has acquired thickness. Even something as humble as \(\{0,1\}\) is identical to itself in two distinct ways, and the universe, which univalence forces to have this structure, is therefore not a set. Univalence also has consequences one might not expect. It implies function extensionality, the principle that functions equal at every argument are equal, which plain type theory cannot prove.</p>
 
                 <p>The consequence for Ernie and Johnny is immediate. For any family \(P:\mathcal{U}\to\mathcal{U}\), transport along \(\mathrm{ua}\) gives \((A\simeq B)\to P(A)\to P(B)\), so every property that can be stated in the theory is invariant under equivalence. A sentence like &lsquo;\(1\in 3\)&rsquo; is not forbidden, as it is in categorical good manners. It cannot be written down at all, because membership in a particular encoding is not something an arbitrary type has. The natural numbers themselves are an inductive type, generated by \(0:\mathbb{N}\) and \(\mathrm{succ}:\mathbb{N}\to\mathbb{N}\), with the induction principle
                 \[ \mathrm{ind}_{\mathbb{N}}:\prod_{P:\mathbb{N}\to\mathcal{U}}P(0)\to\Big(\prod_{n:\mathbb{N}}P(n)\to P(\mathrm{succ}(n))\Big)\to\prod_{n:\mathbb{N}}P(n), \]
@@ -369,7 +420,8 @@
                     <span class="env-title">Theorem (Sets form a univalent category).</span>
                     If \(\mathcal{U}\) is univalent, then \(\mathbf{Set}_{\mathcal{U}}\) is a univalent category, since
                     \[ (A=B)\simeq(A\simeq B)\simeq(A\cong_{\mathbf{Set}_{\mathcal{U}}}B), \]
-                    the first step being univalence and the second the identification of equivalences between sets with isomorphisms. The <em>Structure Identity Principle</em> extends this to the usual algebraic structures. For groups, rings or topological spaces built on univalent bases, equality of structured objects coincides with isomorphism.
+                    the first step being univalence and the second the identification of equivalences between sets with isomorphisms.
+                    <div class="proof" style="margin-top:0.6em"><em>Structure Identity Principle.</em> The same holds for the usual algebraic structures. For groups, rings or topological spaces built on univalent bases, equality of structured objects coincides with isomorphism.</div>
                 </div>
 
                 <p>Combine this with the Yoneda lemma, which holds for precategories as well. For a univalent \(\mathcal{A}\) and \(a,b:A_0\), the Yoneda embedding is fully faithful and reflects isomorphisms, and univalence turns isomorphisms into identifications, so that
@@ -418,14 +470,19 @@
 
                 <div class="latex-env latex-example">
                     <span class="env-title">Example (Arithmetic in HoTT).</span>
-                    Let \(\mathfrak{M}=(\mathbb{N},+,0)\) and \(\mathbb{F}\) be HoTT. Take the inductive type \(\mathbb{N}_{\mathbb{H}}:\mathcal{U}\) with \(0\) and \(S\), addition \(+_{\mathbb{H}}:\mathbb{N}_{\mathbb{H}}\to\mathbb{N}_{\mathbb{H}}\to\mathbb{N}_{\mathbb{H}}\) by recursion, and associativity as the type \(\prod_{a,b,c:\mathbb{N}_{\mathbb{H}}}\big((a+b)+c=a+(b+c)\big)\), inhabited by a proof term \(p_{\mathrm{assoc}}\). With the type of monoids
+                    Let \(\mathfrak{M}=(\mathbb{N},+,0)\) and let \(\mathbb{F}\) be HoTT. Take the inductive type \(\mathbb{N}_{\mathbb{H}}:\mathcal{U}\) with \(0\) and \(S\), addition \(+_{\mathbb{H}}:\mathbb{N}_{\mathbb{H}}\to\mathbb{N}_{\mathbb{H}}\to\mathbb{N}_{\mathbb{H}}\) defined by recursion, and associativity as the type
+                    \[ \mathrm{Assoc}(+_{\mathbb{H}}):\equiv\prod_{a,b,c:\mathbb{N}_{\mathbb{H}}}\big((a+b)+c=a+(b+c)\big), \]
+                    inhabited by a proof term \(p_{\mathrm{assoc}}\). With the type of monoids
                     \[ \mathrm{Monoid}_{\mathbb{H}}=\textstyle\sum_{A:\mathcal{U}}\sum_{\mu:A\to A\to A}\sum_{e:A}\big(\mathrm{Assoc}(\mu)\times\mathrm{LeftId}(\mu,e)\times\mathrm{RightId}(\mu,e)\big), \]
-                    one has \(m_{\mathbb{H}}:=(\mathbb{N}_{\mathbb{H}},+,0,p_{\mathrm{assoc}},p_{\mathrm{left}},p_{\mathrm{right}}):\mathrm{Monoid}_{\mathbb{H}}\), so \(\mathrm{Gen}\) holds, and the representation \(\rho:\mathbb{N}\to\mathbb{N}_{\mathbb{H}}\) satisfies \(\rho(0)=0\) and \(\rho(m+n)=\rho(m)+_{\mathbb{H}}\rho(n)\), so \(\mathrm{Pres}\) holds. A category goes the same way, with \(\mathrm{Ob}:\mathcal{U}\), \(\mathrm{Hom}:\mathrm{Ob}\to\mathrm{Ob}\to\mathcal{U}\), identities \(\prod_A\mathrm{Hom}(A,A)\), composition \(\prod_{A,B,C}\mathrm{Hom}(B,C)\to\mathrm{Hom}(A,B)\to\mathrm{Hom}(A,C)\) and the laws as identity types.
+                    one has \(m_{\mathbb{H}}:=(\mathbb{N}_{\mathbb{H}},+,0,p_{\mathrm{assoc}},p_{\mathrm{left}},p_{\mathrm{right}}):\mathrm{Monoid}_{\mathbb{H}}\), so \(\mathrm{Gen}\) holds. The representation \(\rho:\mathbb{N}\to\mathbb{N}_{\mathbb{H}}\) satisfies \(\rho(0)=0\) and \(\rho(m+n)=\rho(m)+_{\mathbb{H}}\rho(n)\), so \(\mathrm{Pres}\) holds.
+                    <div class="proof" style="margin-top:0.6em">A category goes the same way, with \(\mathrm{Ob}:\mathcal{U}\), \(\mathrm{Hom}:\mathrm{Ob}\to\mathrm{Ob}\to\mathcal{U}\), identities \(\prod_A\mathrm{Hom}(A,A)\), composition \(\prod_{A,B,C}\mathrm{Hom}(B,C)\to\mathrm{Hom}(A,B)\to\mathrm{Hom}(A,C)\), and the category laws as identity types.</div>
                 </div>
 
                 <div class="latex-env latex-example">
                     <span class="env-title">Example (A fragment unified in ZFC).</span>
-                    Let \(\mathfrak{M}_{\mathrm{num}}\) comprise \(\mathbb{N},\mathbb{Z},\mathbb{Q},\mathbb{R}\) with their algebraic and order relations, and \(\mathfrak{M}'=\{\mathbb{N},\mathbb{Z}\}\) under addition. With \(\mathbb{Z}=(\omega\times\omega)/\!\sim\) and \(\iota(n)=[(n,0)]\), one has \(\iota(0)=[(0,0)]=0_{\mathbb{Z}}\), \(\iota(m+n)=\iota(m)+_{\mathbb{Z}}\iota(n)\), and \(\iota(m)=\iota(n)\iff m+0=n+0\iff m=n\). This injective homomorphism witnesses \(\mathrm{WMU}_{\mathrm{ZFC}}\) for \(\mathfrak{M}'\), a proper part of \(\mathfrak{M}_{\mathrm{num}}\), and extending it through \(\mathbb{Q}\) and \(\mathbb{R}\) climbs the gradient \(\preceq\).
+                    Let \(\mathfrak{M}_{\mathrm{num}}\) comprise \(\mathbb{N},\mathbb{Z},\mathbb{Q},\mathbb{R}\) with their algebraic and order relations, and let \(\mathfrak{M}'=\{\mathbb{N},\mathbb{Z}\}\) under addition. With \(\mathbb{Z}=(\omega\times\omega)/\!\sim\) and \(\iota(n)=[(n,0)]\),
+                    \[ \iota(0)=[(0,0)]=0_{\mathbb{Z}},\qquad \iota(m+n)=\iota(m)+_{\mathbb{Z}}\iota(n),\qquad \iota(m)=\iota(n)\iff m=n. \]
+                    This injective homomorphism witnesses \(\mathrm{WMU}_{\mathrm{ZFC}}\) for \(\mathfrak{M}'\), a proper part of \(\mathfrak{M}_{\mathrm{num}}\), and extending it through \(\mathbb{Q}\) and \(\mathbb{R}\) climbs the gradient \(\preceq\).
                 </div>
 
                 <p>Notice what the definition does not do. ZFC satisfies it just as well as HoTT does, because both can build the usual mathematics and preserve its relations. The definition states a necessary condition, and it is honest to say so. What tells the foundations apart is the criterion of Cavaill&egrave;s that guided Sections&nbsp;II to IV, the difference between a unity that merely contains and one that generates. To make that comparison explicit without pretending to a precision it does not have, I score each foundation \(F\in\mathcal{F}=\{F_{\mathrm{ZFC}},F_{\mathrm{Cat}},F_{\mathrm{HoTT}}\}\), for each domain \(d\in\mathcal{D}\) whose structures bear on the scope of mathematics, through an assessment
@@ -456,8 +513,16 @@
                 <div class="latex-env latex-definition" id="def-scientificity">
                     <span class="env-title">Definition (Gradient of Scientificity).</span>
                     The Scientificity Scale is an epistemological structure of explicit criteria, rationally justifiable and intersubjectively assessable, by means of which the degree of consistency, rigour, systematicity and justificatory legitimacy of a system of knowledge is determined, as a function of the nature of its object and of the methods appropriate to its investigation. Formally \(\mathcal{R}=\{C_1,\dots,C_n\}\), and a system \(K\) has the profile
-                    \[ \mathcal{S}_{\mathcal{R}}(K):=(c_1(K),\dots,c_n(K)), \]
-                    the criteria being (i) conceptual consistency, (ii) systematic coherence, (iii) justification, (iv) controllability, (v) intersubjectivity and (vi) corrigibility.
+                    \[ \mathcal{S}_{\mathcal{R}}(K):=(c_1(K),\dots,c_n(K)). \]
+                    The criteria are
+                    <ol type="i">
+                        <li>conceptual consistency,</li>
+                        <li>systematic coherence,</li>
+                        <li>justification,</li>
+                        <li>controllability,</li>
+                        <li>intersubjectivity,</li>
+                        <li>corrigibility.</li>
+                    </ol>
                 </div>
 
                 <p>The definition does not award the title of science. It is an instrument, and its criteria have to be tuned to each discipline, because even neighbouring disciplines reason very differently. Cosmology shows how differently. Its spacetime is a Lorentzian manifold \((M,g)\) of signature \((-,+,+,+)\), coupled to matter by Einstein&rsquo;s equations \(G+\Lambda g=8\pi G_{\mathrm N}T\), where \(G=\mathrm{Ric}-\tfrac12\mathrm{scal}\,g\) and the left-hand side is pure geometry. Homogeneity and isotropy single out the Friedmann&ndash;Lemaître&ndash;Robertson&ndash;Walker metrics \(g=-dt^2+a(t)^2\gamma_{ij}\,dx^i dx^j\), and the equations collapse to a single ordinary differential equation for the scale factor,
