@@ -21,7 +21,7 @@
   const KEY = "ludens:theme";
   const WKEY = "ludens:width";               // "wide" (padrão) | "column"
   const WIDTHS = { wide: "↔", column: "▯" };
-  const THEMES = { paper: "papel", britannia: "britannia" };
+  const THEMES = { paper: "academia", britannia: "britannia" };
   const root = document.documentElement;
   const dark = window.matchMedia("(prefers-color-scheme: dark)");
 
