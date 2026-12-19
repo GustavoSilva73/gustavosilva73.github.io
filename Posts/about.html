@@ -6,16 +6,24 @@
     <title>whoami - The Ludens Topoï</title>
     <meta name="ludens:status" content="page">
     <!-- Adjust the path if your CSS folder is located differently -->
+    <script src="../JS/theme.js"></script>
     <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../JS/layout.js" defer></script>
 </head>
 <body>
-    <div class="window">
+    <div class="desktop-grid">
+
+    <!-- Barra lateral (gerada por JS/sidebar.js) -->
+    <nav class="window sidebar-window" id="sidebar" aria-label="Navegação"></nav>
+    <script src="../JS/sidebar.js"></script>
+
+    <main class="window main-window">
         <div class="title-bar">
             <span>user_profile.exe</span>
         </div>
         <div class="content-area">
             
-            <div class="post-metadata" style="font-family: monospace; color: var(--chalk-dim); margin-bottom: 40px; border-bottom: 1px dashed var(--chalk-dim); padding-bottom: 10px;">
+            <div class="post-meta" style="font-family: monospace; color: var(--chalk-dim); margin-bottom: 40px; border-bottom: 1px dashed var(--chalk-dim); padding-bottom: 10px;">
                 <span><strong>ID:</strong> SYS_ADMIN</span><br>
                 <span><strong>STATUS:</strong> active</span>
             </div>
@@ -41,6 +49,8 @@ My philosophical investigations are broad, though unified by an appreciation for
             </p>
 
         </div>
-    </div>
+    </main>
+
+</div>
 </body>
 </html>

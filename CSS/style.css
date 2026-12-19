@@ -1524,3 +1524,26 @@ mark {
     .header-window .content-area, .main-window .content-area { background-image: none !important; }
     .lettrine, .lettrine--pixel { background: none !important; color: #000 !important; box-shadow: none !important; }
 }
+
+
+/* --- 17. Referências bibliográficas nos posts ----------------------------- */
+/* Alguns posts usam a lista .terminal-index para as referências ("~/refs").
+   Ali ela não é um índice de posts: entradas no corpo do texto, um pouco
+   menores que ele, na cor do texto. O índice da página inicial (#post-index)
+   e a barra lateral não são afetados. */
+.main-window .content-area .terminal-index:not(#post-index) li {
+    padding: 10px 0 12px;
+    gap: 0 12px;
+}
+.main-window .content-area .terminal-index:not(#post-index) .post-title {
+    flex-basis: 100%;
+    font-family: var(--font-serif);
+    font-size: 0.92em;
+    font-weight: normal;
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--fg);
+}
+.main-window .content-area .terminal-index:not(#post-index) a.post-title { color: var(--link); }
+.main-window .content-area .terminal-index:not(#post-index) .post-date { font-size: 0.8em; }
