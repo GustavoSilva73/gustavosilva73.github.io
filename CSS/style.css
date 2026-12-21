@@ -1547,3 +1547,69 @@ mark {
 }
 .main-window .content-area .terminal-index:not(#post-index) a.post-title { color: var(--link); }
 .main-window .content-area .terminal-index:not(#post-index) .post-date { font-size: 0.8em; }
+
+
+/* --- 18. Frontispício ----------------------------------------------------- */
+/* Pintura no topo do post, como a gravura que abre um livro, com legenda de
+   museu embaixo. Marcação, antes do título (o h2) do post:
+     <figure class="frontispiece">
+       <img src="../Imagens/frontispicios/post.jpg" alt="…">
+       <figcaption>Pintor, <i>Obra</i>, data. Museu.</figcaption>
+     </figure>
+   O recorte é feito pelo CSS: --fp-ratio muda a proporção e --fp-pos o ponto
+   de foco, se precisar, direto no style="" da figure. */
+.frontispiece {
+    margin: 0.4em 0 1.8em;
+    padding: 0;
+}
+.frontispiece img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--fp-ratio, 12 / 5);
+    object-fit: cover;
+    object-position: var(--fp-pos, center);
+    border: 1px solid var(--frame-dark);
+    outline: 1px solid var(--frame-hi);
+    outline-offset: 5px;
+}
+.frontispiece figcaption {
+    margin-top: 1em;
+    font-size: var(--fs-small);
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--fg-dim);
+    text-align: center;
+}
+
+/* O título que vem logo depois da pintura continua sendo o título do post
+   (as seções 15 e 16 o reconhecem por ser o primeiro filho). */
+:is(:root:not([data-theme]), [data-theme="paper"]) .main-window .content-area > .frontispiece + h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2rem, 1.4rem + 2vw, 3.4rem);
+    line-height: 1.08;
+    text-align: center;
+    margin-top: 0.2em;
+    margin-bottom: 0.3em;
+}
+:is(:root:not([data-theme]), [data-theme="paper"]) .main-window .content-area > .frontispiece + h2::after { content: none; }
+
+:is([data-theme="prancha"], [data-theme="britannia"]) .main-window .content-area > .frontispiece + h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.8rem, 1.3rem + 1.8vw, 3rem);
+    line-height: 1.12;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: center;
+    margin-top: 0.2em;
+    margin-bottom: 0.35em;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+:is([data-theme="prancha"], [data-theme="britannia"]) .main-window .content-area > .frontispiece + h2::before { content: none; }
+
+@media print {
+    .frontispiece img { outline: 0; }
+}
