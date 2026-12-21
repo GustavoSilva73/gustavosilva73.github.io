@@ -1715,3 +1715,31 @@ mark {
     .home .main-window .content-area > .home-hero { justify-content: flex-end; min-height: 62vh; }
     .home-hero .post-hero__credit { order: 2; text-align: center !important; }
 }
+
+
+/* --- 23. Colofão ---------------------------------------------------------- */
+/* Nota final da página, como a de um livro: como e com o que foi feito. */
+.colophon {
+    margin-top: clamp(48px, 6vw, 80px) !important;
+    padding-top: 1.4em;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+}
+.content-area .colophon p {
+    max-width: 34rem;
+    margin: 0 auto;
+    font-size: var(--fs-small);
+    font-style: italic;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--fg-dim);
+}
+.colophon__label {
+    display: block;
+    margin-bottom: 0.4em;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: var(--accent);
+}
+.colophon kbd { font-style: normal; }

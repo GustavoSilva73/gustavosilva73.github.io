@@ -16,10 +16,10 @@
   "use strict";
 
   const TAGS = {
-    math:  { label: "MATH",  color: "var(--tag-math)" },
-    phys:  { label: "PHYS",  color: "var(--tag-phys)" },
-    phil:  { label: "PHIL",  color: "var(--tag-phil)" },
-    games: { label: "GAMES", color: "var(--tag-games)" },
+    math:  { label: "Mathematics", color: "var(--tag-math)" },
+    phys:  { label: "Physics",     color: "var(--tag-phys)" },
+    phil:  { label: "Philosophy",  color: "var(--tag-phil)" },
+    games: { label: "Games",       color: "var(--tag-games)" },
   };
 
   const $list = document.getElementById("post-index");
@@ -95,12 +95,11 @@
   /* --- desenho ---------------------------------------------------------- */
   function renderItem(p, terms) {
     const flags = el("span", { className: "post-flags" });
-    for (const t of p.tags) {
-      flags.append(el("span", { className: `flag-${t}`, textContent: `[${TAGS[t]?.label ?? t.toUpperCase()}]` }), " ");
-    }
-    if (p.pdf) flags.append("[PDF] ");
-    if (p.notebook) flags.append("[NB] ");
-    flags.append(el("span", { className: "dim", textContent: `${p.minutes}min` }));
+    const bits = p.tags.map((t) => el("span", { className: `flag-${t}`, textContent: TAGS[t]?.label ?? t }));
+    if (p.pdf) bits.push(el("span", { className: "dim", textContent: "treatise (PDF)" }));
+    if (p.notebook) bits.push(el("span", { className: "dim", textContent: "notebooks" }));
+    if (p.minutes) bits.push(el("span", { className: "dim", textContent: `${p.minutes} min` }));
+    bits.forEach((b, i) => { if (i) flags.append(" · "); flags.append(b); });
 
     // Miniatura: p.image no posts.json ou, se não houver, o frontispício
     // Imagens/frontispicios/<nome-do-post>.jpg. Sem imagem, o item fica só com texto.
@@ -125,12 +124,13 @@
     $list.replaceChildren(...shown.map((p) => renderItem(p, terms)));
 
     if ($status) {
-      const parts = [`${shown.length}/${posts.length} posts`];
-      if (state.tag) parts.push(`tag=${state.tag}`);
-      if (state.q) parts.push(`grep "${state.q}"`);
-      if (state.q && !fullText) parts.push("(carregando texto integral…)");
-      if (!shown.length) parts.push("— nenhum resultado");
-      $status.textContent = "$ ls ~/posts | " + parts.join(" · ");
+      const n = (k) => `${k} essay${k === 1 ? "" : "s"}`;
+      const parts = [shown.length === posts.length ? n(posts.length) : `${shown.length} of ${n(posts.length)}`];
+      if (state.tag) parts.push(`in ${TAGS[state.tag]?.label ?? state.tag}`);
+      if (state.q) parts.push(`matching \u201c${state.q}\u201d`);
+      if (state.q && !fullText) parts.push("(searching the full text\u2026)");
+      if (!shown.length) parts.push("\u2014 nothing found");
+      $status.textContent = parts.join(" ");
     }
 
     $controls?.querySelectorAll(".tag-btn").forEach((b) => {
@@ -150,7 +150,7 @@
     if (!$controls) return null;
     const group = el("div", { className: "tag-filter", role: "group", ariaLabel: "Filtrar por área" });
     const mk = (tag, label, color) => {
-      const b = el("button", { type: "button", className: "tag-btn", textContent: `[${label}]` });
+      const b = el("button", { type: "button", className: "tag-btn", textContent: label });
       b.dataset.tag = tag;
       if (color) b.style.setProperty("--tag-color", color);
       b.addEventListener("click", () => {
@@ -159,10 +159,10 @@
       });
       return b;
     };
-    group.append(mk("", "ALL"));
+    group.append(mk("", "All"));
     for (const [k, v] of Object.entries(TAGS)) group.append(mk(k, v.label, v.color));
 
-    const input = el("input", { type: "search", placeholder: "buscar…", autocomplete: "off", spellcheck: false });
+    const input = el("input", { type: "search", placeholder: "search…", autocomplete: "off", spellcheck: false });
     input.setAttribute("aria-label", "Buscar posts");
     input.value = state.q;
     let t;
