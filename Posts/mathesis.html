@@ -35,7 +35,7 @@
     <script src="../JS/layout.js" defer></script>
     <script src="../JS/pdf-viewer.js" defer></script>
 </head>
-<body>
+<body class="magazine">
 
     <div class="desktop-grid">
 
@@ -46,18 +46,23 @@
         <!-- Main Content Window -->
         <main class="window main-window">
             <div class="title-bar">
-                <span>vim mathesis.md</span>
+                <span><a class="site-name" href="../index.html">The Ludens Topoï</a></span>
                 <div class="title-bar-controls">
-                    <div class="btn"></div><div class="btn"></div><div class="btn"></div>
+                    <a href="../index.html">Essays</a>
+                    <a href="about.html">About</a>
                 </div>
             </div>
             <div class="content-area">
-                <figure class="frontispiece">
+                <header class="post-hero" style="--hero-pos: center 35%">
                     <img src="../Imagens/frontispicios/mathesis.jpg" alt="Georges de La Tour, The Penitent Magdalen: a woman in profile beside a mirror reflecting a candle" width="2000" height="833">
-                    <figcaption>Georges de La Tour, <i>The Penitent Magdalen</i>, c.&nbsp;1640. The Metropolitan Museum of Art, New York.</figcaption>
-                </figure>
-                <h2>The Fading of the Flame: <i>Mathesis Universalis</i> Reinterpreted</h2>
-                <p class="post-meta">Published: 2026-11-25 &middot; Full treatise: <a href="https://gustavosilva73.github.io/Ludens_Archive/01_geometria/mathesisreinterpreted.pdf" target="_blank" rel="noopener">PDF, 115 pp.</a></p>
+                    <div class="post-hero__text">
+                        <p class="post-hero__kicker">Mathematics &middot; Philosophy</p>
+                        <h1>The Fading of the Flame</h1>
+                        <p class="post-hero__subtitle"><i>Mathesis Universalis</i> Reinterpreted</p>
+                        <p class="post-meta">25 November 2026 &middot; <a href="https://gustavosilva73.github.io/Ludens_Archive/01_geometria/mathesisreinterpreted.pdf" target="_blank" rel="noopener">Read the treatise (PDF, 115 pp.)</a></p>
+                    </div>
+                    <p class="post-hero__credit">Georges de La Tour, <i>The Penitent Magdalen</i>, c.&nbsp;1640. The Metropolitan Museum of Art, New York.</p>
+                </header>
 
                 <div class="pdf-viewer" data-src="https://gustavosilva73.github.io/Ludens_Archive/01_geometria/mathesisreinterpreted.pdf" data-label="mathesisreinterpreted.pdf · 115 pp."></div>
 
