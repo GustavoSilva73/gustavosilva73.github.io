@@ -1,22 +1,11 @@
 /* ==========================================================================
    style.css — The Ludens Topoï
-   Dois temas escuros: dark academia e carta celeste, com notas laterais
-   nos dois.
+   Um tema só, dark academia, com notas laterais e layout revista.
 
-   Temas (atributo data-theme em <html>, definido por JS/theme.js; os nomes
-   dos slots continuam os mesmos para o JS não precisar mudar):
-     paper      Dark academia: biblioteca antiga à noite. Nogueira escura,
-                pergaminho, latão e vinho; Garamond, versaletes, ornamentos.
-     prancha    Carta celeste: prancha de atlas estelar. Azul-noite, ouro
-                velho, céu estrelado; capitulares romanas, planisfério no
-                cabeçalho, fase da lua na barra. ("britannia" é sinônimo.)
-
-   Os estilos anteriores estão guardados no projeto:
-     claude/backup/style-win98-britannia.css   (Win98 + EGA)
-     claude/backup/style-oxford-prancha.css    (Oxford + prancha técnica)
-
-   Para criar um tema novo, copie um bloco [data-theme="…"] da seção 0 e
-   troque os valores; a estrutura própria de cada tema fica nas seções 15 e 16.
+   Tema único: dark academia (biblioteca antiga à noite: nogueira escura,
+   pergaminho, latão e vinho). JS/theme.js fixa data-theme="paper" no <html>.
+   O tema azul (carta celeste) foi removido; a versão anterior fica no
+   histórico do git.
 
    Índice
      0. Tokens e temas
@@ -35,7 +24,6 @@
     13. Responsivo, movimento reduzido, impressão
     14. Notas laterais (JS/sidenotes.js)
     15. Estrutura do tema dark academia
-    16. Estrutura do tema carta celeste
    ========================================================================== */
 
 
@@ -150,91 +138,6 @@
 
     /* TikZ e quiver: traço preto vira tinta de pergaminho */
     --diagram-filter: invert(1) sepia(0.45) brightness(0.95);
-    --diagram-blend:  screen;
-
-    --scroll-bg:   transparent;
-    --scroll-fg:   var(--fg);
-    --scroll-dim:  var(--fg-dim);
-    --scroll-link: var(--link);
-    --scroll-edge: var(--frame-dark);
-
-    --hotkey-deco: none;
-    --hotkey-color: inherit;
-    --prompt:      var(--accent);
-}
-
-/* ---- Tema 2: carta celeste ---------------------------------------------- */
-/* Azul-noite, ouro velho, céu estrelado. "britannia" continua aceito como
-   sinônimo, para páginas antigas. */
-[data-theme="prancha"],
-[data-theme="britannia"] {
-    color-scheme: dark;
-
-    --font-display: "Cinzel", "Trajan Pro", "Cormorant SC", var(--font-serif);
-
-    --desk:        #0a1226;
-    /* estrelas espalhadas: cinco pontos por ladrilho de 340×300 */
-    --desk-image:  radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.55) 0 1px, transparent 1.6px),
-                   radial-gradient(circle at 72% 30%, rgba(255, 255, 255, 0.40) 0 1px, transparent 1.6px),
-                   radial-gradient(circle at 40% 64%, rgba(255, 255, 255, 0.35) 0 1px, transparent 1.6px),
-                   radial-gradient(circle at 88% 82%, rgba(255, 255, 255, 0.45) 0 1px, transparent 1.6px),
-                   radial-gradient(circle at 8% 90%, rgba(255, 255, 255, 0.30) 0 1px, transparent 1.6px);
-    --desk-size:   340px 300px;
-    --desk-repeat: repeat;
-    --sheet:       #0f1a33;
-    --frame-bg:    transparent;
-    --frame-fg:    #e8dfc6;
-    --frame-hi:    rgba(201, 165, 74, 0.35);
-    --frame-lo:    rgba(201, 165, 74, 0.55);
-    --frame-dark:  #c9a54a;            /* ouro velho */
-    --title-bg:    transparent;
-    --title-fg:    #a9b4cc;
-    --title-font:  var(--font-display);
-
-    --bg:          #0f1a33;
-    --bg-raised:   #0b1428;
-    --fg:          #e8dfc6;
-    --fg-dim:      #a9b4cc;
-    --rule:        rgba(201, 165, 74, 0.45);
-    --heading:     #fff1c4;
-    --accent:      #e3c779;
-    --link:        #e3c779;
-    --link-visited:#cdbde6;
-    --link-hover:  rgba(227, 199, 121, 0.10);
-    --mark:        rgba(201, 165, 74, 0.35);
-    --selection:   #c9a54a;
-    --selection-fg:#0a1226;
-
-    --well-top:    transparent;
-    --well-bottom: transparent;
-    --well-outline: transparent;
-    --well-shadow: none;
-    --texture:     none;
-
-    --env-bg:      transparent;
-    --env:         #a9b4cc;
-    --env-def:     #9fc3e8;
-    --env-thm:     #e3c779;
-    --env-ax:      #d6b0e3;
-
-    --tag-math:    #9fc3e8;
-    --tag-phys:    #8fd6c6;
-    --tag-phil:    #e9b0bd;
-    --tag-games:   #f0c27a;
-    --ok:          #8fd6c6;
-    --warn:        #e3c779;
-    --err:         #ff9a9a;
-
-    --lettrine-bg: transparent;
-    --lettrine-fg: #fff1c4;
-    --lc-bg:       transparent;
-    --lc-fg:       #fff1c4;
-    --lc-shadow:   transparent;
-    --lc-border:   0;
-    --lc-border-color: transparent;
-    --lc-outline:  transparent;
-
-    --diagram-filter: invert(1) sepia(0.2) brightness(1.05);
     --diagram-blend:  screen;
 
     --scroll-bg:   transparent;
@@ -1213,6 +1116,7 @@ mark {
     font-size: 1.2em;
     color: var(--frame-dark);
 }
+:is(:root:not([data-theme]), [data-theme="paper"]) .header-window .content-area p { text-align: center; }
 :is(:root:not([data-theme]), [data-theme="paper"]) .header-window h1 {
     font-family: var(--font-display);
     font-weight: 500;
@@ -1327,198 +1231,6 @@ mark {
 }
 
 
-/* --- 16. Estrutura do tema carta celeste ---------------------------------- */
-/* Vale para data-theme="prancha" (ou "britannia", o nome antigo). A página é
-   uma prancha de atlas: folha azul-noite com moldura dupla de ouro sobre um
-   céu estrelado; planisfério atrás do título; rótulos em capitulares romanas;
-   marcas de coordenada na margem do texto. */
-:is([data-theme="prancha"], [data-theme="britannia"]) .desktop-grid {
-    background: var(--sheet);
-    border-left: 1px solid var(--frame-dark);
-    border-right: 1px solid var(--frame-dark);
-    box-shadow: 0 0 0 5px var(--desk), 0 0 0 6px var(--frame-lo),
-                0 0 0 8px var(--desk), 0 0 0 9px var(--frame-hi);
-}
-
-/* Cabeçalho: título centrado sobre um planisfério (círculos, eclíptica,
-   eixos), desenhado em SVG embutido, sem arquivo externo. */
-:is([data-theme="prancha"], [data-theme="britannia"]) .header-window .content-area {
-    text-align: center;
-    padding: clamp(28px, 5vw, 64px) 0 clamp(24px, 4vw, 48px) !important;
-    border-bottom: 1px solid var(--frame-lo);
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'><g fill='none' stroke='%23c9a54a' opacity='0.3'><circle cx='300' cy='300' r='290'/><circle cx='300' cy='300' r='284' stroke-width='0.5'/><circle cx='300' cy='300' r='210' stroke-width='0.5' stroke-dasharray='2 5'/><circle cx='300' cy='300' r='130' stroke-width='0.5' stroke-dasharray='2 5'/><line x1='10' y1='300' x2='590' y2='300' stroke-width='0.5'/><line x1='300' y1='10' x2='300' y2='590' stroke-width='0.5'/><ellipse cx='300' cy='300' rx='290' ry='118' transform='rotate(-23.4 300 300)'/></g><g fill='%23fff1c4' opacity='0.55'><circle cx='132' cy='178' r='2.4'/><circle cx='176' cy='226' r='1.5'/><circle cx='214' cy='200' r='1.9'/><circle cx='402' cy='164' r='2.2'/><circle cx='452' cy='214' r='1.4'/><circle cx='478' cy='292' r='1.9'/><circle cx='420' cy='420' r='2.4'/><circle cx='180' cy='430' r='2'/></g></svg>");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: auto 230%;
-}
-:is([data-theme="prancha"], [data-theme="britannia"]) .header-window .content-area p,
-:is(:root:not([data-theme]), [data-theme="paper"]) .header-window .content-area p { text-align: center; }
-:is([data-theme="prancha"], [data-theme="britannia"]) .header-window h1 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
-
-/* Rótulos: o que era versalete vira capitular romana espaçada. */
-:is([data-theme="prancha"], [data-theme="britannia"]) :is(
-    .title-bar, .post-meta, .nav-menu a, .tag-btn, .tui-btn, .theme-btn,
-    .width-btn, .sidebar-toggle, .terminal-index .post-date,
-    .terminal-index .post-flags, .tui-table th, .compare-table th,
-    .status-running, .status-waiting, .status-done, .env-title,
-    .header-window .dim, .index-status, .pdf-label, .nb-label,
-    .sidebar-window .content-area h2, .content-area h3, .content-area h4) {
-    font-family: var(--font-display);
-    font-variant: normal;
-    font-style: normal;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-}
-:is([data-theme="prancha"], [data-theme="britannia"]) :is(.post-meta, .terminal-index .post-date,
-    .terminal-index .post-flags, .tui-table th, .compare-table th, .index-status, .title-bar) {
-    font-size: 0.76em;
-}
-:is([data-theme="prancha"], [data-theme="britannia"]) .nav-menu a { font-size: 0.86em; }
-:is([data-theme="prancha"], [data-theme="britannia"]) .header-window .dim {
-    color: var(--accent);
-    letter-spacing: 0.3em;
-}
-
-/* Título do post: capitulares centradas. */
-:is([data-theme="prancha"], [data-theme="britannia"]) .main-window .content-area > h2:first-child {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(1.8rem, 1.3rem + 1.8vw, 3rem);
-    line-height: 1.12;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    text-align: center;
-    margin-bottom: 0.35em;
-}
-:is([data-theme="prancha"], [data-theme="britannia"]) .main-window .content-area .post-meta { text-align: center; }
-
-/* Seções: "✦ II. SUBSTANCE", com filete dourado. */
-:is([data-theme="prancha"], [data-theme="britannia"]) .main-window .content-area h2:not(:first-child) {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.6rem);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding-bottom: 0.35em;
-    border-bottom: 1px solid var(--rule);
-}
-:is([data-theme="prancha"], [data-theme="britannia"]) .main-window .content-area h2:not(:first-child)::before {
-    content: "\2726\2002";             /* ✦ */
-    color: var(--accent);
-    font-size: 0.7em;
-    vertical-align: 0.15em;
-}
-
-/* Marcas de coordenada na margem esquerda do texto, a cada 60px. */
-:is([data-theme="prancha"], [data-theme="britannia"]) .main-window .content-area {
-    padding-left: 34px;
-    background-image: repeating-linear-gradient(180deg, transparent 0 59px, var(--frame-lo) 59px 60px);
-    background-size: 10px 100%;
-    background-repeat: no-repeat;
-    background-position: 6px 0;
-}
-
-/* Capitular: letra num círculo, como a rosa dos ventos de um mapa. */
-:is([data-theme="prancha"], [data-theme="britannia"]) :is(.lettrine, .lettrine--pixel) {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 2.3em;
-    line-height: 1;
-    width: 1.6em;
-    height: 1.6em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    margin: 0.14em 0.32em 0 0;
-    background: transparent;
-    color: var(--lettrine-fg);
-    border: 1px solid var(--frame-dark);
-    border-radius: 50%;
-    outline: 0;
-    box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--frame-hi);
-}
-
-/* Ambientes LaTeX: quadros dourados com faixa de título. */
-:is([data-theme="prancha"], [data-theme="britannia"]) .latex-env {
-    margin: 1.6em 0;
-    padding: 0 18px 14px;
-    background: var(--bg-raised);
-    border: 1px solid var(--frame-dark);
-}
-:is([data-theme="prancha"], [data-theme="britannia"]) .latex-env > .env-title {
-    display: block;
-    margin: 0 -18px 10px;
-    padding: 7px 18px;
-    border-bottom: 1px solid var(--rule);
-    font-size: 0.74em;
-}
-:is([data-theme="prancha"], [data-theme="britannia"]) .latex-env > .env-title::before { content: "\2726\2002"; }
-:is([data-theme="prancha"], [data-theme="britannia"]) .latex-proof {
-    background: none;
-    border: 1px dashed var(--rule);
-}
-
-:is([data-theme="prancha"], [data-theme="britannia"]) .epigraph {
-    margin: 1.5em 0 2.5em;
-    padding: 12px 18px;
-    border: 1px solid var(--rule);
-}
-
-/* Tabelas: filetes de ouro, linhas pontilhadas. */
-:is([data-theme="prancha"], [data-theme="britannia"]) :is(.tui-table, .compare-table) td {
-    border-bottom: 1px dotted var(--rule);
-}
-
-/* Barra lateral: índice das pranchas, com filete à direita. */
-:is([data-theme="prancha"], [data-theme="britannia"]) .sidebar-window .content-area {
-    border-right: 1px solid var(--rule);
-    padding-right: 1.2em;
-}
-:is([data-theme="prancha"], [data-theme="britannia"]) .terminal-index li { border-bottom-style: dotted; }
-
-/* Botões: filete de ouro; no hover, preenchidos de ouro. */
-:is([data-theme="prancha"], [data-theme="britannia"]) :is(.tag-btn, .tui-btn, .theme-btn, .width-btn, .sidebar-toggle) {
-    font-size: 11.5px;
-    color: var(--fg);
-    border: 1px solid var(--frame-lo);
-    background: transparent;
-}
-:is([data-theme="prancha"], [data-theme="britannia"]) :is(.tag-btn, .tui-btn, .theme-btn, .width-btn, .sidebar-toggle):hover,
-:is([data-theme="prancha"], [data-theme="britannia"]) :is(.tag-btn, .tui-btn)[aria-pressed="true"] {
-    background: var(--frame-dark);
-    color: var(--desk);
-    border-color: var(--frame-dark);
-}
-:is([data-theme="prancha"], [data-theme="britannia"]) .search-box::before {
-    font-family: var(--font-display);
-    font-variant: normal;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    font-size: 0.8em;
-}
-:is([data-theme="prancha"], [data-theme="britannia"]) .search-box input { font-style: normal; }
-
-/* Lua: anotação dourada na barra. */
-:is([data-theme="prancha"], [data-theme="britannia"]) .moon { color: var(--accent); font-style: italic; }
-
-/* Notas laterais: marcadas com estrela. */
-:is([data-theme="prancha"], [data-theme="britannia"]) :is(.sidenote, .marginnote) { border-top-style: dotted; }
-:is([data-theme="prancha"], [data-theme="britannia"]) .sidenote::before { content: "\2726" attr(data-n) "\2002"; }
-
-:is([data-theme="prancha"], [data-theme="britannia"]) .pdf-window { border: 1px solid var(--frame-dark); }
-
-@media (max-width: 860px) {
-    :is([data-theme="prancha"], [data-theme="britannia"]) .desktop-grid { box-shadow: none; border: 0; }
-    :is([data-theme="prancha"], [data-theme="britannia"]) .main-window .content-area { padding-left: 22px; background-position: 2px 0; }
-    :is([data-theme="prancha"], [data-theme="britannia"]) .sidebar-window .content-area { border-right: 0; padding-right: 0; }
-}
-
 @media print {
     .desktop-grid { box-shadow: none !important; border: 0 !important; background: none !important; }
     .header-window .content-area, .main-window .content-area { background-image: none !important; }
@@ -1595,20 +1307,6 @@ mark {
 }
 :is(:root:not([data-theme]), [data-theme="paper"]) .main-window .content-area > .frontispiece + h2::after { content: none; }
 
-:is([data-theme="prancha"], [data-theme="britannia"]) .main-window .content-area > .frontispiece + h2 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(1.8rem, 1.3rem + 1.8vw, 3rem);
-    line-height: 1.12;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    text-align: center;
-    margin-top: 0.2em;
-    margin-bottom: 0.35em;
-    padding-bottom: 0;
-    border-bottom: 0;
-}
-:is([data-theme="prancha"], [data-theme="britannia"]) .main-window .content-area > .frontispiece + h2::before { content: none; }
 
 @media print {
     .frontispiece img { outline: 0; }
@@ -1904,4 +1602,116 @@ mark {
 
 @media (max-width: 480px) {
     .magazine .title-bar .site-name { letter-spacing: 0.12em; font-size: 0.82em; }
+}
+
+
+/* --- 21. Página "about" (<body class="magazine about">) ------------------- */
+/* Retrato de autor: a pintura numa coluna vertical à esquerda, presa no alto
+   da tela enquanto o texto rola; o texto ao lado, sem capitular. Em telas
+   estreitas a pintura vira uma faixa acima do texto. */
+.about .main-window .content-area { padding-top: clamp(96px, 10vw, 150px); }
+.home .main-window > .title-bar,
+.about .main-window > .title-bar,
+.about .title-bar .site-name,
+.about .title-bar-controls > a { color: var(--fg-dim); }
+.about .title-bar :is(.theme-btn, .width-btn) { color: var(--link); background: transparent; border-color: var(--rule); }
+.magazine .title-bar-controls > a[aria-current="page"] { color: var(--accent); }
+
+.about .main-window .content-area > .about-layout { max-width: none; }
+.about-layout {
+    display: grid;
+    grid-template-columns: minmax(14rem, 22rem) minmax(0, var(--measure));
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: start;
+    justify-content: center;
+}
+.about-portrait {
+    position: sticky;
+    top: clamp(24px, 4vw, 48px);
+    margin: 0;
+}
+.about-portrait img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: var(--about-pos, center);
+    border: 1px solid var(--frame-dark);
+    outline: 1px solid var(--frame-hi);
+    outline-offset: 6px;
+}
+.about-portrait figcaption {
+    margin-top: 1.1em;
+    font-size: 0.8rem;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--fg-dim);
+    text-align: left;
+}
+.content-area .about-text h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.4rem, 1.6rem + 3vw, 4.2rem);
+    line-height: 1;
+    margin: 0.1em 0 0.25em;
+    color: var(--heading);
+}
+.content-area .about-lede {
+    font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);
+    font-style: italic;
+    line-height: 1.45;
+    text-align: left;
+    color: var(--fg);
+    padding-bottom: 1.2em;
+    margin: 0 0 1.6em;
+    border-bottom: 1px solid var(--rule);
+}
+.about-text .pilcrow { font-variant-numeric: oldstyle-nums; margin-right: 0.2em; }
+.content-area .about-back {
+    margin-top: 2.5em;
+    font-style: italic;
+    text-align: left;
+}
+
+@media (max-width: 860px) {
+    .about-layout { grid-template-columns: minmax(0, 1fr); }
+    .about-portrait { position: static; margin-bottom: 2em; }
+    .about-portrait img { aspect-ratio: 16 / 9; }
+}
+
+
+/* --- 22. Pintura no alto da página inicial -------------------------------- */
+/* A página inicial reaproveita o .post-hero dos ensaios, com o título
+   centrado. Sem imagem (arquivo ausente), vira o cabeçalho simples. */
+.home .main-window .content-area { padding-top: 0; }
+.home .main-window .content-area > .home-hero {
+    max-width: none;
+    margin: 0 calc(-1 * var(--pad)) clamp(28px, 4vw, 48px);
+    justify-content: center;
+    text-align: center;
+}
+.home-hero .post-hero__text {
+    max-width: none;
+    width: 100%;
+    text-align: center;
+}
+.content-area .home-hero .post-hero__text h1 {
+    text-align: center;
+    font-size: clamp(2.8rem, 1.6rem + 4.6vw, 6rem);
+    margin-bottom: 0.25em;
+}
+.home-hero .masthead__tag { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6); }
+.home .main-window .content-area > .home-hero.no-image {
+    min-height: 0;
+    padding-top: clamp(96px, 10vw, 150px);
+    background: none;
+}
+.home .home-hero.no-image::after,
+.home .home-hero.no-image .post-hero__credit { display: none; }
+.home .content-area > .home-hero + * { border-top: 3px double var(--frame-lo); padding-top: clamp(20px, 3vw, 36px); }
+/* Na página inicial o título fica no centro; a legenda sobe para o canto de cima. */
+.home-hero .post-hero__credit { bottom: auto; top: clamp(64px, 6vw, 84px); }
+@media (max-width: 860px) {
+    .home .main-window .content-area > .home-hero { justify-content: flex-end; min-height: 62vh; }
+    .home-hero .post-hero__credit { order: 2; text-align: center !important; }
 }
