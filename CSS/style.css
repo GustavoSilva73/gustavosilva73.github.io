@@ -1743,3 +1743,114 @@ mark {
     color: var(--accent);
 }
 .colophon kbd { font-style: normal; }
+
+
+/* --- 24. Margem dos ensaios (JS/toc.js) ----------------------------------- */
+/* Em telas largas, a coluna vazia à direita do texto recebe um painel que
+   acompanha a leitura: sumário, seção atual, quanto já foi lido e atalhos.
+   Em telas menores o painel some e o texto volta à largura normal. */
+:root {
+    --toc-w:   clamp(13rem, 15vw, 18rem);
+    --toc-gap: clamp(2.5rem, 4vw, 5rem);
+}
+.toc { display: none; }
+
+@media (min-width: 1300px) {
+    .magazine .main-window .content-area.has-toc { position: relative; }
+    .magazine .main-window .content-area.has-toc > :not(.post-hero):not(.toc) {
+        max-width: min(var(--measure), calc(100% - var(--toc-w) - var(--toc-gap)));
+    }
+    .magazine .main-window .content-area > .toc {
+        display: block;
+        position: absolute;
+        /* logo depois da coluna de texto, não colado na borda da página */
+        left: calc(min(var(--measure), 100% - var(--toc-w) - var(--toc-gap)) + var(--toc-gap));
+        bottom: 0;
+        width: var(--toc-w);
+        max-width: none;
+        margin: 0;
+    }
+}
+
+.toc__panel {
+    position: sticky;
+    top: clamp(24px, 4vh, 48px);
+    max-height: calc(100vh - 2 * clamp(24px, 4vh, 48px));
+    overflow-y: auto;
+    padding: 1.1em 0 0;
+    border-top: 1px solid var(--frame-dark);
+    font-size: var(--fs-small);
+    line-height: 1.4;
+    scrollbar-width: thin;
+}
+.content-area .toc__label {
+    margin: 0 0 0.9em;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: var(--accent);
+}
+.toc__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.content-area .toc__list li {
+    text-align: left;
+    hyphens: manual;
+    margin: 0 0 0.55em;
+}
+.content-area .toc__list a {
+    display: block;
+    padding-left: 0.8em;
+    border-left: 1px solid var(--rule);
+    color: var(--fg-dim);
+    text-decoration: none;
+    transition: color 0.15s, border-color 0.15s;
+}
+.content-area .toc__list a:hover { color: var(--link); }
+.content-area .toc__list a[aria-current] {
+    color: var(--heading);
+    border-left-color: var(--accent);
+}
+
+.toc__progress {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    margin: 1.4em 0 0.6em;
+}
+.toc__track {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+    overflow: hidden;
+}
+.toc__bar {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+.toc__pct {
+    font-variant-numeric: oldstyle-nums tabular-nums;
+    font-style: italic;
+    color: var(--fg-dim);
+    min-width: 2.6em;
+    text-align: right;
+}
+.content-area .toc__links {
+    margin: 0;
+    text-align: left;
+    font-style: italic;
+    color: var(--fg-dim);
+}
+.content-area .toc__links a { color: var(--fg-dim); text-decoration: none; }
+.content-area .toc__links a:hover { color: var(--link); }
+
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.toc) { scroll-behavior: smooth; }
+    .magazine .content-area h2[id] { scroll-margin-top: 1.5em; }
+}
+@media print { .toc { display: none !important; } }
