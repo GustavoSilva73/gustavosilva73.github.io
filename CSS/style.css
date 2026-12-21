@@ -1619,6 +1619,8 @@ mark {
 /* Pintura de ponta a ponta no alto, título sobre ela, texto numa coluna à
    esquerda e notas na margem direita (seção 14). Sem barra lateral: a barra
    de título vira um menu discreto sobre a pintura. Vale nos dois temas.
+   Ajustes por post, no style="" do header: --hero-pos (foco da imagem),
+   --hero-h (altura) e --hero-fade (onde o escurecimento começa).
    Marcação, no início da .content-area:
      <header class="post-hero" style="--hero-pos: center 30%">
        <img src="../Imagens/frontispicios/post.jpg" alt="…">
@@ -1682,7 +1684,7 @@ mark {
     position: relative;
     max-width: none;
     margin: 0 calc(-1 * var(--pad)) clamp(28px, 4vw, 56px);
-    min-height: clamp(420px, 46vw, 720px);
+    min-height: var(--hero-h, clamp(420px, 46vw, 720px));
     display: flex;
     align-items: flex-end;
     overflow: hidden;
@@ -1703,14 +1705,15 @@ mark {
     inset: 0;
     background:
         linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 22%),
-        linear-gradient(to bottom, transparent 35%, color-mix(in srgb, var(--sheet) 85%, transparent) 72%, var(--sheet) 99%);
+        linear-gradient(to bottom, transparent var(--hero-fade, 35%), color-mix(in srgb, var(--sheet) 85%, transparent) calc(var(--hero-fade, 35%) + 37%), var(--sheet) 99%),
+        linear-gradient(to right, rgba(0, 0, 0, 0.35), transparent 60%);
     pointer-events: none;
 }
 .post-hero__text {
     position: relative;
     z-index: 1;
     padding: 0 var(--pad) clamp(24px, 3vw, 40px);
-    max-width: calc(var(--measure) + 2 * var(--pad));
+    max-width: min(calc(var(--measure) + 2 * var(--pad)), calc(100% - 17rem));
 }
 .content-area .post-hero__text h1 {
     font-family: var(--font-display);
@@ -1722,7 +1725,7 @@ mark {
     text-align: left;
     color: var(--heading);
     margin: 0.1em 0 0.2em;
-    text-shadow: 0 1px 18px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 1px 18px rgba(0, 0, 0, 0.55), 0 0 2px rgba(0, 0, 0, 0.4);
 }
 .post-hero__kicker {
     margin: 0;
@@ -1803,6 +1806,7 @@ mark {
     .magazine .desktop-grid,
     .magazine .desktop-grid:not(:has(> .header-window)) { padding: 0 var(--pad) 40px; }
     .magazine .main-window .content-area > .post-hero { min-height: 70vh; }
+    .post-hero__text { max-width: none; }
     .post-hero__credit { position: static; padding: 0 var(--pad) 1em; text-align: left !important; max-width: none; }
     .magazine .post-hero { flex-direction: column; justify-content: flex-end; align-items: stretch; }
     .magazine .title-bar-controls { gap: 12px; }
