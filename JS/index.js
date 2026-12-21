@@ -102,7 +102,15 @@
     if (p.notebook) flags.append("[NB] ");
     flags.append(el("span", { className: "dim", textContent: `${p.minutes}min` }));
 
+    // Miniatura: p.image no posts.json ou, se não houver, o frontispício
+    // Imagens/frontispicios/<nome-do-post>.jpg. Sem imagem, o item fica só com texto.
+    const img = p.image || "Imagens/frontispicios/" + p.url.split("/").pop().replace(/\.html?$/, ".jpg");
+    const thumb = el("a", { className: "post-thumb", href: base + p.url, tabIndex: -1, ariaHidden: "true" },
+      el("img", { src: base + img, alt: "", loading: "lazy", decoding: "async",
+                  onerror() { this.parentElement.remove(); } }));
+
     const li = el("li", {},
+      thumb,
       el("span", { className: "post-date", textContent: p.date }),
       el("a", { className: "post-title", href: base + p.url }, highlight(p.title, terms)),
       flags,

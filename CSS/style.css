@@ -1817,3 +1817,91 @@ mark {
     .magazine .post-hero > img { position: static; height: auto; }
     .magazine .post-hero::after { display: none; }
 }
+
+
+/* --- 20. Página inicial no layout revista (<body class="magazine home">) -- */
+/* Tudo centrado numa coluna só, sem barra lateral: cabeçalho com o nome do
+   site e o sumário dos ensaios, cada um com a miniatura da sua pintura. */
+.home .main-window .content-area {
+    padding-top: clamp(96px, 10vw, 150px);
+}
+.home .main-window .content-area > * {
+    max-width: 62rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+.home .main-window > .title-bar { color: var(--fg-dim); }
+.home .main-window > .title-bar,
+.home .title-bar .site-name,
+.home .title-bar-controls > a { color: var(--fg-dim); }
+.home .title-bar :is(.theme-btn, .width-btn) { color: var(--link); background: transparent; border-color: var(--rule); }
+
+.masthead {
+    text-align: center;
+    padding-bottom: clamp(24px, 3vw, 40px);
+    margin-bottom: clamp(24px, 3vw, 40px) !important;
+    border-bottom: 3px double var(--frame-lo);
+}
+.content-area .masthead h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.6rem, 1.6rem + 4vw, 5.2rem);
+    line-height: 1;
+    margin: 0 0 0.3em;
+    color: var(--heading);
+}
+.content-area .masthead__tag {
+    margin: 0;
+    text-align: center;
+    font-size: var(--fs-small);
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: var(--accent);
+}
+
+/* Sumário: miniatura à esquerda, texto à direita. */
+.home #post-index li {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    column-gap: clamp(1rem, 2.4vw, 2rem);
+    row-gap: 0.2em;
+    align-items: start;
+    padding: 24px 0;
+}
+.home #post-index li > * { grid-column: 2; order: 0; }
+.home #post-index li:not(:has(.post-thumb)) > * { grid-column: 1 / -1; }
+.home #post-index .post-thumb {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    display: block;
+    text-decoration: none;
+}
+.home #post-index .post-thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border: 1px solid var(--frame-lo);
+    outline: 1px solid var(--frame-hi);
+    outline-offset: 3px;
+    transition: filter 0.2s;
+    filter: saturate(0.9) brightness(0.92);
+}
+.home #post-index li:hover .post-thumb img { filter: none; }
+.home .content-area #post-index .post-title { font-size: 1.55em; }
+.home #post-index .post-flags { text-align: left; white-space: normal; }
+.home #post-index .post-desc { margin-top: 0.4em; }
+
+/* Seções da página inicial (Essays, processos, diagrama...) */
+.home .content-area h3 { text-align: center; }
+
+@media (max-width: 640px) {
+    .home #post-index li { grid-template-columns: minmax(0, 1fr); }
+    .home #post-index li > *,
+    .home #post-index .post-thumb { grid-column: 1; grid-row: auto; }
+    .home #post-index .post-thumb { margin-bottom: 0.8em; }
+}
+
+@media (max-width: 480px) {
+    .magazine .title-bar .site-name { letter-spacing: 0.12em; font-size: 0.82em; }
+}
