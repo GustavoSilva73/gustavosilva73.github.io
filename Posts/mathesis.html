@@ -330,7 +330,7 @@
 
                 <p>Nothing forces the logic so obtained to be classical, and the reason is, in fact, geometric. In \(\mathrm{Sh}(X)\) the negation of an open set \(V\) is the interior of its complement, \(\neg V=\mathrm{int}(X\setminus V)\). Take \(X=\mathbb{R}\) and \(U=\mathbb{R}\setminus\{0\}\). Then \(\neg U=\mathrm{int}(\{0\})=\varnothing\), so
                 \[ U\vee\neg U=U\neq\mathbb{R},\qquad\text{while}\qquad \neg\neg U=\mathbb{R}. \]
-                Excluded middle fails, and double negation inflates the dense open set \(U\) to the whole line. The general picture can be stated precisely.</p>
+                Excluded middle fails, and double negation inflates the dense open set \(U\) to the whole line. Two things went wrong here, namely that \(U\) has no complement and that \(\neg\neg\) moves it, and it turns out that either one is enough to tell a non-classical topos from a classical one.</p>
 
                 <div class="latex-env latex-theorem">
                     <span class="env-title">Proposition (Boolean toposes).</span>
@@ -340,7 +340,7 @@
                         <li>\(\neg\neg=\mathrm{id}_\Omega\).</li>
                         <li>Every subobject has a complement.</li>
                     </ol>
-                    <div class="proof" style="margin-top:0.6em"><em>Examples.</em> \(\mathrm{Sh}(X)\) is Boolean if and only if every open set of \(X\) is closed. The topos of \(G\)-sets for a monoid \(G\) is Boolean if and only if \(G\) is a group, and more generally presheaves on a small category \(\mathscr{C}\) form a Boolean topos if and only if \(\mathscr{C}\) is a groupoid.</div>
+                    <div class="proof" style="margin-top:0.6em"><em>Examples.</em> \(\mathrm{Sh}(X)\) is Boolean if and only if every open set of \(X\) is closed, so \(\mathrm{Sh}(\mathbb{R})\) is not, \(\mathbb{R}\setminus\{0\}\) being open but not closed, which is the example above. The topos of \(G\)-sets for a monoid \(G\) is Boolean if and only if \(G\) is a group, and more generally presheaves on a small category \(\mathscr{C}\) form a Boolean topos if and only if \(\mathscr{C}\) is a groupoid.</div>
                 </div>
 
                 <p>Classical logic can be recovered, but only by an explicit act. Lawvere and Tierney showed that \(\neg\neg:\Omega\to\Omega\) is a topology on any topos and that the corresponding subtopos of sheaves \(\mathrm{Sh}_{\neg\neg}(\mathcal{E})\), the smallest dense subtopos, is Boolean. Diaconescu showed something more surprising, i.e. that in a topos the Axiom of Choice implies excluded middle. Choice, which in ZFC looks like a statement about the size of the universe, turns out in a topos to be a statement about its logic. Natural numbers are not automatic either. An elementary topos need not have a natural numbers object (the topos of finite sets, e.g., has none), and one must be postulated, as the categorical counterpart of the Axiom of Infinity. Even the real numbers become sensitive to logic.</p>
