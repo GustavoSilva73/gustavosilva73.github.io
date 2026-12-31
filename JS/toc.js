@@ -15,6 +15,12 @@
   const area = document.querySelector(".magazine .main-window .content-area");
   if (!area) return;
 
+  /* rótulos conforme o idioma da página (<html lang="pt-BR"> ou "en") */
+  const PT = (document.documentElement.lang || "").toLowerCase().startsWith("pt");
+  const L = PT
+    ? { contents: "Sumário", top: "\u2191 Topo", all: "Todos os ensaios" }
+    : { contents: "Contents", top: "\u2191 Top", all: "All essays" };
+
   const slug = (s) => s.toLowerCase()
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "secao";
@@ -41,10 +47,10 @@
   const bar = el("span", { className: "toc__bar" });
   const pct = el("span", { className: "toc__pct", textContent: "0%" });
 
-  const panel = el("nav", { className: "toc__panel", ariaLabel: "Contents" });
+  const panel = el("nav", { className: "toc__panel", ariaLabel: L.contents });
   if (links.length >= 2) {
     panel.append(
-      el("p", { className: "toc__label", textContent: "Contents" }),
+      el("p", { className: "toc__label", textContent: L.contents }),
       el("ol", { className: "toc__list" }, ...links.map((a) => el("li", {}, a)))
     );
   }
@@ -52,12 +58,12 @@
   panel.append(
     el("div", { className: "toc__progress" }, el("span", { className: "toc__track" }, bar), pct),
     el("p", { className: "toc__links" },
-      el("a", { href: "#", textContent: "\u2191 Top", onclick(e) { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); } }),
+      el("a", { href: "#", textContent: L.top, onclick(e) { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); } }),
       " \u00b7 ",
-      el("a", { href: home, textContent: "All essays" }))
+      el("a", { href: home, textContent: L.all }))
   );
 
-  const aside = el("aside", { className: "toc", ariaLabel: "Contents" }, panel);
+  const aside = el("aside", { className: "toc", ariaLabel: L.contents }, panel);
   area.append(aside);
   area.classList.add("has-toc");
 
