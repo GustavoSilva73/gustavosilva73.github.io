@@ -21,7 +21,7 @@
     <meta name="twitter:image" content="https://gustavosilva73.github.io/Imagens/thumbs/mathesis-latour.jpg?v=4">
     <!-- Saved inside the Posts/ folder: all local paths are relative to Posts/ -->
     <script src="../JS/theme.js?v=20261221"></script>
-    <link rel="stylesheet" href="../CSS/style.css?v=20261221">
+    <link rel="stylesheet" href="../CSS/style.css?v=20261226">
     <link rel="stylesheet" href="https://tikzjax.com/v1/fonts.css">
 
     <!-- MathJax for rendering equations -->
@@ -34,6 +34,7 @@
     <script src="../JS/layout.js?v=20261221" defer></script>
     <script src="../JS/toc.js?v=20261221" defer></script>
     <script src="../JS/pdf-viewer.js?v=20261221" defer></script>
+    <script src="../JS/argmap.js?v=20261226" defer></script>
 </head>
 <body class="magazine">
 
@@ -74,14 +75,15 @@
                 <!-- ============================================================ -->
                 <h2>0. Which Set Is the Number Three?</h2>
 
-                <p><span class="lettrine">A</span>sk a mathematician what the number three is and you will most likely get either a shrug or a construction. The textbook construction says that \(3\) is the set \(\{0,1,2\}\), which, once unfolded, is \(\{\varnothing,\{\varnothing\},\{\varnothing,\{\varnothing\}\}\}\). Nothing in arithmetic forces that choice, however, and in 1965 Paul Benacerraf made the point with a small parable (in &lsquo;What Numbers Could Not Be&rsquo;). Two children, Ernie and Johnny, are taught arithmetic from sets. Ernie learns that \(0=\varnothing\) and that the successor of \(n\) is \(n\cup\{n\}\), i.e. von Neumann&rsquo;s construction. Johnny learns that \(0=\varnothing\) and that the successor of \(n\) is \(\{n\}\), i.e. Zermelo&rsquo;s, so that for him \(3=\{\{\{\varnothing\}\}\}\). Both boys count, add and multiply without a single mistake and, more to the point, they agree on every arithmetical truth. Then someone asks whether \(3\in 17\). Ernie says yes, since in his version every number is an element of all the larger ones. Johnny says no, since the only element of his 17 is 16.</p>
+                <p><span class="lettrine">A</span>sk a mathematician what the number three is and you will most likely get either a shrug or a formal construction. In the latter case, he will tell you, as a rule, that \(3\) is the set \(\{0,1,2\}\), which, once unpacked, is nothing other than the set \(\{\varnothing,\{\varnothing\},\{\varnothing,\{\varnothing\}\}\}\). This is, however, an entirely arbitrary choice of construction and, in 1965, Paul Benacerraf made this evident with a small tale (in &lsquo;What Numbers Could Not Be&rsquo;). It unfolds as follows. Two children, Ernie and Johnny, learn elementary arithmetic from sets. Ernie learns that \(0=\varnothing\) and that the successor of \(n\) is \(n\cup\{n\}\), i.e. von Neumann&rsquo;s construction. Johnny, in turn, learns that \(0=\varnothing\) and that the successor of \(n\) is \(\{n\}\), i.e. Zermelo&rsquo;s, so that for him \(3=\{\{\{\varnothing\}\}\}\). Starting from their own constructions, both boys can carry out any arithmetical operation whatsoever, rigorously and in the usual way, and, more importantly, they agree on every arithmetical truth. Everything seems fine. Then a malicious mind asks the children whether \(3\in 17\), and the disagreement begins. Ernie says yes, since in his version every number is an element of all the larger ones. Johnny says no, since the only element of his 17 is 16.</p>
 
-                <p>Neither boy has made a mistake, and neither can produce an arithmetical reason for preferring his own answer, because any such reason (e.g. that his progression is simpler, or more natural, or was taught first) would work just as well for the other. Benacerraf&rsquo;s conclusion is stronger than it looks at first sight. It is not only that we do not know which set the number three is. It is that, if numbers were sets, there would have to be a fact of the matter about which sets they are, and nothing in arithmetic could ever settle it. He concluded that no particular set <em>is</em> the number three. Arithmetic, on his reading, describes an abstract structure (a progression), and a number is a position in that structure, whatever happens to occupy it.</p>
+                <p>It is worth noting that neither boy has made a conceptual mistake, and also that neither can produce an arithmetical reason for preferring his own answer, because any such reason (e.g. that his progression is simpler, or more natural, or was taught first) would serve the other equally well. This arbitrariness leads Benacerraf to conclude that, whichever construction is chosen, it is not imposed by arithmetic, being something metatheoretical. Curiously, the nature of this conclusion is different from what it may seem at first glance. The point is not merely that we do not know what kind of set the number three is, but that, if numbers were sets, there would have to be a fact of the matter about which sets they are, and nothing in arithmetic could ever decide it&mdash;that is, the conclusion is ontological rather than epistemological. He concluded, then, that no particular set <em>is</em> the number three. Arithmetic, on his reading, describes an abstract structure, and a number is a position in that structure, whatever may come to occupy it.</p>
 
-               <p>This may seem like a puzzle about numbers, but I think it is really a puzzle about the unity of mathematics. The standard way of making mathematics one subject is to build everything out of a single kind of material, namely sets. Ernie and Johnny both do exactly this, and both do it correctly, though not in the same way. But once numbers are built this way, the building itself starts to answer questions that arithmetic never asked, such as whether \(3\in 17\), and it answers them differently depending on who did the building. A choice made in order to unify the discipline as a whole has quietly settled what it means for two of its objects to be the same. Unity is a question asked about mathematics from outside, sameness a question asked about its objects from within, yet any answer to the first commits us to an answer to the second. They turn out to be one problem seen from two sides.</p>
-               
-               <p>Behind that problem stands a very old ambition, <i>mathesis universalis</i>, and the name has always covered two different hopes. The first is that mathematics might be systematised as a single, coherent body of knowledge; the second, that it might serve as a judge of what counts as rigorous knowledge everywhere else. The two are easily run together, but success with the first would not by itself secure the second (a perfectly unified mathematics could, in principle, have nothing to say about how a historian or a cosmologist ought to reason), and it is the first that occupies most of what follows. I trace the problem of unity and sameness through three answers, the set-theoretic, the categorical and the homotopical, and I argue that category theory and, more strongly, Homotopy Type Theory (HoTT) offer the best setting we currently have for reconsidering it. The reason, in short, is that they locate the unity of mathematics in relations, transformations and invariants rather than in a common stuff out of which everything is made. I should say from the outset that this is a claim about which foundation does the job best, not a claim that the job is finished, and the thesis I defend at the end is stated in a form that could turn out to be false. The second hope returns only then, once the first has been given a precise shape.</p>
-               <!-- ============================================================ -->
+                <p>This little story may seem to be a story about numbers but, to my mind, it is really a story&mdash;and a riddle!&mdash;about the unity of mathematics. Let us recall that the usual way of making mathematics a coherent object&mdash;at least to some extent&mdash;is to build it from a single material substrate, namely sets. Ernie and Johnny do exactly this, and both do it correctly, though not in the same way. However, once the numbers have been built in one way or another, the construction itself begins to raise questions that arithmetic never asked, and never should ask, such as whether \(3\in 17\), and it answers them differently depending on who did the building. Thus a choice made in order to unify the discipline as a whole has quietly&mdash;and, I venture to say, accidentally&mdash;settled what it means for two of its objects to be the same, though not in a particularly coherent way. What Benacerraf&rsquo;s work exposes, then, more generally, is a tension between the problem of the unity of mathematics, which is a question asked from outside, and sameness, a question asked about its objects from within. Yet any answer to the first commits us to an answer to the second, which means that, in the end, both turn out to be a single problem seen from different angles.</p>
+
+                <p>Behind this problem lies a very old ambition, that of <i>mathesis universalis</i>, which harbours two distinct hopes. The first is that mathematics might be systematised as a single, coherent body of knowledge; the second, that it might serve as a judge of what counts as rigorous knowledge&mdash;or of the degree of scientificity&mdash;everywhere else. The two are often confused, both with each other and with a third notion, namely the mathematisation of nature, but they must be clearly distinguished, both for the sake of theoretical rigour and because success with the first would not by itself guarantee the second (a perfectly unified mathematics could, in principle, have nothing to say about how a historian or a cosmologist ought to reason), and it is the first that occupies most of what follows. I trace the problem of unity and sameness through three answers, the set-theoretic, the categorical and the homotopical, and I argue that category theory and, more strongly, Homotopy Type Theory (HoTT) offer the best setting we have today for reconsidering it. The reason, in short, is that they locate the unity of mathematics in relations, transformations and invariants rather than in a common substrate of which everything would be made. The second hope returns only then, once the first has been given a precise shape.</p>
+
+                <!-- ============================================================ -->
                 <h2>I. An Old Quarrel about Measuring</h2>
 
                 <p>Giving that first hope a precise shape means, first of all, asking what unity was ever supposed to mean, and the answer lies further back than the name suggests. The phrase <i>mathesis universalis</i> belongs to early modernity, but the question it names goes back, as David Rabouin has shown in his study of the idea from Aristotle to Descartes, some two thousand years. It begins with a demand made by Plato and a refusal given by Aristotle.</p>
@@ -553,6 +555,154 @@
                 </div>
 
                 <p>Notice that the proof uses no value of the table. It uses the definition of \(\mathrm{MU}\), the rule that fixes when \(S\) reaches \(2\), and a lemma proved from the axioms of the foundations concerned. The converse, that every admissible configuration containing HoTT realises the <i>mathesis</i>, is of a different standing, since it also needs \(U(F_{\mathrm{HoTT}},d)=2\), \(I(F,d)=2\) for every \(F\in\mathcal{C}\) and the admissibility of each system, which are comparative judgements. On those judgements the converse holds for the present \(\mathcal{F}\). HoTT is thus shown to be necessary by proof and sufficient by assessment, and it is the assessment, not the proof, that would have to be revised should those judgements change.</p>
+
+                <figure class="argmap" id="argmap" aria-label="The structure of the argument of Section V">
+                    <div class="argmap-head">
+                        <p class="argmap-title">Mathematical unity: four clauses, two lemmas <em>and one thesis</em></p>
+                        <p class="argmap-sub">The argument of Section&nbsp;V at a glance. Select a box to see its formal statement.</p>
+                    </div>
+
+                    <div class="argmap-grid">
+                        <svg class="argmap-wires" aria-hidden="true"></svg>
+
+                        <div class="am-node am-def" data-node="def" data-detail="d-def">
+                            <button type="button" class="am-hit" data-detail="d-def" aria-label="Definition of Mathematical Unity"></button>
+                            <span class="am-tag">Definition &middot; &sect;&nbsp;V</span>
+                            <span class="am-name">Mathematical Unity</span>
+                            <span class="am-clauses">
+                                <button type="button" class="am-chip" data-detail="d-gen">Gen</button>
+                                <button type="button" class="am-chip" data-detail="d-pres">Pres</button>
+                                <button type="button" class="am-chip" data-detail="d-invint">Inv<sup>int</sup></button>
+                                <button type="button" class="am-chip am-chip-key" data-detail="d-invext">Inv<sup>ext</sup></button>
+                            </span>
+                        </div>
+
+                        <button type="button" class="am-node am-lemma am-l1" data-node="l1" data-detail="d-l1">
+                            <span class="am-badge">1</span>
+                            <span class="am-tag">Lemma</span>
+                            <span class="am-name">Strict identity defeats Inv<sup>ext</sup></span>
+                            <span class="am-note">Two isomorphic copies of \((\mathbb{N},+,0)\) can be told apart by a statement.</span>
+                        </button>
+
+                        <button type="button" class="am-node am-lemma am-l2" data-node="l2" data-detail="d-l2">
+                            <span class="am-badge">2</span>
+                            <span class="am-tag">Lemma</span>
+                            <span class="am-name">Univalence secures Inv<sup>ext</sup></span>
+                            <span class="am-note">Equivalent structures are identified, so no statement tells them apart.</span>
+                        </button>
+
+                        <button type="button" class="am-node am-found am-zfc" data-node="zfc" data-detail="d-zfc">
+                            <span class="am-tag">Material</span>
+                            <span class="am-name">ZFC</span>
+                            <span class="am-status"><span class="ok">Gen &#10003;</span> <span class="ok">Pres &#10003;</span> <span class="no">Inv<sup>ext</sup> &#10007;</span></span>
+                        </button>
+
+                        <button type="button" class="am-node am-found am-cat" data-node="cat" data-detail="d-cat">
+                            <span class="am-tag">Categorical</span>
+                            <span class="am-name">ETCS and toposes</span>
+                            <span class="am-status"><span class="ok">Gen &#10003;</span> <span class="ok">Pres &#10003;</span> <span class="no">Inv<sup>ext</sup> &#10007;</span></span>
+                        </button>
+
+                        <button type="button" class="am-node am-found am-hott" data-node="hott" data-detail="d-hott">
+                            <span class="am-tag">Univalent</span>
+                            <span class="am-name">HoTT</span>
+                            <span class="am-status"><span class="ok">Gen &#10003;</span> <span class="ok">Pres &#10003;</span> <span class="ok">Inv<sup>ext</sup> &#10003;</span></span>
+                        </button>
+
+                        <button type="button" class="am-node am-thesis" data-node="thesis" data-detail="d-thesis">
+                            <span class="am-tag">Definition and thesis</span>
+                            <span class="am-name"><i>Mathesis universalis</i> reinterpreted</span>
+                            <span class="am-note">Every configuration that realises it contains HoTT, into which the other foundations are interpreted.</span>
+                        </button>
+                    </div>
+
+                    <div class="argmap-detail" aria-live="polite">
+                        <p class="am-hint">Nothing selected yet. Start with the definition, or with the clause Inv<sup>ext</sup>, which carries most of the weight.</p>
+
+                        <div class="am-panel" id="d-def" hidden>
+                            <span class="env-title">Definition (Mathematical Unity).</span>
+                            A system \(\mathfrak{M}\) is unified relative to a foundation \(\mathbb{F}\) when some representation builds it, keeps its relations and respects its internal equivalences, and when no two equivalent representations can be told apart:
+                            \[ \mathrm{MU}_{\mathbb{F}}(\mathfrak{M})\iff\exists E_{\mathbb{F}}\,\big[\mathrm{Gen}\wedge\mathrm{Pres}\wedge\mathrm{Inv}^{\mathrm{int}}\big]\;\wedge\;\mathrm{Inv}^{\mathrm{ext}}_{\mathbb{F}}(\mathfrak{M}). \]
+                            The external clause sits outside the existential quantifier, so it cannot be met by choosing a convenient representation. <a href="#def-unity">Full definition in the text.</a>
+                        </div>
+
+                        <div class="am-panel" id="d-gen" hidden>
+                            <span class="env-title">Gen (generation).</span>
+                            Every component of \(\mathfrak{M}\) can be built in the foundation:
+                            \[ \mathrm{Gen}_{\mathbb{F}}(E_{\mathbb{F}},\mathfrak{M})\iff\forall c\in C(\mathfrak{M})\;\mathrm{Build}_{\mathbb{F}}(E_{\mathbb{F}}(c)). \]
+                            All three foundations satisfy it, so it separates none of them (\(E=2\) for every system, by rule).
+                        </div>
+
+                        <div class="am-panel" id="d-pres" hidden>
+                            <span class="env-title">Pres (preservation).</span>
+                            Every constitutive relation of \(\mathfrak{M}\) survives the building:
+                            \[ \mathrm{Pres}_{\mathbb{F}}(E_{\mathbb{F}},\mathfrak{M})\iff\forall r\in\mathcal{R}(\mathfrak{M})\;\mathrm{Preserve}_{\mathbb{F}}(E_{\mathbb{F}},r). \]
+                            Together with Gen, this amounts to mere representability, which every foundation examined here provides.
+                        </div>
+
+                        <div class="am-panel" id="d-invint" hidden>
+                            <span class="env-title">Inv<sup>int</sup> (internal invariance).</span>
+                            Components that are equivalent inside \(\mathfrak{M}\) are identified by the foundation:
+                            \[ \forall c,c'\in C(\mathfrak{M})\,\big(c\simeq_{\mathfrak{M}}c'\;\Longrightarrow\;E_{\mathbb{F}}(c)=_{\mathbb{F}}E_{\mathbb{F}}(c')\big). \]
+                            For \((\mathbb{N},+,0)\) it holds vacuously, since no two distinct numbers are equivalent. For a category, it is exactly univalence.
+                        </div>
+
+                        <div class="am-panel" id="d-invext" hidden>
+                            <span class="env-title">Inv<sup>ext</sup> (external invariance).</span>
+                            Any two constructions of \(\mathfrak{M}\) that the foundation recognises as equivalent satisfy the same statements of its language:
+                            \[ \forall E,E'\;\forall\varphi\;\big(E(\mathfrak{M})\simeq_{\mathbb{F}}E'(\mathfrak{M})\;\Longrightarrow\;(\varphi(E(\mathfrak{M}))\leftrightarrow\varphi(E'(\mathfrak{M})))\big). \]
+                            This is Benacerraf&rsquo;s demand made precise, and it comes from his parable, not from HoTT. It is also the only clause that separates the three foundations.
+                        </div>
+
+                        <div class="am-panel" id="d-l1" hidden>
+                            <span class="env-title">Lemma 1 (Strict identity defeats external invariance).</span>
+                            For \(\mathfrak{M}=(\mathbb{N},+,0)\), \(\mathrm{Inv}^{\mathrm{ext}}\) fails in ZFC and in ETCS. Let \(\tau\) swap \(0_N\) and \(1_N\) and fix everything else, and transport the structure along \(\tau\). The result is isomorphic to the original, yet
+                            \[ \varphi(x):\equiv(0_x=0_N) \]
+                            holds of one and fails of the other, since the new zero is \(\tau(0_N)=1_N\). The argument works in any foundation in which the identity of two constructions is a further fact over and above their equivalence.
+                        </div>
+
+                        <div class="am-panel" id="d-l2" hidden>
+                            <span class="env-title">Lemma 2 (Univalence secures external invariance).</span>
+                            In HoTT, for structures on sets and for univalent categories,
+                            \[ \big(E(\mathfrak{M})=E'(\mathfrak{M})\big)\;\simeq\;\big(E(\mathfrak{M})\simeq_{\mathbb{H}}E'(\mathfrak{M})\big), \]
+                            by the Structure Identity Principle in the first case and the univalence of the category of univalent categories in the second. Every family \(P:\mathrm{Str}_\sigma\to\mathcal{U}\) is transported along the resulting identification, so no statement can separate the two. The counterpart of \(\varphi\) is not even well typed.
+                        </div>
+
+                        <div class="am-panel" id="d-zfc" hidden>
+                            <span class="env-title">ZFC.</span>
+                            Everything can be built and every relation preserved, so \(E=2\). Identity is extensional, a further fact about how a structure was encoded, and Lemma&nbsp;1 gives \(S&lt;2\). What ZFC reaches is weak unity, e.g. for \(\{\mathbb{N},\mathbb{Z}\}\) under addition,
+                            \[ \iota(n)=[(n,0)],\qquad \iota(m+n)=\iota(m)+_{\mathbb{Z}}\iota(n). \]
+                            A structuralist may confine herself to invariant statements, but the theory itself does not enforce that restriction.
+                        </div>
+
+                        <div class="am-panel" id="d-cat" hidden>
+                            <span class="env-title">ETCS and elementary toposes.</span>
+                            With a replacement axiom, ETCS has the strength of ZFC, so \(E=2\). Objects are individuated by their arrows, and the Yoneda lemma determines them up to isomorphism,
+                            \[ \mathscr{C}(-,a)\cong\mathscr{C}(-,b)\iff a\cong b, \]
+                            but equality of objects remains strict, and invariance under isomorphism is a convention the grammar does not enforce. Lemma&nbsp;1 applies, so \(S&lt;2\).
+                        </div>
+
+                        <div class="am-panel" id="d-hott" hidden>
+                            <span class="env-title">Homotopy Type Theory.</span>
+                            Identity is a type, and the Univalence Axiom makes it coincide with equivalence:
+                            \[ (A=_{\mathcal{U}}B)\simeq(A\simeq B). \]
+                            By Lemma&nbsp;2, \(E=S=2\), and \(U=2\) by judgement. HoTT pays for this with a younger metatheory, so its coherence and transparency are only partial (\(C=T=1\)).
+                        </div>
+
+                        <div class="am-panel" id="d-thesis" hidden>
+                            <span class="env-title">Thesis.</span>
+                            If every domain in \(\mathcal{D}\) employs \((\mathbb{N},+,0)\), then for every configuration \(\mathcal{C}\) of foundations,
+                            \[ \mathrm{MU}(\mathcal{C},\mathcal{D})\;\Longrightarrow\;F_{\mathrm{HoTT}}\in\mathcal{C}. \]
+                            The proof uses only the rule fixing \(S\) and Lemma&nbsp;1, no value of the table, so HoTT is necessary by proof and sufficient by assessment. <a href="#thesis-mathesis">Full statement in the text.</a>
+                        </div>
+                    </div>
+
+                    <figcaption class="argmap-foot">
+                        <span>Gen and Pres hold in all three foundations &middot; Inv<sup>ext</sup> holds only in HoTT</span>
+                        <span>necessary by proof &middot; sufficient by assessment</span>
+                    </figcaption>
+                </figure>
+
 
                 <p><span class="pilcrow">&para;</span> The interpretations are not wishful thinking, although the one for ZFC needs more care than it is usually given. Sets are the \(0\)-types of HoTT and, with excluded middle and choice assumed for them, the \(0\)-types of a univalent universe model ETCS, Lawvere&rsquo;s structural set theory. But ETCS is weaker than ZFC (it lacks Replacement), so this alone does not interpret ZFC. For that one needs the cumulative hierarchy \(V\) that the HoTT book builds as a higher inductive type, a type of &lsquo;material&rsquo; sets with a genuine membership relation, which, again assuming excluded middle and choice, satisfies the axioms of ZFC. Set theory, in other words, is recovered inside HoTT as one construction among others, and it is there, and only there, that &lsquo;\(1\in 3\)&rsquo; makes sense. Categories in the classical sense correspond to precategories, and by the Rezk completion each is weakly equivalent to a univalent one. I should stress, however, that the interpretations \(\iota_F\) are results to be obtained after the fact, not conditions imposed in advance. A foundation that received all the others by fiat would be exactly the &lsquo;absolute formal ontology&rsquo; that Cavaill&egrave;s called a <i>coup de force</i>. It follows that the thesis can fail. It is a claim about the three systems examined here, and nothing guarantees that a future foundation will admit an interpretation into HoTT; should one meet the definition without it, it is the thesis that would have to be revised, and not the new foundation that would have to be excluded. So the thesis does not throw set theory or category theory away. It makes HoTT the place where they meet, i.e. the common term through which they can be compared, much as Descartes compared magnitudes through a unit and Xu compared Poisson manifolds through a bimodule. It also answers, one by one, the demands I took from history. The Ancients wanted mathematics to be one domain, and here it is one, though not because everything has been reduced to a single stuff, which was the weakness of the set-theoretic answer. Leibniz wanted a universal characteristic joined to a calculus, and in HoTT the language in which structures are described and the rules by which proofs are built are literally the same thing, since a proposition \(P\) is established by exhibiting a term \(p:P\). Proof assistants such as Coq and Agda check such terms mechanically, which is closer to the <i>calculus ratiocinator</i> than Leibniz could have hoped. Kant wanted systematic unity treated as a guide rather than a possession, and here the limits of formalisation are written into the definition instead of being wished away. Cavaill&egrave;s, finally, wanted a unity that grows. A tower of universes \(\mathcal{U}_0:\mathcal{U}_1:\mathcal{U}_2:\cdots\), higher inductive types and the homotopical reading of structure give HoTT room to extend itself without pretending that mathematics is finished. Here, though, I have to concede something. The tower of universes is an iteration inside a fixed framework, not the kind of rupture (Cavaill&egrave;s&rsquo;s <i>rature</i>, the erasure by which a new theory overwrites the conditions of the old one) that he took to be the motor of mathematical history, and nothing in HoTT guarantees that the next such rupture will fit inside it.</p>
 
