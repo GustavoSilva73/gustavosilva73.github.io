@@ -39,6 +39,19 @@
    "minutes": 83,
    "pdf": "https://gustavosilva73.github.io/Ludens_Archive/01_geometria/mathesisreinterpreted.pdf",
    "notebook": false
+  },
+  {
+   "url": "Posts/mathesis-pt.html",
+   "title": "O esmaecer da chama",
+   "date": "2026-11-25",
+   "tags": [
+    "phil",
+    "math"
+   ],
+   "description": "Quando duas coisas matemáticas são a mesma? Um ensaio sobre conjuntos, categorias e tipos homotópicos, e sobre o que resta hoje do velho sonho de uma mathesis universalis.",
+   "minutes": 87,
+   "pdf": "https://gustavosilva73.github.io/Ludens_Archive/01_geometria/mathesisreinterpreted.pdf",
+   "notebook": false
   }
  ]
 }
